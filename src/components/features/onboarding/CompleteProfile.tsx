@@ -57,7 +57,7 @@ const inputClass = (missing: boolean) =>
 export default function CompleteProfile({ onDone }: { onDone: () => void }) {
   const [data, setData] = useState<Onboarding | null>(null);
   const [form, setForm] = useState<Profile | null>(null);
-  const [sameAsAadhaar, setSameAsAadhaar] = useState(true);
+  const [sameAsAadhaar, setSameAsAadhaar] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [districts, setDistricts] = useState<Place[]>([]);
   const [taluks, setTaluks] = useState<Place[]>([]);
@@ -96,7 +96,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
         if (!res.ok) throw new Error(body.error || "Could not load your details");
         setData(body);
         setForm(body.profile);
-        setSameAsAadhaar(body.residentialSameAsAadhaar ?? true);
+        setSameAsAadhaar(body.residentialSameAsAadhaar ?? false);
       })
       .catch((err: Error) => setLoadError(err.message));
     fetch(`${API_BASE}/districts`).then((r) => (r.ok ? r.json() : [])).then(setDistricts).catch(() => {});
