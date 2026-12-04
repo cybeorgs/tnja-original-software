@@ -245,7 +245,7 @@ function PaymentsReport() {
           <button
             onClick={exportCsv}
             disabled={exporting || !report?.total}
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#FF7400] text-white rounded-xl font-bold hover:bg-orange-600 text-sm shadow-sm disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2.5 bg-brand-orange text-white rounded-xl font-bold hover:bg-orange-600 text-sm shadow-sm disabled:opacity-50"
           >
             {exporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
             Export CSV
@@ -261,7 +261,7 @@ function PaymentsReport() {
               key={p.id}
               onClick={() => changeFilter(setPreset)(p.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-                preset === p.id ? "bg-[#FF7400] text-white shadow-sm" : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                preset === p.id ? "bg-brand-orange text-white shadow-sm" : "bg-slate-50 text-slate-600 hover:bg-slate-100"
               }`}
             >
               {p.label}
@@ -270,20 +270,20 @@ function PaymentsReport() {
           {preset === "custom" && (
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
               <input type="date" value={customFrom} max={customTo || undefined} onChange={(e) => changeFilter(setCustomFrom)(e.target.value)}
-                className="px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#FF7400]" aria-label="From date" />
+                className="px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-brand-orange" aria-label="From date" />
               to
               <input type="date" value={customTo} min={customFrom || undefined} onChange={(e) => changeFilter(setCustomTo)(e.target.value)}
-                className="px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#FF7400]" aria-label="To date" />
+                className="px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-brand-orange" aria-label="To date" />
             </div>
           )}
         </div>
         <div className="flex flex-col md:flex-row gap-2">
           <select value={purpose} onChange={(e) => changeFilter(setPurpose)(e.target.value as Purpose)} aria-label="Category"
-            className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#FF7400]">
+            className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:border-brand-orange">
             {PURPOSES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
           <select value={status} onChange={(e) => changeFilter(setStatus)(e.target.value as StatusFilter)} aria-label="Status"
-            className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#FF7400]">
+            className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 focus:outline-none focus:border-brand-orange">
             <option value="ALL">All statuses</option>
             <option value="CAPTURED">Successful</option>
             <option value="PENDING">Pending</option>
@@ -293,7 +293,7 @@ function PaymentsReport() {
           <div className="relative flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, Player ID, tournament or Razorpay ID…"
-              className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#FF7400]" />
+              className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-orange" />
           </div>
         </div>
       </div>
@@ -335,7 +335,7 @@ function PaymentsReport() {
 
         {loading && !report ? (
           <div className="py-16 flex flex-col items-center gap-3 text-slate-400">
-            <Loader2 size={32} className="animate-spin text-[#FF7400]" />
+            <Loader2 size={32} className="animate-spin text-brand-orange" />
             <p className="text-sm font-medium">Loading payments…</p>
           </div>
         ) : !report || report.transactions.length === 0 ? (
@@ -419,7 +419,7 @@ interface StatTileProps {
 
 function StatTile({ icon, label, value, hint, loading, emphasis }: StatTileProps) {
   return (
-    <div className={`rounded-2xl border p-4 sm:p-5 shadow-sm ${emphasis ? "bg-[#FF7400] border-[#FF7400] text-white" : "bg-white border-slate-100"}`}>
+    <div className={`rounded-2xl border p-4 sm:p-5 shadow-sm ${emphasis ? "bg-brand-orange border-brand-orange text-white" : "bg-white border-slate-100"}`}>
       <div className={`flex items-center gap-2 text-xs font-bold ${emphasis ? "text-orange-100" : "text-slate-500"}`}>
         {icon}
         {label}
@@ -452,7 +452,7 @@ function Breakdown({ title, rows, total, label }: BreakdownProps) {
                 <span className="font-black text-slate-800">{rupees(r.amount)}</span>
               </div>
               <div className="mt-1.5 h-2 rounded-full bg-slate-100 overflow-hidden" role="img" aria-label={`${label(r.key)}: ${Math.round(share)}%`}>
-                <div className="h-full rounded-full bg-[#FF7400]" style={{ width: `${Math.max(share, 2)}%` }} />
+                <div className="h-full rounded-full bg-brand-orange" style={{ width: `${Math.max(share, 2)}%` }} />
               </div>
               <p className="text-[11px] text-slate-400 mt-1">{r.count} payment{r.count === 1 ? "" : "s"} · {Math.round(share)}%</p>
             </li>
@@ -508,7 +508,7 @@ function TrendChart({ days }: { days: Bucket[] }) {
               className="flex-1 h-full flex items-end min-w-[3px] max-w-[48px] group focus:outline-none"
             >
               <span
-                className={`w-full rounded-t-[4px] transition-colors ${hover === i ? "bg-[#C45A00]" : "bg-[#FF7400]"}`}
+                className={`w-full rounded-t-[4px] transition-colors ${hover === i ? "bg-[#C45A00]" : "bg-brand-orange"}`}
                 style={{ height: `${Math.max((b.amount / max) * 100, 1.5)}%` }}
               />
             </button>

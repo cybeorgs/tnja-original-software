@@ -188,19 +188,19 @@ export default function OfficialsDirectoryPage() {
         <div className="flex gap-3 shrink-0">
           <button 
             onClick={() => setIsMissingModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 bg-blue-50 text-blue-600 border border-blue-200 font-bold rounded-[2px] hover:bg-blue-100 transition-all text-sm shadow-sm cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-blue-50 text-blue-600 border border-blue-200 font-bold rounded-2xl hover:bg-blue-100 transition-all text-sm shadow-sm cursor-pointer"
           >
             <AlertCircle size={18} className="stroke-[2.5]" />
             Officials Status
           </button>
           
           <div 
-            className="p-[1.5px] rounded-[2px] shrink-0 inline-flex"
-            style={{ background: 'linear-gradient(to right, #552700 0%, #FF0E00 25%, #FFDA00 75%, #FF7400 100%)' }}
+            className="p-px rounded-full bg-slate-200 shrink-0 inline-flex"
+           
           >
             <button 
               onClick={handleExportCSV}
-              className="flex items-center gap-2 px-5 py-2.5 bg-white text-slate-800 font-bold rounded-[2px] hover:bg-slate-50 transition-all text-sm shadow-sm cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 bg-white text-slate-800 font-bold rounded-2xl hover:bg-slate-50 transition-all text-sm shadow-sm cursor-pointer"
             >
               <FileText size={18} className="stroke-[2.5]" />
               Export CSV
@@ -218,14 +218,14 @@ export default function OfficialsDirectoryPage() {
             placeholder="Search Officials"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 transition-all text-[13px] font-medium shadow-sm"
+            className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/30 transition-all text-[13px] font-medium shadow-sm"
           />
         </div>
-        <div className="flex gap-2 shrink-0 bg-slate-100 p-1.5 rounded-[2px]">
+        <div className="flex gap-2 shrink-0 bg-slate-100 p-1.5 rounded-2xl">
           <select
             value={districtFilter}
             onChange={(e) => setDistrictFilter(e.target.value)}
-            className="px-4 py-2 bg-white border border-slate-200 rounded-[2px] text-[13px] font-bold text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 transition-all shadow-sm cursor-pointer mr-2 h-full"
+            className="px-4 py-2 bg-white border border-slate-200 rounded-2xl text-[13px] font-bold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-orange/30 transition-all shadow-sm cursor-pointer mr-2 h-full"
           >
             <option value="ALL">All Districts</option>
             {Array.from(new Set(members.map(m => m.districtName).filter(Boolean))).sort().map(d => (
@@ -236,9 +236,9 @@ export default function OfficialsDirectoryPage() {
             <button
               key={g}
               onClick={() => setGenderFilter(g)}
-              className={`px-5 py-2 text-[13px] font-bold rounded-[2px] transition-all cursor-pointer ${
+              className={`px-5 py-2 text-[13px] font-bold rounded-2xl transition-all cursor-pointer ${
                 genderFilter === g 
-                  ? "bg-white text-[#FF7400] shadow-sm" 
+                  ? "bg-white text-brand-orange shadow-sm" 
                   : "text-slate-500 hover:text-slate-800 hover:bg-slate-50"
               }`}
             >
@@ -250,7 +250,7 @@ export default function OfficialsDirectoryPage() {
 
       {/* List Headers */}
       <div className="mt-4 hidden md:block">
-        <div className="grid grid-cols-[1.2fr_1.2fr_1fr_1.8fr_1fr_1fr_60px] gap-6 px-8 text-[#FF7400] font-black text-[14px] mb-4">
+        <div className="grid grid-cols-[1.2fr_1.2fr_1fr_1.8fr_1fr_1fr_60px] gap-6 px-8 text-slate-500 font-semibold text-[13px] mb-4">
           <div>Official</div>
           <div>Temporary Id</div>
           <div>Role</div>
@@ -265,7 +265,7 @@ export default function OfficialsDirectoryPage() {
       <div className="space-y-4">
         {loading ? (
           <div className="p-20 text-center flex flex-col items-center gap-4 bg-white rounded-2xl shadow-sm border border-slate-100">
-            <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+            <Loader2 size={40} className="animate-spin text-brand-orange" />
             <p className="text-slate-400 font-medium">Loading directory...</p>
           </div>
         ) : filteredMembers.length === 0 ? (
@@ -279,7 +279,7 @@ export default function OfficialsDirectoryPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.05 }}
-              className="bg-white rounded-[2px] shadow-sm hover:shadow-md transition-all p-4 px-8 flex flex-col md:grid md:grid-cols-[1.2fr_1.2fr_1fr_1.8fr_1fr_1fr_60px] md:items-center gap-6 border border-slate-100"
+              className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all p-4 px-8 flex flex-col md:grid md:grid-cols-[1.2fr_1.2fr_1fr_1.8fr_1fr_1fr_60px] md:items-center gap-6 border border-slate-100"
             >
               {/* Member */}
               <div className="flex items-center gap-3">
@@ -301,7 +301,7 @@ export default function OfficialsDirectoryPage() {
 
               {/* Role */}
               <div>
-                <span className="px-3 py-1.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-black text-[#FFDA00] inline-block text-center whitespace-pre-line leading-tight">
+                <span className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 inline-block text-center whitespace-pre-line leading-tight">
                   {member.role.replace("_", "\n")}
                 </span>
                 {member.isCoach && <span className="block mt-1 text-[10px] font-bold text-emerald-600">Coach</span>}
@@ -310,10 +310,10 @@ export default function OfficialsDirectoryPage() {
               {/* Contact */}
               <div className="flex flex-col gap-1.5 min-w-0">
                 <div className="flex items-center gap-2 text-[11px] font-medium text-slate-600">
-                  <Phone size={13} className="text-[#FF7400] stroke-[2] shrink-0" /> {member.mobileNumber}
+                  <Phone size={13} className="text-brand-orange stroke-[2] shrink-0" /> {member.mobileNumber}
                 </div>
                 <div className="flex items-center gap-2 text-[11px] font-medium text-slate-600 min-w-0">
-                  <Mail size={13} className="text-[#FF7400] stroke-[2] shrink-0" /> <span className="truncate">{member.email}</span>
+                  <Mail size={13} className="text-brand-orange stroke-[2] shrink-0" /> <span className="truncate">{member.email}</span>
                 </div>
               </div>
 
@@ -337,8 +337,8 @@ export default function OfficialsDirectoryPage() {
 
               {/* Status */}
               <div>
-                <span className="flex items-center gap-1.5 text-[12px] font-black text-red-600 uppercase tracking-wide">
-                  <div className="w-1.5 h-1.5 bg-red-600 rounded-full"></div>
+                <span className="flex items-center gap-1.5 text-[12px] font-semibold text-emerald-700 uppercase tracking-wide">
+                  <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
                   ACTIVE
                 </span>
               </div>
@@ -372,7 +372,7 @@ export default function OfficialsDirectoryPage() {
             >
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-orange-100 text-[#FF7400] rounded-2xl flex items-center justify-center font-bold text-xl overflow-hidden relative">
+                  <div className="w-12 h-12 bg-orange-100 text-brand-orange rounded-2xl flex items-center justify-center font-bold text-xl overflow-hidden relative">
                     {selectedMember.profilePhoto ? (
                       <img src={selectedMember.profilePhoto} alt={selectedMember.fullName} className="w-full h-full object-cover" />
                     ) : (
@@ -418,7 +418,7 @@ export default function OfficialsDirectoryPage() {
                                       href={val} 
                                       target="_blank" 
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-200 text-slate-600 hover:text-[#FF7400] hover:border-[#FF7400] rounded-md transition-all font-semibold text-xs shadow-sm"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-200 text-slate-600 hover:text-brand-orange hover:border-brand-orange rounded-md transition-all font-semibold text-xs shadow-sm"
                                     >
                                       <Eye size={12} />
                                       View
@@ -428,7 +428,7 @@ export default function OfficialsDirectoryPage() {
                                       download
                                       target="_blank" 
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FF7400] text-white hover:bg-[#E56900] rounded-md transition-all font-bold text-xs shadow-sm"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-orange text-white hover:bg-brand-orange-dark rounded-md transition-all font-bold text-xs shadow-sm"
                                     >
                                       <Download size={12} />
                                       Download
@@ -481,7 +481,7 @@ export default function OfficialsDirectoryPage() {
                 {/* State Level */}
                 <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200">
                   <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <Users size={18} className="text-[#FF7400]" />
+                    <Users size={18} className="text-brand-orange" />
                     State Level Officials
                   </h4>
                   <div className="flex gap-4">
@@ -503,7 +503,7 @@ export default function OfficialsDirectoryPage() {
                 {/* District Level */}
                 <div>
                   <h4 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <MapPin size={18} className="text-[#FF7400]" />
+                    <MapPin size={18} className="text-brand-orange" />
                     District & Zone Level Status
                   </h4>
                   {districts.length === 0 ? (

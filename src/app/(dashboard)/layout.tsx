@@ -285,7 +285,7 @@ export default function DashboardLayout({
   if (!membershipChecked) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
       </div>
     );
   }
@@ -413,7 +413,7 @@ export default function DashboardLayout({
   const currentNavItems = userStatus === "REPLAY" ? replayNavItems : [...navItems, { name: "Rankings", href: "/dashboard/rankings", icon: Medal }];
 
   return (
-    <div className="tnja-dashboard min-h-screen bg-slate-50 flex overflow-hidden print:overflow-visible print:bg-white print:min-h-0 print:block">
+    <div className="min-h-screen bg-slate-50 flex overflow-hidden print:overflow-visible print:bg-white print:min-h-0 print:block">
       {/* Global Toast */}
       <AnimatePresence>
         {toast && !isNotifOpen && (
@@ -425,9 +425,9 @@ export default function DashboardLayout({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "120%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="fixed top-6 right-6 z-[999] w-[min(360px,calc(100vw-3rem))] flex items-start gap-3 p-4 bg-white border border-slate-200 border-l-4 border-l-[#FF7400] rounded-xl shadow-2xl text-left cursor-pointer"
+            className="fixed top-6 right-6 z-[999] w-[min(360px,calc(100vw-3rem))] flex items-start gap-3 p-4 bg-white border border-slate-200 border-l-4 border-l-brand-orange rounded-xl shadow-2xl text-left cursor-pointer"
           >
-            <span className="w-9 h-9 rounded-full bg-orange-50 text-[#FF7400] flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-full bg-orange-50 text-brand-orange flex items-center justify-center shrink-0">
               <Bell size={18} />
             </span>
             <span className="min-w-0">
@@ -462,10 +462,10 @@ export default function DashboardLayout({
             >
               <div className="px-5 py-4 bg-white border-b border-slate-200 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2">
-                  <Bell size={18} className="text-[#FF7400]" />
+                  <Bell size={18} className="text-brand-orange" />
                   <h2 className="text-base font-black text-slate-800">Notifications</h2>
                   {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#FF7400] text-white text-[11px] font-black">{unreadCount} new</span>
+                    <span className="px-2 py-0.5 rounded-full bg-brand-orange text-white text-[11px] font-black">{unreadCount} new</span>
                   )}
                 </div>
                 <button
@@ -482,7 +482,7 @@ export default function DashboardLayout({
                   <button
                     onClick={() => saveNotifications(notifications.map(n => ({ ...n, read: true })))}
                     disabled={unreadCount === 0}
-                    className="text-[#FF7400] hover:underline disabled:text-slate-300 disabled:no-underline"
+                    className="text-brand-orange hover:underline disabled:text-slate-300 disabled:no-underline"
                   >
                     Mark all as read
                   </button>
@@ -510,7 +510,7 @@ export default function DashboardLayout({
                         exit={{ x: 80, opacity: 0, transition: { duration: 0.2 } }}
                         onClick={() => !notif.read && saveNotifications(notifications.map(n => n.id === notif.id ? { ...n, read: true } : n))}
                         className={`group relative bg-white border border-slate-200 rounded-xl p-4 pr-10 shadow-sm cursor-default ${
-                          notif.read ? "" : "border-l-4 border-l-[#FF7400]"
+                          notif.read ? "" : "border-l-4 border-l-brand-orange"
                         }`}
                       >
                         <p className={`text-sm leading-relaxed ${notif.read ? "text-slate-500" : "text-slate-800 font-semibold"}`}>
@@ -544,7 +544,7 @@ export default function DashboardLayout({
       {/* Sidebar */}
       <aside
         className={`
-          fixed md:relative z-50 h-screen transition-all duration-300 bg-white border-r border-slate-200 flex flex-col shadow-sm print:hidden
+          fixed md:relative shrink-0 z-50 h-screen transition-all duration-300 bg-white border-r border-slate-200 flex flex-col shadow-sm print:hidden
           ${isSidebarOpen ? "translate-x-0 w-64" : "-translate-x-full md:translate-x-0 w-64 md:w-[72px]"}
         `}
       >
@@ -555,7 +555,7 @@ export default function DashboardLayout({
               <img src={TNJA_LOGO} alt="Tamil Nadu Judo Association logo" className="w-11 h-11 object-contain shrink-0" />
               <div className="flex-grow overflow-hidden">
                 <p className="text-[11px] font-black text-slate-800 leading-tight truncate">TAMIL NADU JUDO</p>
-                <p className="text-[10px] font-bold text-[#FF7400] leading-tight truncate">ASSOCIATION 329/2017</p>
+                <p className="text-[10px] font-bold text-brand-orange leading-tight truncate">ASSOCIATION 329/2017</p>
               </div>
               <button
                 onClick={() => setIsSidebarOpen(false)}
@@ -605,19 +605,13 @@ export default function DashboardLayout({
                         isParentHighlighted ? "bg-orange-50" : "hover:bg-slate-50"
                       }`}
                     >
-                      <div
-                        style={{
-                          backgroundColor: isParentHighlighted ? "#FF7400" : "#FFA726",
-                          boxShadow: isParentHighlighted
-                            ? "0 4px 10px rgba(255,116,0,0.3)"
-                            : "0 2px 6px rgba(255,167,38,0.25)",
-                        }}
-                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all"
-                      >
-                        <item.icon size={17} color="#ffffff" />
+                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                        isParentHighlighted ? "bg-brand-orange text-white" : "text-slate-500"
+                      }`}>
+                        <item.icon size={18} />
                       </div>
                       <span className={`text-sm font-semibold flex-grow text-left ${
-                        isParentHighlighted ? "text-[#FF7400]" : "text-slate-700"
+                        isParentHighlighted ? "text-brand-orange" : "text-slate-700"
                       }`}>
                         {item.name}
                       </span>
@@ -634,9 +628,9 @@ export default function DashboardLayout({
                             key={child.name}
                             href={child.href}
                             onClick={() => { if (window.innerWidth < 768) setIsSidebarOpen(false); }}
-                            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#FF7400] hover:bg-orange-50 transition-all"
+                            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-orange hover:bg-orange-50 transition-all"
                           >
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#FFA726] shrink-0" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange-light shrink-0" />
                             {child.name}
                           </Link>
                         ))}
@@ -657,21 +651,15 @@ export default function DashboardLayout({
                       : "hover:bg-slate-50"
                   } ${!isSidebarOpen ? "justify-center" : ""}`}
                 >
-                  <div
-                    style={{
-                      backgroundColor: isParentHighlighted ? "#FF7400" : "#FFA726",
-                      boxShadow: isParentHighlighted
-                        ? "0 4px 10px rgba(255,116,0,0.3)"
-                        : "0 2px 6px rgba(255,167,38,0.25)",
-                    }}
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all"
-                  >
-                    <item.icon size={17} color="#ffffff" />
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                    isParentHighlighted ? "bg-brand-orange text-white" : "text-slate-500"
+                  }`}>
+                    <item.icon size={18} />
                   </div>
                   {isSidebarOpen && (
                     <span
                       className={`text-sm font-semibold ${
-                        isParentHighlighted ? "text-[#FF7400]" : "text-slate-700"
+                        isParentHighlighted ? "text-brand-orange" : "text-slate-700"
                       }`}
                     >
                       {item.name}
@@ -692,9 +680,9 @@ export default function DashboardLayout({
               onClick={() => switchView(userRole === "COACH" ? "OFFICE" : "COACH")}
               disabled={isSwitchingView}
               title={userRole === "COACH" ? `Switch to ${officeRole.replace(/_/g, " ").toLowerCase()} view` : "Switch to coach view"}
-              className={`flex items-center gap-3 px-2 py-2 mb-1 rounded-xl transition-all text-slate-600 hover:bg-orange-50 hover:text-[#FF7400] disabled:opacity-60 cursor-pointer ${!isSidebarOpen ? "w-auto justify-center" : "w-full"}`}
+              className={`flex items-center gap-3 px-2 py-2 mb-1 rounded-xl transition-all text-slate-600 hover:bg-orange-50 hover:text-brand-orange disabled:opacity-60 cursor-pointer ${!isSidebarOpen ? "w-auto justify-center" : "w-full"}`}
             >
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-orange-100 text-[#FF7400]">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-orange-100 text-brand-orange">
                 <ArrowLeftRight size={17} />
               </div>
               {isSidebarOpen && (
@@ -713,10 +701,10 @@ export default function DashboardLayout({
             href="/dashboard/settings"
             onClick={() => { if (window.innerWidth < 768) setIsSidebarOpen(false); }}
             className={`flex items-center gap-3 px-2 py-2 rounded-xl transition-all ${
-              pathname === "/dashboard/settings" ? "bg-orange-50 text-[#FF7400]" : "text-slate-600 hover:bg-slate-50 hover:text-slate-800"
+              pathname === "/dashboard/settings" ? "bg-orange-50 text-brand-orange" : "text-slate-600 hover:bg-slate-50 hover:text-slate-800"
             } ${!isSidebarOpen ? "w-auto justify-center" : "w-full"}`}
           >
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${pathname === "/dashboard/settings" ? "bg-[#FF7400] text-white" : "bg-slate-100 text-slate-500"}`}>
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${pathname === "/dashboard/settings" ? "bg-brand-orange text-white" : "bg-slate-100 text-slate-500"}`}>
               <Settings size={17} />
             </div>
             {isSidebarOpen && <span className="text-sm font-semibold">Settings</span>}
@@ -745,11 +733,11 @@ export default function DashboardLayout({
               <button 
                 onClick={() => setIsNotifOpen(!isNotifOpen)}
                 aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
-                className="p-2 text-slate-400 hover:text-[#FF7400] relative focus:outline-none transition-colors cursor-pointer"
+                className="p-2 text-slate-400 hover:text-brand-orange relative focus:outline-none transition-colors cursor-pointer"
               >
                 <Bell size={20} />
                 {unreadCount > 0 && (
-                  <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 bg-[#FF7400] text-white text-[10px] font-black rounded-full border-2 border-white flex items-center justify-center">
+                  <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 bg-brand-orange text-white text-[10px] font-black rounded-full border-2 border-white flex items-center justify-center">
                     {unreadCount > 9 ? "9+" : unreadCount}
                   </span>
                 )}
@@ -765,7 +753,7 @@ export default function DashboardLayout({
                   <p className="text-sm font-bold text-slate-800">{userName}</p>
                   <p className="text-xs text-slate-400 capitalize">{userRole?.replace("_", " ").toLowerCase()}</p>
                 </div>
-                <div className="w-9 h-9 md:w-10 md:h-10 bg-orange-50 rounded-full flex items-center justify-center text-[#FF7400] font-bold border-2 border-white shadow-sm shrink-0">
+                <div className="w-9 h-9 md:w-10 md:h-10 bg-orange-50 rounded-full flex items-center justify-center text-brand-orange font-bold border-2 border-white shadow-sm shrink-0">
                   {userName.charAt(0)}
                 </div>
               </button>
@@ -793,7 +781,7 @@ export default function DashboardLayout({
                             setIsProfileDropdownOpen(false);
                             router.push("/dashboard/profile");
                           }}
-                          className="w-full flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-orange-50 hover:text-[#FF7400] rounded-xl transition-colors text-sm font-bold text-left cursor-pointer"
+                          className="w-full flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-orange-50 hover:text-brand-orange rounded-xl transition-colors text-sm font-bold text-left cursor-pointer"
                         >
                           <User size={18} />
                           My Profile Details
@@ -803,7 +791,7 @@ export default function DashboardLayout({
                             setIsProfileDropdownOpen(false);
                             router.push("/dashboard/settings");
                           }}
-                          className="w-full flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-orange-50 hover:text-[#FF7400] rounded-xl transition-colors text-sm font-bold text-left cursor-pointer"
+                          className="w-full flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-orange-50 hover:text-brand-orange rounded-xl transition-colors text-sm font-bold text-left cursor-pointer"
                         >
                           <Settings size={18} />
                           Settings

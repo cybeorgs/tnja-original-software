@@ -1,5 +1,6 @@
 "use client";
 
+import { BloodGroupOptions } from "@/lib/bloodGroups";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -22,7 +23,6 @@ import {
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
 
-const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const MEMBER_ROLES = ["MEMBER", "DISTRICT_PRESIDENT", "DISTRICT_SECRETARY", "ZONE_PRESIDENT", "ZONE_SECRETARY", "STATE_PRESIDENT", "STATE_SECRETARY", "CEO"];
 const DISTRICT_OFFICES = ["DISTRICT_PRESIDENT", "DISTRICT_SECRETARY"];
 const ZONE_OFFICES = ["ZONE_PRESIDENT", "ZONE_SECRETARY"];
@@ -106,7 +106,7 @@ export default function ProfilePage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-[60vh] gap-3 text-slate-400">
-        <Loader2 size={28} className="animate-spin text-[#FF7400]" />
+        <Loader2 size={28} className="animate-spin text-brand-orange" />
         <span className="text-sm font-semibold">Loading your profile…</span>
       </div>
     );
@@ -117,7 +117,7 @@ export default function ProfilePage() {
       <div className="flex flex-col items-center justify-center h-[60vh] gap-4">
         <AlertCircle size={32} className="text-red-400" />
         <p className="text-slate-500 text-sm font-semibold">{error || "Profile not found"}</p>
-        <button onClick={() => window.location.reload()} className="px-5 py-2.5 bg-[#FF7400] text-white font-bold rounded-lg text-sm">Retry</button>
+        <button onClick={() => window.location.reload()} className="px-5 py-2.5 bg-brand-orange text-white font-bold rounded-lg text-sm">Retry</button>
       </div>
     );
   }
@@ -142,15 +142,15 @@ export default function ProfilePage() {
     <div className="max-w-5xl space-y-6">
       {/* Identity */}
       <section className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-5">
-        <div className="w-16 h-16 rounded-full bg-orange-50 border-2 border-[#FF7400] text-[#FF7400] flex items-center justify-center text-2xl font-black shrink-0 overflow-hidden">
+        <div className="w-16 h-16 rounded-full bg-orange-50 border-2 border-brand-orange text-brand-orange flex items-center justify-center text-2xl font-black shrink-0 overflow-hidden">
           {profile.profilePhoto ? <img src={profile.profilePhoto} alt="" className="w-full h-full object-cover" /> : name.charAt(0).toUpperCase()}
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-black text-slate-900 truncate">{name}</h1>
-            <span className="px-2 py-0.5 rounded bg-[#FF7400] text-white text-[11px] font-black uppercase tracking-wide">{roleLabel(role || "User")}</span>
+            <span className="px-2 py-0.5 rounded bg-brand-orange text-white text-[11px] font-black uppercase tracking-wide">{roleLabel(role || "User")}</span>
             {profile.officeRole && (
-              <span className="px-2 py-0.5 rounded bg-slate-900 text-[#FFDA00] text-[11px] font-black uppercase tracking-wide">{roleLabel(profile.officeRole)}</span>
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-black uppercase tracking-wide">{roleLabel(profile.officeRole)}</span>
             )}
             {profile.status && !isSuperAdmin && (
               <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold uppercase">{profile.status.replace(/_/g, " ")}</span>
@@ -170,7 +170,7 @@ export default function ProfilePage() {
         </div>
         {editable.length > 0 && !editing && (
           <button onClick={startEditing}
-            className="self-start md:self-center inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF7400] hover:bg-[#E56900] text-white text-sm font-bold rounded-lg transition-colors">
+            className="self-start md:self-center inline-flex items-center gap-2 px-4 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-bold rounded-lg transition-colors">
             <Pencil size={15} /> Edit Profile
           </button>
         )}
@@ -185,7 +185,7 @@ export default function ProfilePage() {
 
       {/* Edit form */}
       {editing && (
-        <section className="bg-white border-2 border-[#FF7400] rounded-xl p-6 space-y-5">
+        <section className="bg-white border-2 border-brand-orange rounded-xl p-6 space-y-5">
           <h2 className="text-sm font-black text-slate-800">Edit your details</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {editable.map((f) => (
@@ -193,13 +193,13 @@ export default function ProfilePage() {
                 <span className="text-xs font-bold text-slate-500">{f.label}</span>
                 {f.type === "blood" ? (
                   <select value={form[f.key] ?? ""} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
-                    className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#FF7400]">
+                    className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:border-brand-orange">
                     <option value="">Select</option>
-                    {BLOOD_GROUPS.map((b) => <option key={b} value={b}>{b}</option>)}
+                    <BloodGroupOptions current={form[f.key]} />
                   </select>
                 ) : (
                   <input value={form[f.key] ?? ""} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
-                    className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#FF7400]" />
+                    className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:border-brand-orange" />
                 )}
               </label>
             ))}
@@ -210,7 +210,7 @@ export default function ProfilePage() {
           </p>
           <div className="flex gap-3">
             <button onClick={save} disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF7400] hover:bg-[#E56900] text-white text-sm font-bold rounded-lg disabled:opacity-60">
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-bold rounded-lg disabled:opacity-60">
               {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Save changes
             </button>
             <button onClick={() => setEditing(false)} disabled={saving}
@@ -226,7 +226,7 @@ export default function ProfilePage() {
       )}
       {isPlayer && (
         <Notice>
-          To change your details, send an edit request from your <Link href="/dashboard/player" className="font-bold text-[#FF7400] hover:underline">player dashboard</Link>. Your coach approves it before you can edit.
+          To change your details, send an edit request from your <Link href="/dashboard/player" className="font-bold text-brand-orange hover:underline">player dashboard</Link>. Your coach approves it before you can edit.
         </Notice>
       )}
 
@@ -304,7 +304,7 @@ function Card({ title, icon, children }: { title: string; icon: React.ReactNode;
   return (
     <section className="bg-white border border-slate-200 rounded-xl p-5">
       <h2 className="flex items-center gap-2 text-sm font-black text-slate-800 mb-4">
-        <span className="text-[#FF7400]">{icon}</span>{title}
+        <span className="text-brand-orange">{icon}</span>{title}
       </h2>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-4">{children}</dl>
     </section>

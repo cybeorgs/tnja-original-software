@@ -11,7 +11,7 @@ export default function EntryFeeField({ value, onChange, inputClassName }: {
 }) {
   const isFree = value === "0";
   const pill = (on: boolean) =>
-    `flex-1 rounded-lg px-4 py-2 text-sm font-bold transition-all ${on ? "bg-[#FF7400] text-white shadow" : "text-slate-500 hover:text-slate-800"}`;
+    `flex-1 rounded-lg px-4 py-2 text-sm font-bold transition-all ${on ? "bg-brand-orange text-white shadow" : "text-slate-500 hover:text-slate-800"}`;
 
   return (
     <div>

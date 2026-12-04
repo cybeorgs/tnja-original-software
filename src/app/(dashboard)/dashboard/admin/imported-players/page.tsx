@@ -81,7 +81,7 @@ export default function ImportedPlayersPage() {
         <AlertCircle size={16} /> {error}
       </div>
     ) : (
-      <div className="flex justify-center py-24"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>
+      <div className="flex justify-center py-24"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>
     );
   }
 
@@ -129,7 +129,7 @@ export default function ImportedPlayersPage() {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
-            <h2 className="font-bold text-slate-800 flex items-center gap-2"><KeyRound size={18} className="text-[#FF7400]" /> Login emails</h2>
+            <h2 className="font-bold text-slate-800 flex items-center gap-2"><KeyRound size={18} className="text-brand-orange" /> Login emails</h2>
             <p className="text-sm text-slate-500 mt-1">
               {summary.sent} of {summary.emailable} players with an email address have been sent their login.
               {summary.pending > 0 && !job.running && <> <strong className="text-slate-700">{summary.pending}</strong> still to send.</>}
@@ -140,7 +140,7 @@ export default function ImportedPlayersPage() {
               <RefreshCw size={16} />
             </button>
             <button onClick={sendAll} disabled={job.running || starting || summary.pending === 0}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#FF7400] px-4 py-2 text-sm font-bold text-white hover:bg-[#E56900] disabled:opacity-50">
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-white hover:bg-brand-orange-dark disabled:opacity-50">
               {job.running || starting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
               {job.running ? "Sending…" : summary.pending === 0 ? "All sent" : `Send to ${summary.pending} players`}
             </button>
@@ -149,7 +149,7 @@ export default function ImportedPlayersPage() {
 
         <div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-[#FF7400] transition-all" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-brand-orange transition-all" style={{ width: `${pct}%` }} />
           </div>
           <p className="mt-1.5 text-xs text-slate-500 tabular-nums">{pct}%</p>
         </div>
@@ -194,7 +194,7 @@ export default function ImportedPlayersPage() {
             <div className="relative sm:w-64">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, club, district"
-                className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF7400]/40" />
+                className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
             </div>
           )}
         </div>

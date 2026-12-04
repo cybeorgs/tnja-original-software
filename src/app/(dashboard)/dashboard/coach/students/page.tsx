@@ -123,7 +123,7 @@ export default function CoachStudentsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search students by name..."
-          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
         />
       </div>
 
@@ -150,7 +150,7 @@ export default function CoachStudentsPage() {
       {/* Students List */}
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+          <Loader2 size={40} className="animate-spin text-brand-orange" />
         </div>
       ) : filteredStudents.length === 0 ? (
         <div className="text-center py-20 bg-white border border-slate-200 rounded-3xl">
@@ -175,7 +175,7 @@ export default function CoachStudentsPage() {
                   className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-md transition-all"
                 >
                   {/* Header with Profile Photo */}
-                  <div className="h-24 bg-gradient-to-br from-[#FF7400]/20 to-orange-100 relative">
+                  <div className="h-24 bg-gradient-to-br from-brand-orange/20 to-orange-100 relative">
                     {student.profilePhoto && (
                       <img
                         src={student.profilePhoto}
@@ -205,7 +205,7 @@ export default function CoachStudentsPage() {
                       {/* Win Rate Bar */}
                       <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-[#FF7400] to-orange-400 transition-all"
+                          className="h-full bg-gradient-to-r from-brand-orange to-orange-400 transition-all"
                           style={{ width: `${student.performance.winRate}%` }}
                         />
                       </div>

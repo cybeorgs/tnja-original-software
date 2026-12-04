@@ -1,5 +1,6 @@
 "use client";
 
+import { BloodGroupOptions } from "@/lib/bloodGroups";
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Eye, EyeOff, Key, Loader2, Save, UserCog, X } from "lucide-react";
 
@@ -9,9 +10,8 @@ type FieldType = "text" | "email" | "tel" | "textarea" | "date" | "int" | "float
 interface ProfileField { key: string; label: string; type: FieldType; section: string; required?: boolean }
 type Option = { id: string; name: string };
 
-const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "UNKNOWN"];
 
-const inputCls = "w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 focus:border-[#FF7400]/50 disabled:opacity-50";
+const inputCls = "w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/30 focus:border-brand-orange/50 disabled:opacity-50";
 const labelCls = "block text-[11px] font-black text-slate-400 uppercase tracking-wide mb-1.5";
 
 /** Stored value → form string */
@@ -171,7 +171,7 @@ export function EditUserModal({
     const label = (
       <label htmlFor={common.id} className={labelCls}>
         {f.label}{f.required ? " *" : ""}
-        {values[f.key] !== initial[f.key] && <span className="ml-1.5 normal-case tracking-normal text-[#FF7400]">• changed</span>}
+        {values[f.key] !== initial[f.key] && <span className="ml-1.5 normal-case tracking-normal text-brand-orange">• changed</span>}
       </label>
     );
     let input: React.ReactNode;
@@ -207,7 +207,8 @@ export function EditUserModal({
         input = (
           <select {...common} value={v} onChange={(e) => set(f.key, e.target.value)} className={inputCls}>
             <option value="">Select</option>
-            {[...new Set([...BLOOD_GROUPS, ...(v ? [v] : [])])].map((g) => <option key={g} value={g}>{g === "UNKNOWN" ? "Not known" : g}</option>)}
+            <BloodGroupOptions current={v} />
+            {v !== "UNKNOWN" && <option value="UNKNOWN">Not known</option>}
           </select>
         );
         break;
@@ -238,7 +239,7 @@ export function EditUserModal({
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2.5 bg-orange-100 text-[#FF7400] rounded-xl"><UserCog size={20} /></div>
+            <div className="p-2.5 bg-orange-100 text-brand-orange rounded-xl"><UserCog size={20} /></div>
             <div className="min-w-0">
               <h3 id="edit-user-title" className="text-lg font-black text-slate-800 truncate">Edit {user.fullName}</h3>
               <p className="text-xs font-semibold text-slate-500">{user.role.replace(/_/g, " ").toLowerCase()}</p>
@@ -251,7 +252,7 @@ export function EditUserModal({
         <div className="px-6 pt-3">
           <div className="inline-flex bg-slate-100 rounded-xl p-1">
             {([["profile", "Profile"], ["login", user.role === "STUDENT" ? "Login & match record" : "Login"]] as const).map(([k, l]) => (
-              <button key={k} onClick={() => { setTab(k); setError(""); }} className={`px-4 py-1.5 rounded-lg text-sm font-black ${tab === k ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500"}`}>
+              <button key={k} onClick={() => { setTab(k); setError(""); }} className={`px-4 py-1.5 rounded-lg text-sm font-black ${tab === k ? "bg-white text-brand-orange shadow-sm" : "text-slate-500"}`}>
                 {l}
               </button>
             ))}
@@ -268,7 +269,7 @@ export function EditUserModal({
 
           {tab === "profile" ? (
             loading ? (
-              <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-[#FF7400]" size={28} /></div>
+              <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-brand-orange" size={28} /></div>
             ) : (
               sections.map(([section, list]) => (
                 <section key={section}>
@@ -321,7 +322,7 @@ export function EditUserModal({
             <button
               onClick={tab === "profile" ? saveProfile : saveLogin}
               disabled={saving || (tab === "profile" && (loading || !changed.length))}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-50"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save
             </button>

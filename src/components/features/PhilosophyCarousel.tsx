@@ -82,7 +82,7 @@ const PhilosophyCarousel = () => {
   };
 
   return (
-    <section className="w-full bg-[#fafafa] pt-16 pb-16 md:pb-0 overflow-hidden">
+    <section className="w-full bg-slate-50 pt-16 pb-16 md:pb-0 overflow-hidden">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -98,7 +98,7 @@ const PhilosophyCarousel = () => {
           className="text-center mb-12 md:hidden"
         >
           <h2 className="text-3xl md:text-5xl font-extrabold text-black tracking-tight">
-            TNJA<span className="text-[#FF7400]"> Gallery</span>
+            TNJA<span className="text-brand-orange"> Gallery</span>
           </h2>
         </motion.div>
 
@@ -111,15 +111,15 @@ const PhilosophyCarousel = () => {
         >
           <div className="flex flex-col items-center gap-3">
             <span>The Legacy of Tamil Valor!</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF7400]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
           </div>
           <div className="flex flex-col items-center gap-3">
             <span>The Way of Discipline!</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF7400]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
           </div>
           <div className="flex flex-col items-center gap-3">
             <span>The Philosophy of Judo!</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF7400]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
           </div>
         </motion.div>
 
@@ -130,19 +130,19 @@ const PhilosophyCarousel = () => {
             initial={{ opacity: 0, rotate: 0 }}
             whileInView={{ opacity: 1, rotate: 360 }}
             transition={{ opacity: { duration: 1, delay: 1.5 }, rotate: { duration: 80, repeat: Infinity, ease: "linear" } }}
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full border border-[#FF7400]/20 border-dashed pointer-events-none"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full border border-brand-orange/20 border-dashed pointer-events-none"
           />
           <motion.div
             initial={{ opacity: 0, rotate: 0 }}
             whileInView={{ opacity: 1, rotate: -360 }}
             transition={{ opacity: { duration: 1, delay: 1.5 }, rotate: { duration: 100, repeat: Infinity, ease: "linear" } }}
-            className="absolute top-[8%] left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full border border-[#FF7400]/20 border-dashed pointer-events-none"
+            className="absolute top-[8%] left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full border border-brand-orange/20 border-dashed pointer-events-none"
           />
           <motion.div
             initial={{ opacity: 0, rotate: 0 }}
             whileInView={{ opacity: 1, rotate: 360 }}
             transition={{ opacity: { duration: 1, delay: 1.5 }, rotate: { duration: 120, repeat: Infinity, ease: "linear" } }}
-            className="absolute top-[16%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full border border-[#FF7400]/20 border-dashed pointer-events-none"
+            className="absolute top-[16%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full border border-brand-orange/20 border-dashed pointer-events-none"
           />
 
           {/* Left Navigation Arrow */}
@@ -151,7 +151,7 @@ const PhilosophyCarousel = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 1.6 }}
             onClick={prevSlide}
-            className="hidden md:flex absolute left-4 md:left-12 z-30 w-12 h-12 rounded-full border border-[#FF7400]/30 items-center justify-center bg-white hover:border-[#FF7400] shadow-sm transition-colors text-[#FF7400]"
+            className="hidden md:flex absolute left-4 md:left-12 z-30 w-12 h-12 rounded-full border border-brand-orange/30 items-center justify-center bg-white hover:border-brand-orange shadow-sm transition-colors text-brand-orange"
           >
             <ChevronLeft className="w-6 h-6" />
           </motion.button>
@@ -162,7 +162,7 @@ const PhilosophyCarousel = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 1.6 }}
             onClick={nextSlide}
-            className="hidden md:flex absolute right-4 md:right-12 z-30 w-12 h-12 rounded-full border border-[#FF7400]/30 items-center justify-center bg-white hover:border-[#FF7400] shadow-sm transition-colors text-[#FF7400]"
+            className="hidden md:flex absolute right-4 md:right-12 z-30 w-12 h-12 rounded-full border border-brand-orange/30 items-center justify-center bg-white hover:border-brand-orange shadow-sm transition-colors text-brand-orange"
           >
             <ChevronRight className="w-6 h-6" />
           </motion.button>
@@ -174,7 +174,7 @@ const PhilosophyCarousel = () => {
               initial={{ opacity: 0, scale: 0 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="absolute z-0 w-[400px] h-[400px] bg-[#FF7400]/15 blur-[60px] rounded-full pointer-events-none"
+              className="absolute z-0 w-[400px] h-[400px] bg-brand-orange/15 blur-[60px] rounded-full pointer-events-none"
             />
 
             {/* Extreme Left (-2) */}

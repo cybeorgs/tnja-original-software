@@ -27,7 +27,7 @@ const Button: React.FC<ButtonProps> = ({
   const baseStyles = "flex items-center justify-center font-bold transition-all whitespace-nowrap active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100";
   
   const variants = {
-    primary: "bg-gradient-to-b from-[#ff8c00] to-[#f26522] text-white shadow-[0_4px_12px_rgba(242,101,34,0.4)] hover:shadow-[0_6px_18px_rgba(242,101,34,0.5)] hover:-translate-y-0.5",
+    primary: "bg-gradient-to-b from-brand-orange-light to-brand-orange text-white shadow-[0_4px_12px_rgba(242,101,34,0.4)] hover:shadow-[0_6px_18px_rgba(242,101,34,0.5)] hover:-translate-y-0.5",
     outline: "border border-gray-300 text-gray-800 hover:bg-gray-50"
   };
 

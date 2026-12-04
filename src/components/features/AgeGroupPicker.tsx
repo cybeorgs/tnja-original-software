@@ -33,11 +33,11 @@ export default function AgeGroupPicker({ value, onChange, tournamentDate, gender
         onClick={() => onChange(allSelected ? [] : AGE_GROUPS.map((g) => g.name))}
         aria-pressed={allSelected}
         className={`mb-3 inline-flex items-center gap-3 rounded-xl border px-4 py-2.5 text-sm font-bold transition-all ${
-          allSelected ? "border-[#FF7400] bg-[#FF7400] text-white" : "border-dashed border-[#FF7400]/50 bg-orange-50 text-[#FF7400] hover:border-[#FF7400]"
+          allSelected ? "border-brand-orange bg-brand-orange text-white" : "border-dashed border-brand-orange/50 bg-orange-50 text-brand-orange hover:border-brand-orange"
         }`}
       >
         All age groups
-        <span className={`text-xs ${allSelected ? "text-white/80" : "text-[#FF7400]/70"}`}>{selected.length}/{AGE_GROUPS.length}</span>
+        <span className={`text-xs ${allSelected ? "text-white/80" : "text-brand-orange/70"}`}>{selected.length}/{AGE_GROUPS.length}</span>
       </button>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,7 +54,7 @@ export default function AgeGroupPicker({ value, onChange, tournamentDate, gender
               onClick={() => toggle(g.name)}
               aria-pressed={on}
               className={`flex flex-col gap-1 rounded-xl border px-3 py-2.5 text-left transition-all ${
-                on ? "border-[#FF7400] bg-[#FF7400] text-white" : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#FF7400]/30 hover:bg-slate-100"
+                on ? "border-brand-orange bg-brand-orange text-white" : "border-slate-200 bg-slate-50 text-slate-700 hover:border-brand-orange/30 hover:bg-slate-100"
               }`}
             >
               <span className="flex w-full items-start justify-between gap-2">

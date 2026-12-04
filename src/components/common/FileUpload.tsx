@@ -132,7 +132,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             ? (layout === "passport" ? "border-transparent" : "border-green-300 bg-green-50/20")
             : error || uploadError
             ? "border-red-300 bg-red-50/20"
-            : "border-orange-200 hover:border-[#FF7400] bg-gray-50/50 hover:bg-orange-50/5 cursor-pointer"
+            : "border-orange-200 hover:border-brand-orange bg-gray-50/50 hover:bg-orange-50/5 cursor-pointer"
         }`}
       >
         <input
@@ -147,7 +147,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
         {uploading ? (
           // Uploading State
           <div className="flex flex-col items-center justify-center py-4 space-y-3 h-full w-full">
-            <Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand-orange animate-spin" />
             <p className="text-xs font-medium text-gray-600 text-center">Uploading...</p>
           </div>
         ) : value ? (
@@ -227,18 +227,18 @@ const FileUpload: React.FC<FileUploadProps> = ({
         ) : (
           // Default Upload Prompt
           <div className="flex flex-col items-center justify-center py-3 space-y-2 text-center h-full w-full">
-            <div className="p-3 bg-orange-50 text-[#FF7400] rounded-full group-hover:scale-105 transition-transform duration-200">
+            <div className="p-3 bg-orange-50 text-brand-orange rounded-full group-hover:scale-105 transition-transform duration-200">
               <Upload size={24} />
             </div>
             {layout === "passport" ? (
               <div className="flex flex-col items-center gap-1">
-                <span className="text-sm font-bold text-[#FF7400] hover:underline leading-tight">Upload Photo</span>
+                <span className="text-sm font-bold text-brand-orange hover:underline leading-tight">Upload Photo</span>
                 <p className="text-[10px] text-gray-400 font-medium px-1 leading-tight">{helperText}</p>
               </div>
             ) : (
               <>
                 <div>
-                  <span className="text-sm font-bold text-[#FF7400] hover:underline">Click to upload</span>
+                  <span className="text-sm font-bold text-brand-orange hover:underline">Click to upload</span>
                   <span className="text-sm text-gray-500 font-medium"> or drag and drop</span>
                 </div>
                 <p className="text-xs text-gray-400 font-medium">{helperText}</p>

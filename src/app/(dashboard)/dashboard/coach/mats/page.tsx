@@ -49,7 +49,7 @@ export default function MyMatsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
       </div>
     );
   }
@@ -93,7 +93,7 @@ export default function MyMatsPage() {
               className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:border-orange-200 transition-all group flex flex-col h-full"
             >
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400 group-hover:bg-orange-50 group-hover:text-[#FF7400] transition-colors shrink-0">
+                <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400 group-hover:bg-orange-50 group-hover:text-brand-orange transition-colors shrink-0">
                   <Trophy size={24} />
                 </div>
                 <div className="bg-orange-100 text-orange-700 px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 border border-orange-200">
@@ -102,7 +102,7 @@ export default function MyMatsPage() {
               </div>
 
               <div className="flex-1 space-y-3">
-                <h3 className="font-black text-slate-800 text-lg leading-tight group-hover:text-[#FF7400] transition-colors line-clamp-2">
+                <h3 className="font-black text-slate-800 text-lg leading-tight group-hover:text-brand-orange transition-colors line-clamp-2">
                   {assignment.tournament.title}
                 </h3>
                 
@@ -116,7 +116,7 @@ export default function MyMatsPage() {
 
               <Link
                 href={`/dashboard/coach/mats/${assignment.tournamentId}?mat=${assignment.matNumber}`}
-                className="mt-6 flex items-center justify-center gap-2 w-full py-3.5 bg-slate-50 text-slate-700 font-bold rounded-xl group-hover:bg-[#FF7400] group-hover:text-white transition-all"
+                className="mt-6 flex items-center justify-center gap-2 w-full py-3.5 bg-slate-50 text-slate-700 font-bold rounded-xl group-hover:bg-brand-orange group-hover:text-white transition-all"
               >
                 Open Mat Dashboard <ArrowRight size={18} />
               </Link>

@@ -92,7 +92,7 @@ export default function SettingsPage() {
             <button
               onClick={clearNotifications}
               disabled={notificationCount === 0}
-              className="px-3.5 py-2 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-700 text-sm font-bold rounded-lg disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-700"
+              className="px-3.5 py-2 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-700 text-sm font-bold rounded-lg disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-700"
             >
               Clear
             </button>
@@ -147,7 +147,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section>
       <h2 className="text-xs font-black text-slate-400 uppercase tracking-wider mb-2">{title}</h2>
-      <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">{children}</div>
+      <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100">{children}</div>
     </section>
   );
 }
@@ -164,7 +164,7 @@ function Row({ icon, title, text, action, tone }: RowProps) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-4">
       <div className="flex items-start gap-3 flex-1 min-w-0">
-        <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${tone === "danger" ? "bg-red-50 text-red-500" : "bg-orange-50 text-[#FF7400]"}`}>
+        <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${tone === "danger" ? "bg-red-50 text-red-500" : "bg-orange-50 text-brand-orange"}`}>
           {icon}
         </span>
         <div className="min-w-0">
@@ -180,7 +180,7 @@ function Row({ icon, title, text, action, tone }: RowProps) {
 function LinkButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href}
-      className="inline-flex items-center gap-1 px-3.5 py-2 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-700 text-sm font-bold rounded-lg">
+      className="inline-flex items-center gap-1 px-3.5 py-2 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-700 text-sm font-bold rounded-lg">
       {children} <ChevronRight size={14} />
     </Link>
   );

@@ -241,13 +241,13 @@ export function WeighInTab({
         </div>
         <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
           <p className="text-[10px] uppercase font-black text-slate-400 tracking-wider">Still to weigh</p>
-          <p className="text-2xl font-black text-[#FF7400] mt-1">{totals.players - totals.done}</p>
+          <p className="text-2xl font-black text-brand-orange mt-1">{totals.players - totals.done}</p>
         </div>
       </div>
 
       <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-5">
         <div className="flex items-center gap-2">
-          <Scale size={18} className="text-[#FF7400]" />
+          <Scale size={18} className="text-brand-orange" />
           <h3 className="font-black text-slate-800 text-base">Category Weigh-In</h3>
         </div>
 
@@ -258,7 +258,7 @@ export function WeighInTab({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Or find a player by name or ID"
-            className="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+            className="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
           />
         </div>
 
@@ -416,7 +416,7 @@ export function WeighInTab({
                           onKeyDown={(e) => { if (e.key === "Enter" && weight) weighIn(p, "CHECK"); }}
                           disabled={!registrationClosed || isBusy}
                           placeholder="Scale kg"
-                          className="w-28 px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:outline-none focus:border-[#FF7400] disabled:bg-slate-50"
+                          className="w-28 px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm focus:outline-none focus:border-brand-orange disabled:bg-slate-50"
                         />
                         <button
                           onClick={() => weighIn(p, "CHECK")}
@@ -444,7 +444,7 @@ export function WeighInTab({
                             <button
                               onClick={() => weighIn(p, "MOVE")}
                               disabled={isBusy}
-                              className="px-3 py-2 rounded-xl bg-[#FF7400] hover:bg-orange-600 text-white text-xs font-black disabled:opacity-50 inline-flex items-center gap-1"
+                              className="px-3 py-2 rounded-xl bg-brand-orange hover:bg-orange-600 text-white text-xs font-black disabled:opacity-50 inline-flex items-center gap-1"
                             >
                               <ArrowRight size={14} /> Move to {check.weightCategory}
                             </button>

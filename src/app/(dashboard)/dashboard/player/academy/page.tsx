@@ -103,7 +103,7 @@ export default function MyCoachAndClubPage() {
   };
 
   if (error) return <p className="py-20 text-center text-red-500 font-semibold">{error}</p>;
-  if (!mine) return <div className="py-24 flex justify-center"><Loader2 className="w-9 h-9 text-[#FF7400] animate-spin" /></div>;
+  if (!mine) return <div className="py-24 flex justify-center"><Loader2 className="w-9 h-9 text-brand-orange animate-spin" /></div>;
 
   const pendingJoin = (t: "COACH" | "CLUB") => mine.requests.find((r) => r.kind === "JOIN" && r.target === t && r.status === "PENDING");
   const pendingRelease = mine.requests.find((r) => r.kind === "RELEASE" && r.status === "PENDING");
@@ -232,7 +232,7 @@ function Slot({ title, icon, current, pending, leaving, busy, onFind, onCancel }
   return (
     <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <span className="p-2 rounded-lg bg-orange-50 text-[#FF7400]">{icon}</span>
+        <span className="p-2 rounded-lg bg-orange-50 text-brand-orange">{icon}</span>
         <h2 className="font-bold text-slate-800">{title}</h2>
         {leaving && <span className="ml-auto px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-xs font-bold">Release pending</span>}
       </div>
@@ -257,7 +257,7 @@ function Slot({ title, icon, current, pending, leaving, busy, onFind, onCancel }
       ) : (
         <div className="space-y-3">
           <p className="text-sm text-slate-500">You don&apos;t have a {title.toLowerCase()} yet.</p>
-          <button onClick={onFind} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF7400] hover:bg-[#E56900] text-white text-sm font-bold">
+          <button onClick={onFind} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-bold">
             <Search size={15} /> Find a {title.toLowerCase()}
           </button>
         </div>
@@ -324,12 +324,12 @@ function Finder({ type, defaultDistrictId, busy, onClose, onApply }: {
             <span className="text-xs font-bold text-slate-500">Message (optional)</span>
             <textarea value={message} onChange={(e) => setMessage(e.target.value.slice(0, 500))} rows={4}
               placeholder={`Introduce yourself to the ${label}…`}
-              className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
+              className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
           </label>
           <div className="flex justify-end gap-3">
             <button onClick={() => setChosen(null)} className="px-4 py-2.5 border border-slate-200 rounded-lg text-sm font-bold text-slate-600">Back</button>
             <button onClick={() => onApply(chosen.id, message)} disabled={busy}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-lg text-sm font-bold disabled:opacity-60">
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-lg text-sm font-bold disabled:opacity-60">
               {busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Send Application
             </button>
           </div>
@@ -340,7 +340,7 @@ function Finder({ type, defaultDistrictId, busy, onClose, onApply }: {
             <div className="relative flex-1">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${label} by name…`}
-                className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
+                className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
             </div>
             <select value={districtId} onChange={(e) => setDistrictId(e.target.value)} aria-label="District"
               className="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700">
@@ -350,7 +350,7 @@ function Finder({ type, defaultDistrictId, busy, onClose, onApply }: {
           </div>
           <div className="overflow-y-auto">
             {!options ? (
-              <div className="py-12 flex justify-center"><Loader2 className="w-7 h-7 text-[#FF7400] animate-spin" /></div>
+              <div className="py-12 flex justify-center"><Loader2 className="w-7 h-7 text-brand-orange animate-spin" /></div>
             ) : options.length === 0 ? (
               <p className="py-12 text-center text-sm text-slate-400">No {label}s found. Try another district.</p>
             ) : (
@@ -366,7 +366,7 @@ function Finder({ type, defaultDistrictId, busy, onClose, onApply }: {
                         {o.presentGradeInJudo && <span>{o.presentGradeInJudo}</span>}
                       </p>
                     </div>
-                    <button onClick={() => setChosen(o)} className="px-4 py-2 rounded-lg border border-orange-200 text-[#FF7400] text-sm font-bold hover:bg-orange-50">Apply</button>
+                    <button onClick={() => setChosen(o)} className="px-4 py-2 rounded-lg border border-orange-200 text-brand-orange text-sm font-bold hover:bg-orange-50">Apply</button>
                   </li>
                 ))}
               </ul>
@@ -400,19 +400,19 @@ function ReleaseDialog({ hasCoach, hasClub, busy, onClose, onSubmit }: {
         <div className="flex flex-wrap gap-2">
           {choices.map((c) => (
             <button key={c.id} onClick={() => setTarget(c.id)}
-              className={`px-4 py-2 rounded-lg text-sm font-bold border ${target === c.id ? "bg-[#FF7400] text-white border-[#FF7400]" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
+              className={`px-4 py-2 rounded-lg text-sm font-bold border ${target === c.id ? "bg-brand-orange text-white border-brand-orange" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
               {c.label}
             </button>
           ))}
         </div>
         <p className="flex items-start gap-2 text-sm text-slate-600 bg-slate-50 rounded-lg p-3">
-          <AlertCircle size={16} className="mt-0.5 shrink-0 text-[#FF7400]" />
+          <AlertCircle size={16} className="mt-0.5 shrink-0 text-brand-orange" />
           This must be approved by {approvers}. Until then you stay with them.
         </p>
         <label className="block">
           <span className="text-xs font-bold text-slate-500">Reason (optional)</span>
           <textarea value={message} onChange={(e) => setMessage(e.target.value.slice(0, 500))} rows={3}
-            className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
+            className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
         </label>
         <div className="flex justify-end gap-3">
           <button onClick={onClose} className="px-4 py-2.5 border border-slate-200 rounded-lg text-sm font-bold text-slate-600">Cancel</button>

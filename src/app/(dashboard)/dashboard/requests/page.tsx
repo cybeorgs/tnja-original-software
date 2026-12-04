@@ -100,14 +100,14 @@ export default function StudentRequestsPage() {
   return (
     <div className="max-w-5xl space-y-6 pb-12">
       <header>
-        <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3"><Inbox className="text-[#FF7400]" /> Student Requests</h1>
+        <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3"><Inbox className="text-brand-orange" /> Student Requests</h1>
         <p className="text-slate-500 mt-1">Players applying to join you, or asking to be released. A release needs both the coach and the club to approve.</p>
       </header>
 
       <div className="flex bg-white p-1 rounded-2xl border border-slate-200 w-fit">
         {(["pending", "history"] as const).map((s) => (
           <button key={s} onClick={() => changeScope(s)}
-            className={`px-5 py-2 rounded-xl text-sm font-bold ${scope === s ? "bg-[#FF7400] text-white" : "text-slate-500 hover:bg-slate-50"}`}>
+            className={`px-5 py-2 rounded-xl text-sm font-bold ${scope === s ? "bg-brand-orange text-white" : "text-slate-500 hover:bg-slate-50"}`}>
             {s === "pending" ? "Pending" : "History"}
           </button>
         ))}
@@ -122,7 +122,7 @@ export default function StudentRequestsPage() {
       )}
 
       {!items ? (
-        <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>
+        <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>
       ) : items.length === 0 ? (
         <div className="py-16 text-center bg-white rounded-2xl border border-slate-200">
           <Inbox size={36} className="mx-auto text-slate-300 mb-2" />
@@ -133,7 +133,7 @@ export default function StudentRequestsPage() {
           {items.map((r) => (
             <li key={r.id} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
               <div className="flex flex-col sm:flex-row gap-4">
-                <div className="w-12 h-12 shrink-0 rounded-xl bg-orange-50 text-[#FF7400] flex items-center justify-center font-black text-lg overflow-hidden">
+                <div className="w-12 h-12 shrink-0 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center font-black text-lg overflow-hidden">
                   {r.player.profilePhoto
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={r.player.profilePhoto} alt="" className="w-full h-full object-cover" />

@@ -199,7 +199,7 @@ export default function EventBannerField({ value, onChange }: EventBannerFieldPr
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
               aria-label="Zoom"
-              className="flex-1 accent-[#FF7400]"
+              className="flex-1 accent-brand-orange"
             />
             <button type="button" onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z + 0.1).toFixed(2)))} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Zoom in">
               <ZoomIn size={16} />
@@ -228,7 +228,7 @@ export default function EventBannerField({ value, onChange }: EventBannerFieldPr
               type="button"
               onClick={applyCrop}
               disabled={uploading || !pos}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-60"
             >
               {uploading ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} Use this banner
             </button>
@@ -277,14 +277,14 @@ export default function EventBannerField({ value, onChange }: EventBannerFieldPr
           onDragLeave={() => setDragOver(false)}
           onDrop={(e) => { e.preventDefault(); setDragOver(false); pickFile(e.dataTransfer.files?.[0]); }}
           className={`flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
-            dragOver ? "border-[#FF7400] bg-orange-50" : error ? "border-red-300 bg-red-50/20" : "border-orange-200 bg-gray-50/50 hover:border-[#FF7400]"
+            dragOver ? "border-brand-orange bg-orange-50" : error ? "border-red-300 bg-red-50/20" : "border-orange-200 bg-gray-50/50 hover:border-brand-orange"
           }`}
         >
-          <div className="rounded-full bg-orange-50 p-3 text-[#FF7400]">
+          <div className="rounded-full bg-orange-50 p-3 text-brand-orange">
             {uploading ? <Loader2 size={24} className="animate-spin" /> : dragOver ? <ImageIcon size={24} /> : <Upload size={24} />}
           </div>
           <div>
-            <span className="text-sm font-bold text-[#FF7400]">{uploading ? "Uploading…" : "Click to upload"}</span>
+            <span className="text-sm font-bold text-brand-orange">{uploading ? "Uploading…" : "Click to upload"}</span>
             {!uploading && <span className="text-sm font-medium text-gray-500"> or drag and drop</span>}
           </div>
           <p className="text-xs font-medium text-gray-400">
@@ -296,7 +296,7 @@ export default function EventBannerField({ value, onChange }: EventBannerFieldPr
       {error && !source && (
         <p className="flex items-center gap-1.5 text-xs font-semibold text-red-500"><AlertCircle size={14} /> {error}</p>
       )}
-      <a href={EVENT_BANNER_TEMPLATE} download className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF7400] hover:underline">
+      <a href={EVENT_BANNER_TEMPLATE} download className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:underline">
         <Download size={14} /> Download banner template ({OUT_W} × {OUT_H} px)
       </a>
     </div>

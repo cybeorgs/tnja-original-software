@@ -118,7 +118,7 @@ export function PendingWeighIn({ tournamentId, players, onPlayersChange, onChang
                     inputMode="decimal"
                     placeholder="kg"
                     aria-label={`Scale weight of ${p.name}`}
-                    className="w-20 h-8 pl-2 pr-7 text-sm font-bold border border-slate-200 rounded-lg bg-white outline-none focus:border-[#FF7400]"
+                    className="w-20 h-8 pl-2 pr-7 text-sm font-bold border border-slate-200 rounded-lg bg-white outline-none focus:border-brand-orange"
                   />
                   <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">kg</span>
                 </div>
@@ -166,7 +166,7 @@ export function WeighInGateModal({ tournamentId, title, players, onClose, onChan
   const [list, setList] = useState(players);
   const done = list.length > 0 && list.every((p) => p.weighInStatus === "PASSED");
   return createPortal(
-    <div className="tnja-dashboard fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onClick={onClose}>
       <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} className="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -185,7 +185,7 @@ export function WeighInGateModal({ tournamentId, title, players, onClose, onChan
         <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
           <button onClick={onClose} className="h-10 px-5 rounded-xl text-sm font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100">Cancel</button>
           <button onClick={() => onReady(list)} disabled={!done}
-            className="h-10 px-5 rounded-xl text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed">
+            className="h-10 px-5 rounded-xl text-sm font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed">
             Make the draw
           </button>
         </div>

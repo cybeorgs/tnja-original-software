@@ -128,7 +128,7 @@ export function BracketView({
   };
   const dndCls = (ri: number, place: number) => {
     if (!canDrag || ri !== 0) return "";
-    if (dragOver === place) return " cursor-grab ring-2 ring-inset ring-[#FF7400] bg-orange-50";
+    if (dragOver === place) return " cursor-grab ring-2 ring-inset ring-brand-orange bg-orange-50";
     if (dragFrom === place) return " cursor-grabbing opacity-40";
     return " cursor-grab";
   };
@@ -210,14 +210,14 @@ export function BracketView({
       </motion.span>
     );
   };
-  const latestRowCls = (ri: number, place: number) => (isLatest(ri, place) ? " ring-2 ring-inset ring-[#FF7400] bg-orange-50" : "");
+  const latestRowCls = (ri: number, place: number) => (isLatest(ri, place) ? " ring-2 ring-inset ring-brand-orange bg-orange-50" : "");
 
   return (
     <div className="space-y-4">
       {!hideHeader && (
       <div className="flex items-center justify-between bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
         <div className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-lg bg-orange-100 flex items-center justify-center font-black text-[#FF7400] text-[10px]">
+          <div className="w-7 h-7 rounded-lg bg-orange-100 flex items-center justify-center font-black text-brand-orange text-[10px]">
             IJF
           </div>
           <div>
@@ -233,7 +233,7 @@ export function BracketView({
       )}
       {canDrag && (
         <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-          <GripVertical size={14} className="text-[#FF7400]" /> Drag a player (from the list on the left or in the first round) onto another place to swap them — drop onto a BYE to move the BYE. Saves straight away; locked once the category starts.
+          <GripVertical size={14} className="text-brand-orange" /> Drag a player (from the list on the left or in the first round) onto another place to swap them — drop onto a BYE to move the BYE. Saves straight away; locked once the category starts.
         </p>
       )}
       <div className="flex gap-6">
@@ -262,7 +262,7 @@ export function BracketView({
                     title={canDrag && placeOf.has(p.id) ? "Drag onto a first-round place to move this player there (swaps with whoever is there)" : undefined}
                     className={`flex items-center gap-2 py-1 px-1 -mx-1 rounded-lg transition-all duration-300 ${revealing && !drawnIds.has(p.id) ? "opacity-25" : ""} ${
                       canDrag && placeOf.has(p.id)
-                        ? `cursor-grab active:cursor-grabbing hover:bg-orange-50 ${dragFrom === placeOf.get(p.id) ? "bg-orange-100 ring-1 ring-[#FF7400]" : ""}`
+                        ? `cursor-grab active:cursor-grabbing hover:bg-orange-50 ${dragFrom === placeOf.get(p.id) ? "bg-orange-100 ring-1 ring-brand-orange" : ""}`
                         : ""
                     }`}
                   >
@@ -409,7 +409,7 @@ export function BracketView({
                         <button
                           onClick={() => onEditResult(match)}
                           title={match.correctedFrom !== undefined ? "Result was corrected. Click to change the winner again" : "Change the winner of this match (later matches update)"}
-                          className="text-[8px] font-black transition-colors flex items-center gap-0.5 text-slate-400 hover:text-[#FF7400]"
+                          className="text-[8px] font-black transition-colors flex items-center gap-0.5 text-slate-400 hover:text-brand-orange"
                         >
                           <Pencil size={8} /> {match.correctedFrom !== undefined ? "Edited" : "Edit"}
                         </button>
@@ -418,7 +418,7 @@ export function BracketView({
                         <button
                           onClick={() => onOpenScoreboard(match)}
                           title="Open the scoreboard for this match"
-                          className="h-[18px] px-2 rounded-md text-[10px] font-black flex items-center gap-1 text-white bg-[#FF7400] hover:bg-orange-600 active:scale-95 shadow-sm transition-all"
+                          className="h-[18px] px-2 rounded-md text-[10px] font-black flex items-center gap-1 text-white bg-brand-orange hover:bg-orange-600 active:scale-95 shadow-sm transition-all"
                         >
                           <Monitor size={11} /> Scoreboard
                         </button>

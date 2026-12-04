@@ -59,14 +59,14 @@ export default function LocationsPage() {
               placeholder="Search taluks..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400] transition-all shadow-sm"
+              className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange transition-all shadow-sm"
             />
           </div>
 
           <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
             {loading ? (
               <div className="p-20 text-center flex flex-col items-center gap-4">
-                <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+                <Loader2 size={40} className="animate-spin text-brand-orange" />
                 <p className="text-slate-400 font-medium">Analyzing locations...</p>
               </div>
             ) : (
@@ -92,7 +92,7 @@ export default function LocationsPage() {
                       >
                         <td className="px-8 py-6">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-orange-50 text-[#FF7400] rounded-xl flex items-center justify-center font-bold">
+                            <div className="w-10 h-10 bg-orange-50 text-brand-orange rounded-xl flex items-center justify-center font-bold">
                               {taluk.name.charAt(0)}
                             </div>
                             <span className="font-bold text-slate-800">{taluk.name}</span>
@@ -105,10 +105,10 @@ export default function LocationsPage() {
                           <span className="text-sm font-bold text-slate-800">{taluk.members}</span>
                         </td>
                         <td className="px-8 py-6 text-center">
-                          <span className="text-sm font-medium text-[#FF7400] bg-orange-50 px-3 py-1 rounded-full">{taluk.players}</span>
+                          <span className="text-sm font-medium text-brand-orange bg-orange-50 px-3 py-1 rounded-full">{taluk.players}</span>
                         </td>
                         <td className="px-8 py-6 text-right">
-                          <button className="text-slate-400 group-hover:text-[#FF7400] transition-colors">
+                          <button className="text-slate-400 group-hover:text-brand-orange transition-colors">
                             <ArrowRight size={20} />
                           </button>
                         </td>
@@ -123,7 +123,7 @@ export default function LocationsPage() {
 
         {/* Quick Insights */}
         <div className="space-y-6">
-          <div className="bg-[#FF7400] rounded-3xl p-8 text-white shadow-xl shadow-orange-500/20">
+          <div className="bg-brand-orange rounded-3xl p-8 text-white shadow-xl shadow-orange-500/20">
             <h3 className="text-xl font-bold mb-4">Total District Registrations</h3>
             <div className="flex items-end gap-3 mb-6">
               <span className="text-5xl font-bold">{totalDistrictMembers}</span>
@@ -144,7 +144,7 @@ export default function LocationsPage() {
               {taluks.slice(0, 3).map((item, idx) => (
                 <div key={item.id} className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-2 h-8 ${idx === 0 ? "bg-[#FF7400]" : idx === 1 ? "bg-purple-500" : "bg-emerald-500"} rounded-full`}></div>
+                    <div className={`w-2 h-8 ${idx === 0 ? "bg-brand-orange" : idx === 1 ? "bg-purple-500" : "bg-emerald-500"} rounded-full`}></div>
                     <div>
                       <h4 className="text-sm font-bold text-slate-800">{item.name}</h4>
                       <p className="text-xs text-slate-400">Region</p>

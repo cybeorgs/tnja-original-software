@@ -10,7 +10,7 @@ export interface PlayerRegistrationData {
   age: number;
   bloodGroup: string;
   mobileNumber: string;
-  alternateMobileNumber: string;
+  emergencyMobileNumber: string;
   email: string;
   aadhaarNumber: string;
   address: string;

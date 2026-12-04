@@ -6,21 +6,18 @@ import Button from '@/components/common/Button';
 import { Search, Check, Asterisk, User, MapPin, GraduationCap, Calendar } from 'lucide-react';
 import { PlayerRegistrationData } from '@/types/registration';
 import FileUpload from '@/components/common/FileUpload';
+import FormSectionHeader from './FormSectionHeader';
+import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
+import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
 import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
 
-const SectionHeader = ({ title }: { title: string }) => (
-  <div className="bg-[#F8F9FA] border border-[#E9ECEF] py-4 px-6 mb-8 rounded-sm">
-    <h2 className="text-lg font-bold text-[#2B1300] tracking-tight">{title}</h2>
-  </div>
-);
-
 const InputField = ({ label, name, placeholder, required = false, type = "text", icon: Icon, value, onChange, maxLength, min, disabled = false, autoComplete }: any) => (
   <div className="flex flex-col gap-2 w-full">
-    <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+    <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
       {label} {required && <RequiredSymbol />}
     </label>
     <div className="relative">
@@ -36,10 +33,10 @@ const InputField = ({ label, name, placeholder, required = false, type = "text",
         min={min}
         disabled={disabled}
         autoComplete={autoComplete}
-        className={`w-full ${Icon ? 'pl-10' : 'px-4'} py-3 bg-white border border-[#DEE2E6] rounded text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all placeholder:text-gray-400 ${disabled ? 'bg-gray-100 cursor-not-allowed text-gray-500' : ''}`}
+        className={`w-full ${Icon ? 'pl-10' : 'px-4'} py-3 bg-white border border-slate-300 rounded text-[20px] text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all placeholder:text-gray-400 ${disabled ? 'bg-gray-100 cursor-not-allowed text-gray-500' : ''}`}
       />
       {Icon && (
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-orange">
           <Icon size={18} />
         </div>
       )}
@@ -47,21 +44,22 @@ const InputField = ({ label, name, placeholder, required = false, type = "text",
   </div>
 );
 
-const SelectField = ({ label, name, options, required = false, value, onChange }: any) => (
+const SelectField = ({ label, name, options = [], required = false, value, onChange, children }: any) => (
   <div className="flex flex-col gap-2 w-full">
-    <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+    <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
       {label} {required && <RequiredSymbol />}
     </label>
     <select
       name={name}
       value={value}
       onChange={onChange}
-      className="w-full px-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all text-gray-700"
+      className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all text-gray-700"
     >
       <option value="">Select</option>
       {options.map((opt: any) => (
         <option key={opt.value} value={opt.value}>{opt.label}</option>
       ))}
+      {children}
     </select>
   </div>
 );
@@ -129,7 +127,7 @@ const DatePickerField = ({ label, name, required = false, value, onChange, place
 
   return (
     <div className="flex flex-col gap-2 w-full relative" ref={containerRef}>
-      <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+      <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
         {label} {required && <RequiredSymbol />}
       </label>
       <div className="relative">
@@ -141,7 +139,7 @@ const DatePickerField = ({ label, name, required = false, value, onChange, place
           onChange={handleTextChange}
           maxLength={10}
           onClick={() => setIsOpen(true)}
-          className="w-full pl-10 pr-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all placeholder:text-gray-400"
+          className="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded text-[20px] text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all placeholder:text-gray-400"
         />
         <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
           <Calendar size={18} />
@@ -149,12 +147,12 @@ const DatePickerField = ({ label, name, required = false, value, onChange, place
       </div>
 
       {isOpen && (
-        <div className="absolute top-[100%] left-0 z-50 mt-2 p-4 bg-white text-gray-900 border border-[#DEE2E6] rounded-xl shadow-xl w-[300px] animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute top-[100%] left-0 z-50 mt-2 p-4 bg-white text-gray-900 border border-slate-200 rounded-xl shadow-xl w-[300px] animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex justify-between items-center gap-2 mb-4">
             <select
               value={currentMonth}
               onChange={(e) => setCurrentMonth(parseInt(e.target.value))}
-              className="px-3 py-1.5 bg-white border border-[#DEE2E6] rounded-lg text-sm font-medium focus:outline-none focus:ring-1 focus:ring-[#FF7400] flex-grow text-gray-700 cursor-pointer"
+              className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-1 focus:ring-brand-orange flex-grow text-gray-700 cursor-pointer"
             >
               {months.map((m, idx) => (
                 <option key={m} value={idx}>{m}</option>
@@ -203,8 +201,8 @@ const DatePickerField = ({ label, name, required = false, value, onChange, place
                       className={`py-2 rounded-full transition-colors font-medium ${
                         isDisabled 
                           ? 'opacity-30 cursor-not-allowed text-gray-400' 
-                          : 'hover:bg-orange-50 hover:text-[#FF7400] text-gray-700'
-                      } ${isSelected && !isDisabled ? 'bg-[#FF7400] text-white hover:bg-[#FF7400] hover:text-white font-bold' : ''}`}
+                          : 'hover:bg-orange-50 hover:text-brand-orange text-gray-700'
+                      } ${isSelected && !isDisabled ? 'bg-brand-orange text-white hover:bg-brand-orange hover:text-white font-bold' : ''}`}
                     >
                       {day}
                     </button>
@@ -231,7 +229,7 @@ const DatePickerField = ({ label, name, required = false, value, onChange, place
                   }}
                   className={`py-2 text-sm rounded-full transition-all ${
                     y === currentYear 
-                      ? 'bg-[#FF7400] text-white font-black shadow-lg shadow-[#FF7400]/30' 
+                      ? 'bg-brand-orange text-white font-black shadow-lg shadow-brand-orange/30' 
                       : 'text-gray-700 hover:bg-gray-100 font-medium'
                   }`}
                 >
@@ -251,8 +249,16 @@ const PlayerRegistrationForm = () => {
   const [success, setSuccess] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const aadhaar = useAadhaarDigilocker();
   const emailOtp = useOtpVerification('email');
+  const mobileOtp = useOtpVerification('mobile');
+  // The backend skips mobile verification while SMS isn't set up, so the form must not insist on it then.
+  const [mobileOtpRequired, setMobileOtpRequired] = useState(false);
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:9000/api'}/auth/mobile-otp/status`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setMobileOtpRequired(!!data?.required))
+      .catch(() => {});
+  }, []);
 
   const [districts, setDistricts] = useState<{ id: string, name: string }[]>([]);
   const [taluks, setTaluks] = useState<{ id: string, name: string }[]>([]);
@@ -273,7 +279,7 @@ const PlayerRegistrationForm = () => {
     age: 0,
     bloodGroup: '',
     mobileNumber: '',
-    alternateMobileNumber: '',
+    emergencyMobileNumber: '',
     email: '',
     aadhaarNumber: '',
     address: '',
@@ -423,7 +429,7 @@ const PlayerRegistrationForm = () => {
         age: calculatedAge
       }));
     } else {
-      const numberFields = ['mobileNumber', 'alternateMobileNumber', 'pincode', 'addressPincode', 'aadhaarNumber', 'whatsappNumber', 'annualIncome'];
+      const numberFields = ['mobileNumber', 'emergencyMobileNumber', 'pincode', 'addressPincode', 'aadhaarNumber', 'whatsappNumber', 'annualIncome'];
       if (numberFields.includes(name)) {
         setFormData(prev => ({ ...prev, [name]: value.replace(/\D/g, '') }));
       } else if (name === 'email') {
@@ -437,6 +443,19 @@ const PlayerRegistrationForm = () => {
       }
     }
   };
+
+  // A verified Aadhaar fills the form through the same handler as typing, so the values get the same clean-up.
+  const aadhaar = useAadhaarDigilocker({
+    onVerified: (details) => {
+      const { addressLine1, addressLine2, pincode, ...rest } = aadhaarFormValues(details);
+      const values: Record<string, string | undefined> = { ...rest, address: [addressLine1, addressLine2].filter(Boolean).join(', '), addressPincode: pincode };
+      // People may live or study elsewhere, so only an empty residing pincode is filled (it then sets district and taluk).
+      if (!formData.pincode && !formData.districtId) values.pincode = pincode;
+      for (const [name, value] of Object.entries(values)) {
+        if (value) handleInputChange({ target: { name, value } } as React.ChangeEvent<HTMLInputElement>);
+      }
+    },
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -464,6 +483,18 @@ const PlayerRegistrationForm = () => {
     }
     if (!/^[6-9][0-9]{9}$/.test(formData.mobileNumber)) {
       setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (mobileOtpRequired && !mobileOtp.verified) {
+      setError("Please verify your Mobile Number before submitting.");
+      return;
+    }
+    if (!/^[6-9][0-9]{9}$/.test(formData.emergencyMobileNumber)) {
+      setError("Please enter a valid 10-digit emergency mobile number.");
+      return;
+    }
+    if (formData.emergencyMobileNumber === formData.mobileNumber) {
+      setError("The emergency number must be different from your own mobile number.");
       return;
     }
     if (formData.rootCoach.trim().length < 2) {
@@ -505,7 +536,8 @@ const PlayerRegistrationForm = () => {
           ...formData,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
-          emailVerificationToken: emailOtp.verificationToken
+          emailVerificationToken: emailOtp.verificationToken,
+          mobileVerificationToken: mobileOtp.verificationToken
         }),
       });
 
@@ -530,16 +562,16 @@ const PlayerRegistrationForm = () => {
 
   if (success) {
     return (
-      <div className="max-w-[800px] mx-auto p-12 text-center bg-white border border-[#DEE2E6] rounded-sm shadow-xl">
+      <div className="max-w-[800px] mx-auto p-12 text-center bg-white border border-slate-200 rounded-2xl shadow-xl">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <Check className="text-green-600" size={40} />
         </div>
         <h2 className="text-3xl font-bold text-gray-900 mb-4">Registration Successful!</h2>
         <p className="text-gray-600 mb-8">Your application has been submitted and is waiting for approval.</p>
 
-        <div className="bg-[#F8F9FA] p-6 rounded-lg mb-8 border border-[#E9ECEF]">
+        <div className="bg-slate-50 p-6 rounded-lg mb-8 border border-slate-200">
           <p className="text-sm text-gray-500 uppercase font-bold tracking-wider mb-2">Your Temporary Player ID</p>
-          <p className="text-4xl font-mono font-bold text-[#FF7400]">{success.tempId}</p>
+          <p className="text-4xl font-mono font-bold text-brand-orange">{success.tempId}</p>
         </div>
 
         <p className="text-sm text-gray-600">
@@ -566,21 +598,23 @@ const PlayerRegistrationForm = () => {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto py-6 px-6">
+    <div className="max-w-[1000px] mx-auto px-4">
       <form onSubmit={handleSubmit}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="space-y-12"
+          className="space-y-8 [counter-reset:step]"
         >
+          <AadhaarSection aadhaar={aadhaar} value={formData.aadhaarNumber} onChange={handleInputChange} />
+
           {/* Residing Location */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Residing Location" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Residing Location" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <SelectField
-                  label="Residing / Studing District
+                  label="Residing / Studying District
 "
                   name="districtId"
                   required
@@ -589,7 +623,7 @@ const PlayerRegistrationForm = () => {
                   onChange={handleDistrictChange}
                 />
                 <SelectField
-                  label="Residing / Studing Taluk
+                  label="Residing / Studying Taluk
 "
                   name="talukId"
                   required
@@ -601,7 +635,7 @@ const PlayerRegistrationForm = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="flex flex-col gap-2">
                   <InputField
-                    label="Residing / Studing Pincode
+                    label="Residing / Studying Pincode
 "
                     name="pincode"
                     placeholder="6 Digit Pincode"
@@ -618,9 +652,9 @@ const PlayerRegistrationForm = () => {
           </section>
 
           {/* Personal Information */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Personal Information" />
-            <div className="p-8 pt-2">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Personal Information" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Left Column Input Fields */}
                 <div className="lg:col-span-8 space-y-8">
@@ -642,7 +676,7 @@ const PlayerRegistrationForm = () => {
                     value={formData.fatherName}
                     onChange={handleInputChange}
                   />
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr_0.7fr] gap-6">
                     <SelectField
                       label="Gender"
                       name="gender"
@@ -693,96 +727,11 @@ const PlayerRegistrationForm = () => {
                     label="Blood Group"
                     name="bloodGroup"
                     required
-                    options={[
-                      { label: "O+ve", value: "O+ve" },
-                      { label: "O-ve", value: "O-ve" },
-                      { label: "A+ve", value: "A+ve" },
-                      { label: "A-ve", value: "A-ve" },
-                      { label: "B+ve", value: "B+ve" },
-                      { label: "B-ve", value: "B-ve" },
-                      { label: "AB+ve", value: "AB+ve" },
-                      { label: "AB-ve", value: "AB-ve" }
-                    ]}
                     value={formData.bloodGroup}
                     onChange={handleInputChange}
-                  />
-                  <div className="flex flex-col gap-2 w-full">
-                    <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
-                      Aadhaar Number <RequiredSymbol />
-                    </label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        name="aadhaarNumber"
-                        placeholder="12 Digit Aadhaar"
-                        maxLength={12}
-                        value={formData.aadhaarNumber}
-                        onChange={handleInputChange}
-                        disabled={aadhaar.verified || aadhaar.loading}
-                        className={`w-full px-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all placeholder:text-gray-400 ${aadhaar.verified || aadhaar.loading ? 'bg-gray-100 cursor-not-allowed text-gray-500' : ''}`}
-                      />
-                      {!aadhaar.verified ? (
-                        <Button 
-                          type="button" 
-                          variant="primary" 
-                          onClick={() => aadhaar.start(formData.aadhaarNumber, formData.email)}
-                          disabled={aadhaar.loading || formData.aadhaarNumber.length !== 12}
-                          className="whitespace-nowrap px-6"
-                        >
-                          {aadhaar.waiting ? 'Waiting...' : aadhaar.loading ? 'Starting...' : 'Verify'}
-                        </Button>
-                      ) : (
-                        <div className="flex items-center justify-center px-4 bg-green-50 border border-green-200 text-green-600 rounded whitespace-nowrap font-bold text-sm">
-                          <Check size={16} className="mr-1" /> Verified
-                        </div>
-                      )}
-                    </div>
-                    {aadhaar.error && <p className="text-red-500 text-xs font-medium">{aadhaar.error}</p>}
-                    
-                    {aadhaar.waiting && (
-                      <div className="mt-2 p-4 bg-blue-50 border border-blue-100 rounded flex flex-col gap-2 animate-in fade-in slide-in-from-top-2 duration-200">
-                        <p className="text-xs text-blue-800 font-medium">Complete the verification in the DigiLocker window: sign in with the OTP sent to your Aadhaar-linked mobile and allow access to your Aadhaar. This page updates automatically.</p>
-                        <div className="flex gap-4 text-xs font-bold">
-                          {aadhaar.authorizationUrl && (
-                            <a href={aadhaar.authorizationUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">Open DigiLocker</a>
-                          )}
-                          <button type="button" onClick={aadhaar.checkNow} className="text-blue-700 underline">I have finished, check now</button>
-                          <button type="button" onClick={aadhaar.cancel} className="text-gray-500 underline">Cancel</button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <InputField
-                    label="Mobile Number"
-                    name="mobileNumber"
-                    placeholder="10 Digit Mobile"
-                    value={formData.mobileNumber}
-                    onChange={handleInputChange}
-                    required
-                    maxLength={10}
-                  />
-                  <InputField
-                    label="Alternate Mobile"
-                    name="alternateMobileNumber"
-                    placeholder="Enter Alternate Mobile"
-                    maxLength={10}
-                    value={formData.alternateMobileNumber}
-                    onChange={handleInputChange}
-                  />
-                </div>
-
-                <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <OtpVerificationField
-                    label="Email Address"
-                    name="email"
-                    placeholder="Enter Email Address"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    otp={emailOtp}
-                  />
+                  >
+                    <BloodGroupOptions current={formData.bloodGroup} />
+                  </SelectField>
                   <InputField
                     label="Nationality"
                     name="nationality"
@@ -792,14 +741,45 @@ const PlayerRegistrationForm = () => {
                     onChange={handleInputChange}
                   />
                 </div>
+
+                <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <OtpVerificationField
+                    label="Mobile Number"
+                    name="mobileNumber"
+                    placeholder="10 Digit Mobile"
+                    value={formData.mobileNumber}
+                    onChange={handleInputChange}
+                    otp={mobileOtp}
+                  />
+                  <InputField
+                    label="Emergency Mobile Number"
+                    name="emergencyMobileNumber"
+                    placeholder="Parent or guardian's mobile"
+                    required
+                    maxLength={10}
+                    value={formData.emergencyMobileNumber}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="lg:col-span-12">
+                  <OtpVerificationField
+                    label="Email Address"
+                    name="email"
+                    placeholder="Enter Email Address"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    otp={emailOtp}
+                  />
+                </div>
               </div>
             </div>
           </section>
 
           {/* Address Information */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Permanent Address Information" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Permanent Address Information" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <InputField
                 label="Address"
                 name="address"
@@ -844,9 +824,9 @@ const PlayerRegistrationForm = () => {
           </section>
 
           {/* Financial Info */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Financial Information" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Financial Information" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 <div className="space-y-8">
                   <InputField
@@ -894,9 +874,9 @@ const PlayerRegistrationForm = () => {
           </section>
 
           {/* Educational Information */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Educational Information" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Educational Information" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <SelectField
                   label="Institution Type"
@@ -973,13 +953,13 @@ const PlayerRegistrationForm = () => {
           </section>
 
           {/* Coach & Representation */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Coach & Representation" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Coach & Representation" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Root coach: the first coach, by name (may not be registered) */}
                 <div className="flex flex-col gap-2 w-full">
-                  <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+                  <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
                     Root Coach <RequiredSymbol />
                   </label>
                   <input
@@ -988,7 +968,7 @@ const PlayerRegistrationForm = () => {
                     value={formData.rootCoach}
                     onChange={handleInputChange}
                     placeholder="Name of the coach who first taught you"
-                    className="w-full px-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+                    className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all"
                   />
                   <datalist id="root-coach-names">
                     {coaches.map(c => <option key={c.id} value={c.fullName} />)}
@@ -998,12 +978,12 @@ const PlayerRegistrationForm = () => {
 
                 {/* Organization (club): optional */}
                 <div className="flex flex-col gap-2 w-full">
-                  <label className="text-xs font-bold text-gray-800">Organization (Club) <span className="font-normal text-gray-400">(optional)</span></label>
+                  <label className="text-sm font-semibold text-slate-800">Organization (Club) <span className="font-normal text-gray-400">(optional)</span></label>
                   <select
                     name="clubId"
                     value={formData.clubId}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all text-gray-700"
+                    className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all text-gray-700"
                   >
                     <option value="">None</option>
                     {clubs.map(c => (
@@ -1015,7 +995,7 @@ const PlayerRegistrationForm = () => {
 
               {/* Current coach: a registered coach, searchable by name, Coach ID or mobile */}
               <div className="flex flex-col gap-2 w-full">
-                <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+                <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
                   Current Coach <RequiredSymbol />
                 </label>
                 {(() => {
@@ -1029,7 +1009,7 @@ const PlayerRegistrationForm = () => {
                             {[selected.permanentId || selected.tempId, selected.district?.name].filter(Boolean).join(" · ")}
                           </p>
                         </div>
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, coachId: '' }))} className="text-xs font-bold text-[#FF7400] underline">
+                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, coachId: '' }))} className="text-xs font-bold text-brand-orange underline">
                           Change
                         </button>
                       </div>
@@ -1048,10 +1028,10 @@ const PlayerRegistrationForm = () => {
                         value={coachSearch}
                         onChange={(e) => setCoachSearch(e.target.value)}
                         placeholder="Search your coach by name, Coach ID or mobile number"
-                        className="w-full px-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+                        className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all"
                       />
                       {q.length >= 2 && (
-                        <ul className="mt-1 border border-[#DEE2E6] rounded bg-white divide-y divide-gray-100 max-h-72 overflow-y-auto">
+                        <ul className="mt-1 border border-slate-200 rounded bg-white divide-y divide-gray-100 max-h-72 overflow-y-auto">
                           {matches.map(c => (
                             <li key={c.id}>
                               <button type="button" onClick={() => { setFormData(prev => ({ ...prev, coachId: c.id })); setCoachSearch(""); }}
@@ -1072,17 +1052,17 @@ const PlayerRegistrationForm = () => {
 
               {/* Representing: a district or a unit */}
               <div className="flex flex-col gap-4">
-                <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+                <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
                   Representing <RequiredSymbol />
                 </label>
                 <div className="flex gap-6">
                   <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
                     <input type="radio" name="representing" value="DISTRICT" checked={formData.representing === "DISTRICT"}
-                      onChange={() => setFormData(prev => ({ ...prev, representing: "DISTRICT" }))} className="accent-[#FF7400]" /> District
+                      onChange={() => setFormData(prev => ({ ...prev, representing: "DISTRICT" }))} className="accent-brand-orange" /> District
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
                     <input type="radio" name="representing" value="UNIT" checked={formData.representing === "UNIT"}
-                      onChange={() => setFormData(prev => ({ ...prev, representing: "UNIT" }))} className="accent-[#FF7400]" /> Unit
+                      onChange={() => setFormData(prev => ({ ...prev, representing: "UNIT" }))} className="accent-brand-orange" /> Unit
                   </label>
                 </div>
                 <div className="md:w-1/2">
@@ -1126,7 +1106,7 @@ const PlayerRegistrationForm = () => {
           </AnimatePresence>
 
           {/* Footer Actions */}
-          <div className="p-4 space-y-8">
+          <div className="bg-white border border-orange-200 rounded-2xl shadow-sm p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div className="flex items-center gap-3">
               <div className="relative flex items-center cursor-pointer">
                 <input
@@ -1135,14 +1115,14 @@ const PlayerRegistrationForm = () => {
                   name="agreedToTerms"
                   checked={formData.agreedToTerms}
                   onChange={handleInputChange}
-                  className="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#DEE2E6] bg-white transition-all checked:bg-[#FF7400] checked:border-[#FF7400]"
+                  className="peer h-5 w-5 cursor-pointer appearance-none rounded border border-slate-400 bg-white transition-all checked:bg-brand-orange checked:border-brand-orange"
                 />
                 <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
                   <Check size={14} strokeWidth={4} />
                 </span>
               </div>
-              <label htmlFor="agreedToTerms" className="text-[13px] text-gray-700 font-medium">
-                I agree to the <span className="text-[#FF7400] hover:underline cursor-pointer">Terms and Privacy policy</span>
+              <label htmlFor="agreedToTerms" className="text-sm text-slate-700 font-medium">
+                I agree to the <span className="text-brand-orange hover:underline cursor-pointer">Terms and Privacy policy</span>
               </label>
             </div>
 
@@ -1150,10 +1130,10 @@ const PlayerRegistrationForm = () => {
               type="submit"
               variant="primary"
               size="lg"
-              className="w-44 shadow-lg"
+              className="w-full sm:w-60"
               disabled={loading}
             >
-              {loading ? "Submitting..." : "Submit"}
+              {loading ? "Submitting..." : "Submit registration"}
             </Button>
           </div>
         </motion.div>

@@ -113,7 +113,7 @@ export default function GrievanceChat({ grievanceId, viewer, onSent }: Grievance
 
       <div ref={listRef} className="max-h-80 overflow-y-auto p-4 space-y-3 bg-white" aria-live="polite">
         {loading ? (
-          <div className="flex justify-center py-6"><Loader2 className="animate-spin text-[#FF7400]" /></div>
+          <div className="flex justify-center py-6"><Loader2 className="animate-spin text-brand-orange" /></div>
         ) : messages.length === 0 ? (
           <p className="text-center text-sm text-slate-400 py-6">
             {viewer === "USER" ? "No replies yet. A responder will reply here." : "No messages yet. Your reply takes up this grievance."}
@@ -121,7 +121,7 @@ export default function GrievanceChat({ grievanceId, viewer, onSent }: Grievance
         ) : (
           messages.map((m) => (
             <div key={m.id} className={`flex ${m.isMine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${m.isMine ? "bg-[#FF7400] text-white rounded-br-sm" : m.senderType === "RESPONDER" ? "bg-blue-50 text-slate-800 border border-blue-100 rounded-bl-sm" : "bg-slate-100 text-slate-800 rounded-bl-sm"}`}>
+              <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${m.isMine ? "bg-brand-orange text-white rounded-br-sm" : m.senderType === "RESPONDER" ? "bg-blue-50 text-slate-800 border border-blue-100 rounded-bl-sm" : "bg-slate-100 text-slate-800 rounded-bl-sm"}`}>
                 <p className={`flex items-center gap-1 text-[11px] font-bold mb-0.5 ${m.isMine ? "text-orange-100" : m.senderType === "RESPONDER" ? "text-blue-700" : "text-slate-500"}`}>
                   {m.senderType === "RESPONDER" ? <ShieldCheck size={11} /> : <UserRound size={11} />}
                   {senderLabel(m)}
@@ -155,14 +155,14 @@ export default function GrievanceChat({ grievanceId, viewer, onSent }: Grievance
             maxLength={4000}
             placeholder="Type a message… (Enter to send, Shift+Enter for a new line)"
             aria-label="Message"
-            className="flex-grow px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#FF7400]/20 focus:border-[#FF7400] resize-none"
+            className="flex-grow px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange resize-none"
           />
           <button
             type="button"
             onClick={send}
             disabled={sending || !text.trim()}
             aria-label="Send message"
-            className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-[#FF7400] text-white hover:bg-[#E56900] disabled:opacity-50 cursor-pointer"
+            className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-brand-orange text-white hover:bg-brand-orange-dark disabled:opacity-50 cursor-pointer"
           >
             {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
           </button>

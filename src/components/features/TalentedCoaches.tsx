@@ -124,7 +124,7 @@ const TalentedCoaches = () => {
           className="mb-16"
         >
           <h2 className="text-4xl md:text-5xl lg:text-5xl font-extrabold text-black mb-4 tracking-tight">
-            Our <span className="text-[#FF7400]">Talented</span> Coaches
+            Our <span className="text-brand-orange">Talented</span> Coaches
           </h2>
           <p className="text-gray-600 font-medium italic tracking-[0.18em] md:tracking-[0.35em] text-xs sm:text-sm md:text-lg uppercase">
             Our Coaches, Our Pride
@@ -174,7 +174,7 @@ const TalentedCoaches = () => {
                     />
                   </div>
                   <div className="text-center md:text-left py-4 px-2">
-                    <h4 className="text-[#FF7400] font-black text-xl tracking-wider uppercase mb-1">
+                    <h4 className="text-brand-orange font-black text-xl tracking-wider uppercase mb-1">
                       {coaches[currentIndex].name}
                     </h4>
                     <p className="text-gray-500 font-bold text-sm tracking-widest uppercase">
@@ -184,7 +184,7 @@ const TalentedCoaches = () => {
                 </div>
 
                 {/* Right Card: Quote Box */}
-                <div className="flex-1 bg-gradient-to-br from-white via-white to-orange-50 rounded-[24px] p-8 md:p-12 relative border border-[#FF7400]/20 shadow-sm flex flex-col justify-center">
+                <div className="flex-1 bg-gradient-to-br from-white via-white to-orange-50 rounded-[24px] p-8 md:p-12 relative border border-brand-orange/20 shadow-sm flex flex-col justify-center">
                   {/* Quote Icon in Top Right */}
                   <div className="md:absolute md:top-8 md:right-8 relative mb-4 md:mb-0 w-12 h-10 opacity-80 shrink-0">
                     <Image src="/homepage/vector/quote.svg" alt="Quote" fill className="object-contain" />
@@ -214,7 +214,7 @@ const TalentedCoaches = () => {
         <div className="mt-20 max-w-[800px] mx-auto flex items-center gap-4">
           <button
             onClick={prevSlide}
-            className="w-10 h-10 rounded-full bg-[#FF7400] text-white flex items-center justify-center hover:bg-black transition-all shadow-md"
+            className="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center hover:bg-black transition-all shadow-md"
           >
             <ChevronLeft size={24} strokeWidth={3} />
           </button>
@@ -222,7 +222,7 @@ const TalentedCoaches = () => {
           {/* Progress Bar Line */}
           <div className="flex-1 h-[6px] bg-gray-200 rounded-full relative overflow-hidden">
             <motion.div
-              className="absolute h-full bg-[#FF7400] rounded-full"
+              className="absolute h-full bg-brand-orange rounded-full"
               initial={false}
               animate={{
                 width: `${(100 / coaches.length)}%`,
@@ -234,7 +234,7 @@ const TalentedCoaches = () => {
 
           <button
             onClick={nextSlide}
-            className="w-10 h-10 rounded-full bg-[#FF7400] text-white flex items-center justify-center hover:bg-black transition-all shadow-md"
+            className="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center hover:bg-black transition-all shadow-md"
           >
             <ChevronRight size={24} strokeWidth={3} />
           </button>

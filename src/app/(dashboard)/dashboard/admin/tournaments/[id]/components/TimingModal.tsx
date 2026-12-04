@@ -52,7 +52,7 @@ export default function TimingModal({ tournamentId, token, draw, title, onClose,
     }
   };
 
-  const num = "w-16 h-10 text-center text-lg font-black tabular-nums border border-slate-200 rounded-lg outline-none focus:border-[#FF7400]";
+  const num = "w-16 h-10 text-center text-lg font-black tabular-nums border border-slate-200 rounded-lg outline-none focus:border-brand-orange";
   const clampInt = (v: string, max: number) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
   const presets = [120, 180, 240, 300];
 
@@ -60,7 +60,7 @@ export default function TimingModal({ tournamentId, token, draw, title, onClose,
     <div className="fixed inset-0 z-[200] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start gap-3 px-5 pt-5 pb-4 border-b border-slate-100">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF7400] flex items-center justify-center shrink-0"><Timer size={20} /></div>
+          <div className="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0"><Timer size={20} /></div>
           <div className="flex-1 min-w-0">
             <h3 className="font-black text-slate-800">Scoreboard timing</h3>
             <p className="text-xs font-semibold text-slate-400 truncate">{title}</p>
@@ -79,7 +79,7 @@ export default function TimingModal({ tournamentId, token, draw, title, onClose,
               <div className="flex gap-1 ml-auto">
                 {presets.map((p) => (
                   <button key={p} type="button" onClick={() => { setMin(Math.floor(p / 60)); setSec(p % 60); }}
-                    className={`px-2 h-8 rounded-md text-xs font-bold border ${duration === p ? "bg-[#FF7400] text-white border-[#FF7400]" : "border-slate-200 text-slate-600 hover:border-orange-300"}`}>
+                    className={`px-2 h-8 rounded-md text-xs font-bold border ${duration === p ? "bg-brand-orange text-white border-brand-orange" : "border-slate-200 text-slate-600 hover:border-orange-300"}`}>
                     {fmtClock(p)}
                   </button>
                 ))}
@@ -93,7 +93,7 @@ export default function TimingModal({ tournamentId, token, draw, title, onClose,
             <p className="text-xs font-black tracking-wider text-slate-500 mb-2">GOLDEN SCORE LIMIT</p>
             <div className="flex items-center gap-2">
               <label className="flex items-center gap-2 text-sm font-bold text-slate-600 mr-2">
-                <input type="checkbox" checked={gsUnlimited} onChange={(e) => setGsUnlimited(e.target.checked)} className="accent-[#FF7400] w-4 h-4" />
+                <input type="checkbox" checked={gsUnlimited} onChange={(e) => setGsUnlimited(e.target.checked)} className="accent-brand-orange w-4 h-4" />
                 Unlimited
               </label>
               {!gsUnlimited && (
@@ -108,7 +108,7 @@ export default function TimingModal({ tournamentId, token, draw, title, onClose,
           </div>
 
           <label className="flex items-center gap-2 text-sm font-bold text-slate-700">
-            <input type="checkbox" checked={allWeights} onChange={(e) => setAllWeights(e.target.checked)} className="accent-[#FF7400] w-4 h-4" />
+            <input type="checkbox" checked={allWeights} onChange={(e) => setAllWeights(e.target.checked)} className="accent-brand-orange w-4 h-4" />
             Apply to every weight in {draw.ageGroup} ({draw.gender === "FEMALE" ? "Girls" : "Boys"})
           </label>
 
@@ -126,7 +126,7 @@ export default function TimingModal({ tournamentId, token, draw, title, onClose,
           )}
           <button onClick={onClose} className="ml-auto h-10 px-4 rounded-lg text-sm font-bold text-slate-600 border border-slate-200 hover:bg-slate-50">Cancel</button>
           <button onClick={() => save()} disabled={saving || duration < 30 || (gsLimit !== null && gsLimit < 10)}
-            className="h-10 px-5 rounded-lg text-sm font-black text-white bg-[#FF7400] hover:bg-[#e66800] disabled:opacity-50">
+            className="h-10 px-5 rounded-lg text-sm font-black text-white bg-brand-orange hover:bg-brand-orange-dark disabled:opacity-50">
             {saving ? "Saving…" : "Save timing"}
           </button>
         </div>

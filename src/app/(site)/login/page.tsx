@@ -127,7 +127,7 @@ export default function LoginPage() {
           <Link
             href="/"
             aria-label="Back to home"
-            className="absolute top-6 left-6 flex items-center justify-center w-9 h-9 rounded-full bg-gray-50 text-gray-400 hover:bg-orange-50 hover:text-[#FF7400] transition-colors"
+            className="absolute top-6 left-6 flex items-center justify-center w-9 h-9 rounded-full bg-gray-50 text-gray-400 hover:bg-orange-50 hover:text-brand-orange transition-colors"
           >
             <Home size={18} />
           </Link>
@@ -154,7 +154,7 @@ export default function LoginPage() {
  
                 {/* Username Input */}
                 <div className="relative group">
-                  <div className="absolute -top-2.5 left-4 px-2 bg-white text-xs font-medium text-gray-500 transition-all group-focus-within:text-[#FF7400] z-10">
+                  <div className="absolute -top-2.5 left-4 px-2 bg-white text-xs font-medium text-gray-500 transition-all group-focus-within:text-brand-orange z-10">
                     Username
                   </div>
                   <div className="relative shadow-[0_4px_10px_-4px_rgba(255,218,0,0.6)] rounded-xl">
@@ -163,7 +163,7 @@ export default function LoginPage() {
                       name="identifier"
                       value={formData.identifier}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 bg-white border border-[#FF7400] rounded-xl text-sm text-gray-700 focus:outline-none transition-all placeholder:text-gray-300"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-orange rounded-xl text-sm text-gray-700 focus:outline-none transition-all placeholder:text-gray-300"
                       placeholder="Enter your ID or email"
                       required
                     />
@@ -172,7 +172,7 @@ export default function LoginPage() {
  
                 {/* Password Input */}
                 <div className="relative group">
-                  <div className="absolute -top-2.5 left-4 px-2 bg-white text-xs font-medium text-gray-500 transition-all group-focus-within:text-[#FF7400] z-10">
+                  <div className="absolute -top-2.5 left-4 px-2 bg-white text-xs font-medium text-gray-500 transition-all group-focus-within:text-brand-orange z-10">
                     Password
                   </div>
                   <div className="relative shadow-[0_4px_10px_-4px_rgba(255,218,0,0.6)] rounded-xl">
@@ -181,14 +181,14 @@ export default function LoginPage() {
                       name="password"
                       value={formData.password}
                       onChange={handleChange}
-                      className="w-full px-4 py-2.5 bg-white border border-[#FF7400] rounded-xl text-sm text-gray-700 focus:outline-none transition-all placeholder:text-gray-300"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-orange rounded-xl text-sm text-gray-700 focus:outline-none transition-all placeholder:text-gray-300"
                       placeholder="Enter your password"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF7400] transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-orange transition-colors"
                     >
                       {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
                     </button>
@@ -202,11 +202,11 @@ export default function LoginPage() {
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded border border-[#FFDAB9] text-[#FF7400] focus:ring-[#FF7400]/20 cursor-pointer" 
+                      className="w-4 h-4 rounded border border-[#FFDAB9] text-brand-orange focus:ring-brand-orange/20 cursor-pointer" 
                     />
                     <span className="text-xs text-gray-500 font-semibold group-hover:text-gray-700 transition-colors">Remember Me</span>
                   </label>
-                  <Link href="/forgot-password" className="text-[11px] text-gray-400 font-medium hover:text-[#FF7400] transition-colors italic">
+                  <Link href="/forgot-password" className="text-[11px] text-gray-400 font-medium hover:text-brand-orange transition-colors italic">
                     Forgot Password?
                   </Link>
                 </div>
@@ -215,7 +215,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2 bg-gradient-to-r from-[#FF7400] to-[#FF9D00] text-white text-base font-bold rounded-xl shadow-[0_6px_0_rgba(0,0,0,0.08),0_8px_15px_rgba(0,0,0,0.08)] active:shadow-none active:translate-y-[2px] transition-all disabled:opacity-70"
+                  className="w-full py-2 bg-gradient-to-r from-brand-orange to-brand-orange-light text-white text-base font-bold rounded-xl shadow-[0_6px_0_rgba(0,0,0,0.08),0_8px_15px_rgba(0,0,0,0.08)] active:shadow-none active:translate-y-[2px] transition-all disabled:opacity-70"
                 >
                   {loading ? "Signing in..." : "Login"}
                 </button>
@@ -230,7 +230,7 @@ export default function LoginPage() {
                 {/* Register Button */}
                 <Link
                   href="/register"
-                  className="block w-full py-2 text-center border border-[#FF7400] text-[#FF7400] hover:bg-[#FF7400]/5 text-sm font-bold rounded-xl shadow-[0_4px_10px_rgba(255,116,0,0.05)] transition-all active:translate-y-[2px]"
+                  className="block w-full py-2 text-center border border-brand-orange text-brand-orange hover:bg-brand-orange/5 text-sm font-bold rounded-xl shadow-[0_4px_10px_rgba(255,116,0,0.05)] transition-all active:translate-y-[2px]"
                 >
                   Register / Create Account
                 </Link>
@@ -238,7 +238,7 @@ export default function LoginPage() {
                 {/* Track Registration */}
                 <Link
                   href="/track"
-                  className="block w-full py-2.5 text-center text-slate-500 hover:text-[#FF7400] hover:bg-orange-50/60 text-xs font-semibold rounded-xl transition-colors"
+                  className="block w-full py-2.5 text-center text-slate-500 hover:text-brand-orange hover:bg-orange-50/60 text-xs font-semibold rounded-xl transition-colors"
                 >
                   Track your registration status
                 </Link>

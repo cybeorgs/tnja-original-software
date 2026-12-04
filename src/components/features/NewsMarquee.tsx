@@ -49,7 +49,7 @@ const NewsMarquee = () => {
                 height={24}
                 className="flex-shrink-0"
               />
-              <span className="text-[#FF7400] font-extrabold text-lg md:text-xl uppercase tracking-tighter hover:text-black transition-colors duration-300">
+              <span className="text-brand-orange font-extrabold text-lg md:text-xl uppercase tracking-tighter hover:text-black transition-colors duration-300">
                 {item}
               </span>
             </div>

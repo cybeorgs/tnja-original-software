@@ -78,7 +78,7 @@ function Field({ label, hint, value, onChange, placeholder }: {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-orange-100"
+        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 outline-none focus:border-brand-orange focus:ring-2 focus:ring-orange-100"
       />
       {hint && <span className="mt-1 block text-[11px] font-medium text-slate-400">{hint}</span>}
     </label>
@@ -116,7 +116,7 @@ function ImagePicker({ label, hint, value, onChange, tall }: {
           type="button"
           onClick={() => !busy && inputRef.current?.click()}
           aria-label={value ? `Replace ${label.toLowerCase()}` : `Upload ${label.toLowerCase()}`}
-          className={`w-full ${tall ? "h-16" : "h-14"} rounded-lg bg-white border border-slate-100 flex items-center justify-center overflow-hidden hover:border-orange-200 transition-colors`}
+          className={`w-full ${tall ? "h-16" : "h-14"} rounded-2xl bg-white border border-slate-100 flex items-center justify-center overflow-hidden hover:border-orange-200 transition-colors`}
         >
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -132,7 +132,7 @@ function ImagePicker({ label, hint, value, onChange, tall }: {
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 h-8 rounded-lg bg-white px-3 text-xs font-bold text-slate-700 border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] disabled:opacity-60 transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 h-8 rounded-lg bg-white px-3 text-xs font-bold text-slate-700 border border-slate-200 hover:border-brand-orange hover:text-brand-orange disabled:opacity-60 transition-colors"
           >
             {busy ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} {value ? "Replace" : "Upload"}
           </button>
@@ -276,7 +276,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
       {/* Header / actions */}
       <div className={`${card} flex flex-wrap items-center justify-between gap-4`}>
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF7400] flex items-center justify-center shrink-0"><Award size={20} /></div>
+          <div className="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0"><Award size={20} /></div>
           <div>
             <h3 className="text-lg font-black text-slate-800">Certificate Settings</h3>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -294,7 +294,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
             type="button"
             onClick={() => preview("FIRST")}
             disabled={!!previewing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-[#FF7400] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-brand-orange disabled:opacity-60"
           >
             {previewing === "FIRST" ? <Loader2 size={15} className="animate-spin" /> : <Eye size={15} />} Preview Merit
           </button>
@@ -302,7 +302,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
             type="button"
             onClick={() => preview("PARTICIPATION")}
             disabled={!!previewing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-[#FF7400] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-brand-orange disabled:opacity-60"
           >
             {previewing === "PARTICIPATION" ? <Loader2 size={15} className="animate-spin" /> : <Eye size={15} />} Preview Participation
           </button>
@@ -310,7 +310,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
             type="button"
             onClick={save}
             disabled={saving || (!dirty && isSaved)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-50"
           >
             {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Save
           </button>
@@ -331,7 +331,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
             <button
               type="button"
               onClick={() => update({ championshipTitle: defaults.championshipTitle, venueName: defaults.venueName, dateText: defaults.dateText })}
-              className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#FF7400]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-brand-orange"
               title="Fill championship name, venue and dates from the tournament details"
             >
               <RotateCcw size={13} /> Fill from tournament
@@ -374,7 +374,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
             type="button"
             onClick={() => update({ signatories: [...config.signatories, emptySignatory()] })}
             disabled={config.signatories.length >= MAX_SIGNATORIES}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#FF7400] bg-orange-50 hover:bg-orange-100 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-brand-orange bg-orange-50 hover:bg-orange-100 disabled:opacity-40"
           >
             <Plus size={14} /> Add signatory
           </button>
@@ -417,9 +417,9 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
                       <span className="flex items-center justify-between text-xs font-bold text-slate-600">
                         Signature size
                         <span className="flex items-center gap-1.5">
-                          <span className="text-[#FF7400]">{s.signatureScale}%</span>
+                          <span className="text-brand-orange">{s.signatureScale}%</span>
                           {s.signatureScale !== 100 && (
-                            <button type="button" onClick={() => updateSignatory(i, { signatureScale: 100 })} className="text-[11px] font-bold text-slate-400 hover:text-[#FF7400]">Reset</button>
+                            <button type="button" onClick={() => updateSignatory(i, { signatureScale: 100 })} className="text-[11px] font-bold text-slate-400 hover:text-brand-orange">Reset</button>
                           )}
                         </span>
                       </span>
@@ -430,7 +430,7 @@ export function CertificateTab({ tournamentId }: { tournamentId: string }) {
                         step={5}
                         value={s.signatureScale}
                         onChange={(e) => updateSignatory(i, { signatureScale: Number(e.target.value) })}
-                        className="mt-1 w-full accent-[#FF7400]"
+                        className="mt-1 w-full accent-brand-orange"
                       />
                       <span className="block text-[11px] font-medium text-slate-400">Use Preview to check it doesn&apos;t touch the text above.</span>
                     </label>

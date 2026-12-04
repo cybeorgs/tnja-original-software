@@ -208,7 +208,7 @@ function MemberDashboardContent() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
         <p className="text-slate-500 font-medium">Loading your profile...</p>
       </div>
     );
@@ -224,7 +224,7 @@ function MemberDashboardContent() {
         <p className="text-slate-500">{error || "User data not found"}</p>
         <button 
           onClick={() => window.location.reload()}
-          className="mt-2 px-6 py-2 bg-[#FF7400] text-white rounded-full font-bold hover:bg-[#E56900] transition-colors"
+          className="mt-2 px-6 py-2 bg-brand-orange text-white rounded-full font-bold hover:bg-brand-orange-dark transition-colors"
         >
           Try Again
         </button>
@@ -283,7 +283,7 @@ function MemberDashboardContent() {
           className="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center md:items-start gap-8"
         >
           <div className="relative">
-            <div className="w-32 h-32 bg-[#FF7400] rounded-2xl flex items-center justify-center text-white text-5xl font-bold shadow-xl shadow-orange-500/20 overflow-hidden">
+            <div className="w-32 h-32 bg-brand-orange rounded-2xl flex items-center justify-center text-white text-5xl font-bold shadow-xl shadow-orange-500/20 overflow-hidden">
               {memberData.profilePhoto ? (
                 <img 
                   src={memberData.profilePhoto} 
@@ -305,7 +305,7 @@ function MemberDashboardContent() {
             <div className="flex flex-col md:flex-row md:items-center gap-2 mb-2">
               <h1 className="text-3xl font-bold text-slate-800">{memberData.fullName || memberData.name}</h1>
               <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider w-fit mx-auto md:mx-0 ${
-                memberData.permanentId ? "bg-green-100 text-green-600" : "bg-orange-100 text-[#FF7400]"
+                memberData.permanentId ? "bg-green-100 text-green-600" : "bg-orange-100 text-brand-orange"
               }`}>
                 {memberData.permanentId ? "Active Administrative Member" : "Application Approved"}
               </span>
@@ -324,11 +324,11 @@ function MemberDashboardContent() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
-                <Mail size={18} className="text-[#FF7400]" />
+                <Mail size={18} className="text-brand-orange" />
                 <span className="text-sm font-medium">{memberData.email}</span>
               </div>
               <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
-                <Phone size={18} className="text-[#FF7400]" />
+                <Phone size={18} className="text-brand-orange" />
                 <span className="text-sm font-medium">{memberData.mobileNumber}</span>
               </div>
             </div>
@@ -340,7 +340,7 @@ function MemberDashboardContent() {
           <motion.div 
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-gradient-to-br from-[#FF7400] to-[#E56900] rounded-3xl p-8 text-white shadow-xl shadow-orange-500/20"
+            className="bg-gradient-to-br from-brand-orange to-brand-orange-dark rounded-3xl p-8 text-white shadow-xl shadow-orange-500/20"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div className="space-y-4">
@@ -368,14 +368,14 @@ function MemberDashboardContent() {
               <div className="bg-white rounded-2xl p-6 text-slate-800">
                 <div className="flex justify-between items-center mb-6">
                   <span className="text-slate-500 font-medium">One-time Fee</span>
-                  <span className="text-3xl font-bold text-[#FF7400]">
+                  <span className="text-3xl font-bold text-brand-orange">
                     ₹ {(settings?.[(userRole?.toLowerCase() === 'coach' ? 'coach' : userRole?.toLowerCase() === 'club' ? 'club' : 'member') + 'Fee'] || 1).toLocaleString()}
                   </span>
                 </div>
                 <button 
                   onClick={handlePayment}
                   disabled={paying}
-                  className="w-full py-4 bg-[#FF7400] text-white rounded-xl font-bold text-lg hover:bg-[#E56900] transition-all flex items-center justify-center gap-3 disabled:opacity-70 shadow-lg shadow-orange-500/10"
+                  className="w-full py-4 bg-brand-orange text-white rounded-xl font-bold text-lg hover:bg-brand-orange-dark transition-all flex items-center justify-center gap-3 disabled:opacity-70 shadow-lg shadow-orange-500/10"
                 >
                   {paying ? (
                     <>
@@ -405,7 +405,7 @@ function MemberDashboardContent() {
             className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200"
           >
             <div className="flex items-center gap-3 mb-6 border-b pb-4">
-              <div className="p-2 bg-orange-50 text-[#FF7400] rounded-lg">
+              <div className="p-2 bg-orange-50 text-brand-orange rounded-lg">
                 <ClipboardEdit size={20} />
               </div>
               <h2 className="text-xl font-bold text-slate-800">Player Profile Edit Requests</h2>
@@ -477,7 +477,7 @@ function MemberDashboardContent() {
               className={`bg-white rounded-3xl p-6 shadow-sm border border-slate-200 ${groupIdx === 2 ? "md:col-span-2" : ""}`}
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-orange-50 text-[#FF7400] rounded-lg">
+                <div className="p-2 bg-orange-50 text-brand-orange rounded-lg">
                   <group.icon size={20} />
                 </div>
                 <h2 className="text-xl font-bold text-slate-800">{group.title}</h2>
@@ -506,7 +506,7 @@ export default function MemberDashboard() {
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
       </div>
     }>
       <MemberDashboardContent />

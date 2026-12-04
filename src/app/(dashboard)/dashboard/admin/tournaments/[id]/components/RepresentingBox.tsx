@@ -100,7 +100,7 @@ export function RepresentingBox({
           onChange={(e) => setDistrict(e.target.value)}
           disabled={disabled || saving}
           aria-label="District represented"
-          className="w-40 px-2.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-[#FF7400]"
+          className="w-40 px-2.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-brand-orange"
         >
           <option value="">Select district</option>
           {districts.map((d) => <option key={d} value={d}>{d}</option>)}
@@ -115,7 +115,7 @@ export function RepresentingBox({
             disabled={disabled || saving}
             placeholder="Unit name"
             aria-label="Unit represented"
-            className="w-40 px-2.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#FF7400]"
+            className="w-40 px-2.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-brand-orange"
           />
           <datalist id={listId}>{units.map((u) => <option key={u} value={u} />)}</datalist>
         </>

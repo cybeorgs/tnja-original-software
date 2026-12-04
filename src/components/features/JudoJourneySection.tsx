@@ -61,7 +61,7 @@ const JudoJourneySection = () => {
       variants={sectionVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="relative w-full md:min-h-[100svh] min-h-0 bg-[#fafafa] pt-16 pb-6 md:py-24 px-4 md:px-12 overflow-hidden mt-4 flex flex-col justify-center"
+      className="relative w-full md:min-h-[100svh] min-h-0 bg-slate-50 pt-16 pb-6 md:py-24 px-4 md:px-12 overflow-hidden mt-4 flex flex-col justify-center"
     >
 
       {/* Grid Pattern Background (Light Gray Grid) */}
@@ -76,7 +76,7 @@ const JudoJourneySection = () => {
           className="block md:hidden text-center mt-4"
         >
           <h2 className="text-3xl font-extrabold text-black tracking-tight">
-            TNJA <span className="text-[#FF7400]">Journey</span>
+            TNJA <span className="text-brand-orange">Journey</span>
           </h2>
         </motion.div>
 
@@ -87,7 +87,7 @@ const JudoJourneySection = () => {
             initial={{ opacity: 0, scale: 0 }}
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
             transition={{ delay: 0.3, type: "spring", bounce: 0.5 }}
-            className="hidden md:flex absolute top-0 left-1/2 lg:left-[45%] -translate-x-1/2 -translate-y-1/2 w-[100px] h-[100px] bg-black rounded-full border-[2px] border-[#FF7400] shadow-[0_0_30px_rgba(255,116,0,0.25)] z-30 items-center justify-center"
+            className="hidden md:flex absolute top-0 left-1/2 lg:left-[45%] -translate-x-1/2 -translate-y-1/2 w-[100px] h-[100px] bg-black rounded-full border-[2px] border-brand-orange shadow-[0_0_30px_rgba(255,116,0,0.25)] z-30 items-center justify-center"
           >
             {/* The circular text SVG */}
             <div className="absolute inset-0 m-auto w-full h-full p-1 animate-spin-slow" style={{ animationDuration: '20s' }}>
@@ -112,7 +112,7 @@ const JudoJourneySection = () => {
             {/* Subtle Orange Glow */}
             <motion.div
               variants={glowVariants}
-              className="absolute inset-0 bg-[#FF7400]/5 blur-[80px] pointer-events-none"
+              className="absolute inset-0 bg-brand-orange/5 blur-[80px] pointer-events-none"
             />
 
             {/* Left Side: Quote Content */}
@@ -122,12 +122,12 @@ const JudoJourneySection = () => {
             >
 
 
-              <span className="text-[60px] md:text-[80px] font-serif text-[#FF7400] leading-none absolute top-10 left-10 opacity-40">“</span>
+              <span className="text-[60px] md:text-[80px] font-serif text-brand-orange leading-none absolute top-10 left-10 opacity-40">“</span>
 
               <div className="relative z-10 pt-10 pb-8 border-b border-neutral-100">
                 <h3 className="text-[18px] md:text-[22px] font-medium text-neutral-700 leading-[1.8] tracking-wide mb-8 flex flex-col">
                   <motion.span custom={0} variants={lineVariants}>Beyond competition,</motion.span>
-                  <motion.span custom={1} variants={lineVariants}>Judo is a <span className="text-[#FF7400] font-black">lifelong journey</span></motion.span>
+                  <motion.span custom={1} variants={lineVariants}>Judo is a <span className="text-brand-orange font-black">lifelong journey</span></motion.span>
                   <motion.span custom={2} variants={lineVariants}>that helps individuals build character,</motion.span>
                   <motion.span custom={3} variants={lineVariants}>respect others, and maintain a</motion.span>
                   <motion.span custom={4} variants={lineVariants}>healthy body and mind.</motion.span>
@@ -139,7 +139,7 @@ const JudoJourneySection = () => {
                   transition={{ delay: 0.7 }}
                   className="flex items-center gap-5"
                 >
-                  <div className="w-12 h-[2px] bg-[#FF7400]" />
+                  <div className="w-12 h-[2px] bg-brand-orange" />
                   <span className="text-neutral-500 font-bold tracking-[0.15em] uppercase text-xs">The Philosophy</span>
                 </motion.div>
               </div>
@@ -152,12 +152,12 @@ const JudoJourneySection = () => {
                     whileHover={{ y: -5, scale: 1.1, rotate: 8, borderColor: "rgba(255,116,0,0.7)", boxShadow: "0px 8px 20px rgba(255, 116, 0, 0.15)" }}
                     whileTap={{ scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                    className="w-12 h-12 rounded-xl border border-[#FF7400]/25 bg-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,116,0,0.05)] cursor-pointer"
+                    className="w-12 h-12 rounded-xl border border-brand-orange/25 bg-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,116,0,0.05)] cursor-pointer"
                   >
-                    <ShieldCheck className="w-6 h-6 text-[#FF7400]" />
+                    <ShieldCheck className="w-6 h-6 text-brand-orange" />
                   </motion.div>
                   <div>
-                    <div className="text-neutral-800 text-sm font-bold group-hover:text-[#FF7400] transition-colors">Build Character</div>
+                    <div className="text-neutral-800 text-sm font-bold group-hover:text-brand-orange transition-colors">Build Character</div>
                     <div className="text-neutral-500 text-xs">Strong Mind</div>
                   </div>
                 </motion.div>
@@ -167,12 +167,12 @@ const JudoJourneySection = () => {
                     whileHover={{ y: -5, scale: 1.1, rotate: -8, borderColor: "rgba(255,116,0,0.7)", boxShadow: "0px 8px 20px rgba(255, 116, 0, 0.15)" }}
                     whileTap={{ scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                    className="w-12 h-12 rounded-xl border border-[#FF7400]/25 bg-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,116,0,0.05)] cursor-pointer"
+                    className="w-12 h-12 rounded-xl border border-brand-orange/25 bg-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,116,0,0.05)] cursor-pointer"
                   >
-                    <Handshake className="w-6 h-6 text-[#FF7400]" />
+                    <Handshake className="w-6 h-6 text-brand-orange" />
                   </motion.div>
                   <div>
-                    <div className="text-neutral-800 text-sm font-bold group-hover:text-[#FF7400] transition-colors">Respect Others</div>
+                    <div className="text-neutral-800 text-sm font-bold group-hover:text-brand-orange transition-colors">Respect Others</div>
                     <div className="text-neutral-500 text-xs">Better Society</div>
                   </div>
                 </motion.div>
@@ -186,12 +186,12 @@ const JudoJourneySection = () => {
                       scale: { type: "spring", stiffness: 400, damping: 15 },
                       scaleY: { duration: 0.6, ease: "easeInOut" }
                     }}
-                    className="w-12 h-12 rounded-xl border border-[#FF7400]/25 bg-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,116,0,0.05)] cursor-pointer"
+                    className="w-12 h-12 rounded-xl border border-brand-orange/25 bg-white flex items-center justify-center shadow-[0_4px_12px_rgba(255,116,0,0.05)] cursor-pointer"
                   >
-                    <HeartPulse className="w-6 h-6 text-[#FF7400]" />
+                    <HeartPulse className="w-6 h-6 text-brand-orange" />
                   </motion.div>
                   <div>
-                    <div className="text-neutral-800 text-sm font-bold group-hover:text-[#FF7400] transition-colors">Healthy Living</div>
+                    <div className="text-neutral-800 text-sm font-bold group-hover:text-brand-orange transition-colors">Healthy Living</div>
                     <div className="text-neutral-500 text-xs">Body & Mind</div>
                   </div>
                 </motion.div>
@@ -215,7 +215,7 @@ const JudoJourneySection = () => {
 
                 {/* Dots Pattern */}
                 <div className="hidden lg:grid absolute top-10 right-8 grid-cols-4 gap-2 opacity-70">
-                  {Array.from({ length: 24 }).map((_, i) => <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#FF7400]" />)}
+                  {Array.from({ length: 24 }).map((_, i) => <div key={i} className="w-1.5 h-1.5 rounded-full bg-brand-orange" />)}
                 </div>
 
               </div>
@@ -237,16 +237,16 @@ const JudoJourneySection = () => {
               </div>
 
               <div className="flex-1 flex w-full md:w-auto items-center px-4 md:px-8 py-6 md:py-0">
-                <div className="w-2 h-2 rounded-full bg-[#FF7400] shadow-[0_0_8px_#FF7400]"></div>
-                <div className="flex-1 h-[2px] bg-gradient-to-r from-transparent via-[#FF7400] to-transparent relative">
+                <div className="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_#FF7400]"></div>
+                <div className="flex-1 h-[2px] bg-gradient-to-r from-transparent via-brand-orange to-transparent relative">
                   <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <button className="bg-[#FF7400] hover:bg-[#FF851A] px-5 py-2.5 md:px-8 md:py-3 rounded-lg text-white text-xs md:text-[15px] font-extrabold shadow-[0_4px_20px_rgba(255,116,0,0.3)] transition-all hover:scale-105 flex items-center gap-2 whitespace-nowrap animate-mobile-wiggle">
+                    <button className="bg-brand-orange hover:bg-[#FF851A] px-5 py-2.5 md:px-8 md:py-3 rounded-lg text-white text-xs md:text-[15px] font-extrabold shadow-[0_4px_20px_rgba(255,116,0,0.3)] transition-all hover:scale-105 flex items-center gap-2 whitespace-nowrap animate-mobile-wiggle">
                       <ShoppingCart className="w-4 h-4 text-white" />
                       Shop Now & Save
                     </button>
                   </div>
                 </div>
-                <div className="w-2 h-2 rounded-full bg-[#FF7400] shadow-[0_0_8px_#FF7400]"></div>
+                <div className="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_#FF7400]"></div>
               </div>
 
               <div className="hidden md:flex relative items-center justify-center w-32 hover:scale-105 transition-transform cursor-pointer">

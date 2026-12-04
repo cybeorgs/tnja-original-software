@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { GiTempleGate, GiWhistle, GiBlackBelt } from "react-icons/gi";
 import { FaUsers } from "react-icons/fa";
@@ -13,13 +13,11 @@ const ROLES: {
   icon: React.ComponentType<{ size?: number; className?: string }>;
   formTitle: string;
 }[] = [
-  { label: "Player", href: "/register/player", icon: GiBlackBelt, formTitle: "New Player Registration Form" },
-  { label: "Coach", href: "/register/coach", icon: GiWhistle, formTitle: "New Coach Registration Form" },
-  { label: "Administrative Member", href: "/register/member", icon: FaUsers, formTitle: "New Administrative Member Registration Form" },
-  { label: "Club", href: "/register/club", icon: GiTempleGate, formTitle: "New Club Registration Form" },
+  { label: "Player", href: "/register/player", icon: GiBlackBelt, formTitle: "Player Registration" },
+  { label: "Coach", href: "/register/coach", icon: GiWhistle, formTitle: "Coach Registration" },
+  { label: "Administrative Member", href: "/register/member", icon: FaUsers, formTitle: "Administrative Member Registration" },
+  { label: "Club", href: "/register/club", icon: GiTempleGate, formTitle: "Club Registration" },
 ];
-
-const SPRING = { type: "spring", stiffness: 420, damping: 36 } as const;
 
 interface RegistrationLayoutProps {
   children: React.ReactNode;
@@ -27,69 +25,68 @@ interface RegistrationLayoutProps {
 
 /**
  * Shared shell for the registration pages, rendered from register/layout.tsx so it stays
- * mounted while switching types: the highlight pill slides between tabs instead of jumping.
+ * mounted while switching types.
  */
 export default function RegistrationLayout({ children }: RegistrationLayoutProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const active = ROLES.find((r) => pathname?.startsWith(r.href)) ?? ROLES[0];
+  const ActiveIcon = active.icon;
 
   return (
-    <main className="bg-white min-h-screen pb-20">
-      {/* Banner Section */}
-      <section className="bg-[#F6F6F6] relative overflow-hidden h-[120px] flex items-center mb-10 md:mb-12">
-        <div className="max-w-[1200px] mx-auto w-full px-4 relative z-10">
-          <h1 className="text-[32px] font-bold text-[#1A1A1A] tracking-tight">New Registration</h1>
+    <main className="bg-orange-50 min-h-screen pb-20">
+      {/* Banner: the title names the form that is open */}
+      <section className="relative overflow-hidden bg-[#05080B] text-white">
+        <div className="absolute inset-y-0 right-0 w-full md:w-3/5">
+          <Image
+            src="/images/gallery/gallery-hero.png"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 768px) 60vw, 100vw"
+            className="object-cover object-[50%_68%]"
+          />
+          {/* Fades the photo into the dark background so the title stays readable */}
+          <div className="absolute inset-0 bg-[#05080B]/65 md:bg-transparent md:bg-gradient-to-r md:from-[#05080B] md:via-[#05080B]/40 md:to-transparent" />
+        </div>
+        <div className="relative max-w-[1000px] mx-auto px-4 pt-14 pb-28 md:pt-20 md:pb-32">
+          <h1 className="text-3xl md:text-[42px] font-bold tracking-tight leading-tight md:max-w-lg">{active.formTitle}</h1>
+          <p className="mt-3 text-base font-medium md:max-w-md">
+            Fill in each section below. Fields marked <span className="font-bold">*</span> are required.
+          </p>
         </div>
       </section>
 
-      {/* Registration type toggle */}
-      <div className="max-w-[1200px] mx-auto px-4 mb-10">
-        <p className="text-center text-sm font-semibold text-slate-500 mb-4">I am registering as a</p>
-        <nav aria-label="Registration type" className="flex justify-center">
-          <div className="grid grid-cols-2 sm:flex gap-2 p-1.5 bg-slate-100 rounded-2xl border border-slate-200 w-full sm:w-auto">
-            {ROLES.map((r) => {
-              const isActive = r.href === active.href;
-              const Icon = r.icon;
-              return (
-                <Link
-                  key={r.href}
-                  href={r.href}
-                  scroll={false}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition-colors duration-300 ${
-                    isActive ? "text-white" : "text-slate-600 hover:text-[#FF7400]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="registration-type-pill"
-                      transition={SPRING}
-                      className="absolute inset-0 rounded-xl bg-[#FF7400] shadow-md shadow-[#FF7400]/25"
-                    />
-                  )}
-                  <Icon size={18} className={`relative z-10 transition-colors duration-300 ${isActive ? "text-white" : "text-slate-400"}`} />
-                  <span className="relative z-10">{r.label}</span>
-                </Link>
-              );
-            })}
+      {/* Registration type, overlapping the banner */}
+      <div className="max-w-[1000px] mx-auto px-4 -mt-14 mb-8 relative z-10">
+        <div className="bg-white border border-orange-200 rounded-2xl shadow-md p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3 sm:gap-5">
+          <label htmlFor="registration-type" className="text-[19px] font-semibold text-slate-800">
+            I am registering as a
+          </label>
+          <div className="relative w-full sm:w-80">
+            <ActiveIcon size={22} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-orange pointer-events-none" />
+            <select
+              id="registration-type"
+              value={active.href}
+              onChange={(e) => router.push(e.target.value, { scroll: false })}
+              className="w-full pl-12 py-3 bg-orange-50 border-2 border-brand-orange text-[20px] font-semibold text-slate-900 cursor-pointer focus:outline-none focus:ring-4 focus:ring-brand-orange/15"
+            >
+              {ROLES.map((r) => (
+                <option key={r.href} value={r.href}>{r.label}</option>
+              ))}
+            </select>
           </div>
-        </nav>
+        </div>
       </div>
 
-      {/* Form header and form fade in together whenever the type changes */}
+      {/* The form fades in whenever the type changes. Every field label in it is 19px. */}
       <motion.div
         key={active.href}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
+        className="[&_label]:text-[19px] [&_input]:text-ellipsis"
       >
-        <div className="max-w-[1200px] mx-auto px-4 mb-10">
-          <div className="text-center">
-            <p className="text-[#FF7400] font-bold uppercase tracking-[0.25em] text-[11px] mb-4">New Registration</p>
-            <h2 className="text-3xl md:text-[42px] font-bold text-[#1A1A1A] tracking-tight leading-tight">{active.formTitle}</h2>
-          </div>
-        </div>
-
         {children}
       </motion.div>
     </main>

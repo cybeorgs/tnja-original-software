@@ -95,7 +95,7 @@ function MatQueueInner() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
       </div>
     );
   }
@@ -153,7 +153,7 @@ function MatQueueInner() {
         <div>
           <h1 className="text-2xl font-black text-slate-800 flex items-center gap-3">
             Mat {matNumber} Queue 
-            <span className="bg-orange-100 text-[#FF7400] text-xs px-3 py-1 rounded-full uppercase tracking-widest font-black border border-orange-200">
+            <span className="bg-orange-100 text-brand-orange text-xs px-3 py-1 rounded-full uppercase tracking-widest font-black border border-orange-200">
               Live
             </span>
           </h1>
@@ -210,7 +210,7 @@ function MatQueueInner() {
       ) : (
         <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
           <h3 className="font-black text-slate-800 text-lg mb-6 px-2 flex items-center gap-2">
-            <Monitor size={20} className="text-[#FF7400]" /> 
+            <Monitor size={20} className="text-brand-orange" /> 
             Match Queue ({filteredQueue.length})
           </h3>
           <div className="space-y-8">
@@ -227,11 +227,11 @@ function MatQueueInner() {
                     const isReady = match.slotA.playerId && match.slotB.playerId;
 
                     return (
-                      <div key={match.matchId} className="group relative flex flex-col xl:flex-row items-center justify-between p-4 md:p-6 bg-white rounded-3xl border-2 border-slate-100 hover:border-[#FF7400]/30 shadow-sm hover:shadow-lg hover:shadow-[#FF7400]/5 transition-all gap-6">
+                      <div key={match.matchId} className="group relative flex flex-col xl:flex-row items-center justify-between p-4 md:p-6 bg-white rounded-3xl border-2 border-slate-100 hover:border-brand-orange/30 shadow-sm hover:shadow-lg hover:shadow-brand-orange/5 transition-all gap-6">
                         
                         {/* Match Details & Status */}
                         <div className="w-full xl:w-auto shrink-0 flex items-center gap-4">
-                          <div className="flex flex-col items-center justify-center w-14 h-14 bg-slate-50 rounded-2xl border border-slate-200 group-hover:bg-white group-hover:border-[#FF7400]/20 transition-colors">
+                          <div className="flex flex-col items-center justify-center w-14 h-14 bg-slate-50 rounded-2xl border border-slate-200 group-hover:bg-white group-hover:border-brand-orange/20 transition-colors">
                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Match</span>
                             <span className="text-xl font-black text-slate-800 leading-none mt-0.5">#{match.matchNumber}</span>
                           </div>
@@ -297,8 +297,8 @@ function MatQueueInner() {
                                 : !isReady
                                 ? "bg-slate-100 text-slate-400 cursor-not-allowed"
                                 : match.status === "IN_PROGRESS"
-                                ? "bg-orange-100 border-2 border-[#FF7400] text-[#FF7400] hover:bg-orange-200 shadow-md cursor-pointer"
-                                : "bg-gradient-to-r from-[#FF7400] to-orange-500 text-white shadow-xl shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer" 
+                                ? "bg-orange-100 border-2 border-brand-orange text-brand-orange hover:bg-orange-200 shadow-md cursor-pointer"
+                                : "bg-gradient-to-r from-brand-orange to-orange-500 text-white shadow-xl shadow-orange-500/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer" 
                             }`}
                           >
                             {match.status === "COMPLETED" ? <CheckCircle2 size={20} /> : !isReady ? <Monitor size={20} /> : match.status === "IN_PROGRESS" ? <PlayCircle size={20} /> : <Monitor size={20} />}

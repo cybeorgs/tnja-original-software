@@ -109,7 +109,7 @@ export function ImportPlayersWizard({
             <span style={{ color: step === "importing" ? "#2563eb" : step === "complete" ? "#10b981" : "#94a3b8", padding: "4px 10px", background: step === "importing" ? "#eff6ff" : step === "complete" ? "#f0fdf4" : "transparent", borderRadius: "2px" }}>3. Import</span>
           </div>
           {step !== "validating" && step !== "importing" && (
-            <button type="button" onClick={handleClose} style={{ background: "none", border: "none", cursor: "pointer", padding: "6px", borderRadius: "2px", display: "flex", alignItems: "center", color: "#64748b" }}>
+            <button type="button" onClick={handleClose} style={{ background: "none", border: "none", cursor: "pointer", padding: "6px", borderRadius: "28px", display: "flex", alignItems: "center", color: "#64748b" }}>
               <X size={20} />
             </button>
           )}
@@ -121,7 +121,7 @@ export function ImportPlayersWizard({
           {/* STEP 1: Upload */}
           {step === "upload" && (
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-              {!fatherNamesOnly && <div role="tablist" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", border: "1px solid #e2e8f0", borderRadius: "2px", overflow: "hidden" }}>
+              {!fatherNamesOnly && <div role="tablist" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", border: "1px solid #e2e8f0", borderRadius: "28px", overflow: "hidden" }}>
                 {([["players", "Import players"], ["fatherNames", "Father's names only"]] as const).map(([m, label]) => (
                   <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
                     style={{ padding: "10px 12px", fontSize: "13px", fontWeight: 800, border: "none", cursor: "pointer", background: mode === m ? "#2563eb" : "#fff", color: mode === m ? "#fff" : "#334155" }}>
@@ -138,7 +138,7 @@ export function ImportPlayersWizard({
               {!fatherMode && <a
                 href="/templates/players_import_template.xlsx"
                 download
-                style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: 700, color: "#2563eb", background: "#eff6ff", padding: "8px 14px", borderRadius: "2px", textDecoration: "none" }}
+                style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: 700, color: "#2563eb", background: "#eff6ff", padding: "8px 14px", borderRadius: "28px", textDecoration: "none" }}
               >
                 <Download size={14} /> Download Excel Template
               </a>}
@@ -269,21 +269,21 @@ export function ImportPlayersWizard({
           </div>
           <div style={{ display: "flex", gap: "10px" }}>
             {(step === "upload" || step === "summary") && (
-              <button type="button" onClick={handleClose} style={{ padding: "10px 20px", borderRadius: "2px", fontWeight: 700, fontSize: "13px", background: "none", border: "1px solid #e2e8f0", cursor: "pointer", color: "#64748b" }}>Cancel</button>
+              <button type="button" onClick={handleClose} style={{ padding: "10px 20px", borderRadius: "28px", fontWeight: 700, fontSize: "13px", background: "none", border: "1px solid #e2e8f0", cursor: "pointer", color: "#64748b" }}>Cancel</button>
             )}
             {step === "upload" && (
               <button type="button" onClick={() => { if (!file) return; if (validateBefore) { setStep("validating"); simulateProgress("summary"); } else doImport(); }} disabled={!file}
-                style={{ padding: "10px 24px", borderRadius: "2px", fontWeight: 900, fontSize: "13px", background: file ? "#2563eb" : "#94a3b8", color: "#fff", border: "none", cursor: file ? "pointer" : "not-allowed", display: "flex", alignItems: "center", gap: "6px" }}>
+                style={{ padding: "10px 24px", borderRadius: "28px", fontWeight: 900, fontSize: "13px", background: file ? "#2563eb" : "#94a3b8", color: "#fff", border: "none", cursor: file ? "pointer" : "not-allowed", display: "flex", alignItems: "center", gap: "6px" }}>
                 Continue <ChevronRight size={16} />
               </button>
             )}
             {step === "summary" && (
-              <button type="button" onClick={doImport} style={{ padding: "10px 24px", borderRadius: "2px", fontWeight: 900, fontSize: "13px", background: "#059669", color: "#fff", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+              <button type="button" onClick={doImport} style={{ padding: "10px 24px", borderRadius: "28px", fontWeight: 900, fontSize: "13px", background: "#059669", color: "#fff", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
                 <CheckCircle2 size={16} /> Confirm & Import
               </button>
             )}
             {step === "complete" && (
-              <button type="button" onClick={handleClose} style={{ padding: "10px 24px", borderRadius: "2px", fontWeight: 900, fontSize: "13px", background: "#0f172a", color: "#fff", border: "none", cursor: "pointer" }}>
+              <button type="button" onClick={handleClose} style={{ padding: "10px 24px", borderRadius: "28px", fontWeight: 900, fontSize: "13px", background: "#0f172a", color: "#fff", border: "none", cursor: "pointer" }}>
                 Close &amp; View Players
               </button>
             )}

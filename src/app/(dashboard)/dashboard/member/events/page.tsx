@@ -433,7 +433,7 @@ export default function MemberEventsPage() {
               setFormData({ title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH" });
               setIsCreateModalOpen(true);
             }}
-            className="flex items-center gap-2 px-6 py-4 bg-[#FF7400] text-white font-bold rounded-2xl shadow-lg shadow-[#FF7400]/20 hover:scale-105 active:scale-95 transition-all"
+            className="flex items-center gap-2 px-6 py-4 bg-brand-orange text-white font-bold rounded-2xl shadow-lg shadow-brand-orange/20 hover:scale-105 active:scale-95 transition-all"
           >
             <Plus size={20} />
             Propose Event
@@ -445,13 +445,13 @@ export default function MemberEventsPage() {
         <div className="flex gap-1 bg-slate-100 p-1 rounded-2xl w-fit">
           <button
             onClick={() => setActiveSection("active")}
-            className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "active" ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+            className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "active" ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
           >
             Active Events ({events.length})
           </button>
           <button
             onClick={() => setActiveSection("mine")}
-            className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "mine" ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+            className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "mine" ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
           >
             My Proposed Events ({myEvents.length})
           </button>
@@ -466,7 +466,7 @@ export default function MemberEventsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search active events..."
-          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
         />
       </div>
 
@@ -475,7 +475,7 @@ export default function MemberEventsPage() {
         <>
           {loading ? (
             <div className="flex justify-center py-20">
-              <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+              <Loader2 size={40} className="animate-spin text-brand-orange" />
             </div>
           ) : filteredEvents.length === 0 ? (
             <div className="text-center py-20 bg-white border border-slate-200 rounded-3xl">
@@ -492,23 +492,23 @@ export default function MemberEventsPage() {
                   key={event.id}
                   whileHover={{ y: -5 }}
                   onClick={() => setSelectedEvent(event)}
-                  className="bg-white rounded-[2px] border border-slate-200 shadow-sm overflow-hidden flex flex-col group cursor-pointer"
+                  className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col group cursor-pointer"
                 >
                   <div className="h-32 bg-slate-100 relative overflow-hidden">
                     {event.bannerImage && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={event.bannerImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#FF7400]/20 to-[#FFDA00]/20 group-hover:opacity-100 transition-opacity"></div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-brand-orange/20 to-[#FFDA00]/20 group-hover:opacity-100 transition-opacity"></div>
                     <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold text-slate-800 shadow-sm flex items-center gap-2">
                       <span>{event.level} LEVEL</span>
                       <div className="w-1 h-1 bg-slate-300 rounded-full"></div>
-                      <span className="text-[#FF7400]">{participantTypesLabel(eventParticipantTypes(event))}</span>
+                      <span className="text-brand-orange">{participantTypesLabel(eventParticipantTypes(event))}</span>
                     </div>
                   </div>
 
                   <div className="p-8 -mt-10 relative flex-grow">
-                    <div className="w-20 h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center text-[#FF7400] mb-6 border border-slate-50">
+                    <div className="w-20 h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center text-brand-orange mb-6 border border-slate-50">
                       <Calendar size={32} />
                     </div>
 
@@ -518,16 +518,16 @@ export default function MemberEventsPage() {
 
                     <div className="space-y-3 mb-8">
                       <div className="flex items-center gap-2 text-sm text-slate-500 font-medium">
-                        <Clock size={16} className="text-[#FF7400]" />
+                        <Clock size={16} className="text-brand-orange" />
                         {new Date(event.date).toLocaleDateString()}
                       </div>
                       <div className="flex items-center gap-2 text-sm text-slate-500 font-medium">
-                        <MapPin size={16} className="text-[#FF7400]" />
+                        <MapPin size={16} className="text-brand-orange" />
                         {event.location}
                       </div>
                       {event.meetingLink && (
                         <div className="flex items-center gap-2 text-sm text-slate-500 font-medium">
-                          <Video size={16} className="text-[#FF7400]" />
+                          <Video size={16} className="text-brand-orange" />
                           <a
                             href={event.meetingLink}
                             target="_blank"
@@ -580,7 +580,7 @@ export default function MemberEventsPage() {
                           return (
                             <button
                               onClick={(e) => { e.stopPropagation(); handleApply(event); }}
-                              className="w-full py-3 bg-[#FF7400] text-white text-sm font-bold rounded-xl shadow-md shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                              className="w-full py-3 bg-brand-orange text-white text-sm font-bold rounded-xl shadow-md shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
                             >
                               Apply Now
                             </button>
@@ -600,7 +600,7 @@ export default function MemberEventsPage() {
         <>
           {loading ? (
             <div className="flex justify-center py-20">
-              <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+              <Loader2 size={40} className="animate-spin text-brand-orange" />
             </div>
           ) : myEvents.length === 0 ? (
             <div className="text-center py-20 bg-white border border-slate-200 rounded-3xl">
@@ -620,7 +620,7 @@ export default function MemberEventsPage() {
                   className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 p-6"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-[#FF7400]/10 text-[#FF7400] rounded-2xl shrink-0">
+                    <div className="p-3 bg-brand-orange/10 text-brand-orange rounded-2xl shrink-0">
                       <Calendar size={24} />
                     </div>
                     <div>
@@ -636,8 +636,8 @@ export default function MemberEventsPage() {
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-4 mt-2 text-sm text-slate-500 font-medium">
-                        <span className="flex items-center gap-1.5"><Clock size={14} className="text-[#FF7400]" />{new Date(event.date).toLocaleDateString()}</span>
-                        <span className="flex items-center gap-1.5"><MapPin size={14} className="text-[#FF7400]" />{event.location}</span>
+                        <span className="flex items-center gap-1.5"><Clock size={14} className="text-brand-orange" />{new Date(event.date).toLocaleDateString()}</span>
+                        <span className="flex items-center gap-1.5"><MapPin size={14} className="text-brand-orange" />{event.location}</span>
                       </div>
                     </div>
                   </div>
@@ -670,7 +670,7 @@ export default function MemberEventsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-10">
                 <div>
@@ -695,7 +695,7 @@ export default function MemberEventsPage() {
                       <button
                         type="button"
                         onClick={() => setSectionOpen(o => !o)}
-                        className="w-full flex items-center justify-between px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-[#FF7400]/60 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/40 transition-all"
+                        className="w-full flex items-center justify-between px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-brand-orange/60 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 transition-all"
                       >
                         <span className={`text-sm font-semibold ${formData.eventSection ? "text-slate-800" : "text-slate-400"}`}>
                           {formData.eventSection || "Select event section"}
@@ -719,8 +719,8 @@ export default function MemberEventsPage() {
                                   type="button"
                                   onClick={() => { setFormData(f => ({ ...f, eventSection: section })); setSectionOpen(false); }}
                                   className={`w-full text-left px-6 py-3 text-sm font-semibold transition-colors ${formData.eventSection === section
-                                    ? "bg-[#FF7400] text-white"
-                                    : "text-slate-700 hover:bg-orange-50 hover:text-[#FF7400]"
+                                    ? "bg-brand-orange text-white"
+                                    : "text-slate-700 hover:bg-orange-50 hover:text-brand-orange"
                                     }`}
                                 >
                                   {section}
@@ -742,7 +742,7 @@ export default function MemberEventsPage() {
                         value={formData.meetingLink}
                         onChange={e => setFormData({ ...formData, meetingLink: e.target.value })}
                         placeholder="e.g. https://meet.google.com/abc-defg-hij"
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                       />
                     </div>
                   )}
@@ -755,7 +755,7 @@ export default function MemberEventsPage() {
                       value={formData.title}
                       onChange={e => setFormData({ ...formData, title: e.target.value })}
                       placeholder="Enter a descriptive title"
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
                   </div>
 
@@ -768,7 +768,7 @@ export default function MemberEventsPage() {
                       endDate={formData.endDate}
                       onChange={({ date, endDate }) => setFormData(f => ({ ...f, date, endDate }))}
                       labelClassName="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2"
-                      inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                      inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
 
                   <div>
@@ -779,9 +779,9 @@ export default function MemberEventsPage() {
                       value={formData.location}
                       onChange={e => setFormData({ ...formData, location: e.target.value })}
                       placeholder="e.g. Nehru Stadium"
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
-                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
 
                   <div className="md:col-span-1">
@@ -789,7 +789,7 @@ export default function MemberEventsPage() {
                     <select
                       value={formData.level}
                       onChange={e => setFormData({ ...formData, level: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                     >
                       <option value="DISTRICT">District Level</option>
                       <option value="ZONE">Zone Level</option>
@@ -802,7 +802,7 @@ export default function MemberEventsPage() {
                     <select
                       value={formData.gender}
                       onChange={e => setFormData({ ...formData, gender: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                     >
                       {EVENT_GENDER_OPTIONS.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
                     </select>
@@ -818,7 +818,7 @@ export default function MemberEventsPage() {
                     <select
                       value={formData.isPaid ? "paid" : "free"}
                       onChange={e => setFormData({ ...formData, isPaid: e.target.value === "paid", entryFee: e.target.value === "free" ? "" : formData.entryFee })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                     >
                       <option value="free">Free</option>
                       <option value="paid">Paid</option>
@@ -835,7 +835,7 @@ export default function MemberEventsPage() {
                         value={formData.entryFee}
                         onChange={e => setFormData({ ...formData, entryFee: e.target.value })}
                         placeholder="Enter amount in ₹"
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       />
                     </div>
                   )}
@@ -847,7 +847,7 @@ export default function MemberEventsPage() {
                         required
                         value={formData.districtId}
                         onChange={e => setFormData({ ...formData, districtId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       >
                         <option value="">Select District</option>
                         {getFilteredDistrictsForCreation().map(d => (
@@ -864,7 +864,7 @@ export default function MemberEventsPage() {
                         required
                         value={formData.zoneId}
                         onChange={e => setFormData({ ...formData, zoneId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       >
                         <option value="">Select Zone</option>
                         {getFilteredZonesForCreation().map(z => (
@@ -881,7 +881,7 @@ export default function MemberEventsPage() {
                       value={formData.description}
                       onChange={e => setFormData({ ...formData, description: e.target.value })}
                       placeholder="Detailed description of the event..."
-                      className="w-full h-32 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all resize-none"
+                      className="w-full h-32 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all resize-none"
                     ></textarea>
                   </div>
                 </div>
@@ -897,7 +897,7 @@ export default function MemberEventsPage() {
                   <button
                     type="submit"
                     disabled={submitLoading}
-                    className="flex-grow py-5 bg-[#FF7400] text-white font-bold rounded-2xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 disabled:hover:scale-100 flex items-center justify-center gap-2"
+                    className="flex-grow py-5 bg-brand-orange text-white font-bold rounded-2xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 disabled:hover:scale-100 flex items-center justify-center gap-2"
                   >
                     {submitLoading ? <Loader2 size={20} className="animate-spin" /> : "Submit for Approval"}
                   </button>
@@ -916,7 +916,7 @@ export default function MemberEventsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-10">
                 <div>
@@ -942,7 +942,7 @@ export default function MemberEventsPage() {
                       <button
                         type="button"
                         onClick={() => setSectionOpen(o => !o)}
-                        className="w-full flex items-center justify-between px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-[#FF7400]/60 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/40 transition-all"
+                        className="w-full flex items-center justify-between px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl hover:border-brand-orange/60 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 transition-all"
                       >
                         <span className={`text-sm font-semibold ${formData.eventSection ? "text-slate-800" : "text-slate-400"}`}>
                           {formData.eventSection || "Select event section"}
@@ -966,8 +966,8 @@ export default function MemberEventsPage() {
                                   type="button"
                                   onClick={() => { setFormData(f => ({ ...f, eventSection: section })); setSectionOpen(false); }}
                                   className={`w-full text-left px-6 py-3 text-sm font-semibold transition-colors ${formData.eventSection === section
-                                    ? "bg-[#FF7400] text-white"
-                                    : "text-slate-700 hover:bg-orange-50 hover:text-[#FF7400]"
+                                    ? "bg-brand-orange text-white"
+                                    : "text-slate-700 hover:bg-orange-50 hover:text-brand-orange"
                                     }`}
                                 >
                                   {section}
@@ -989,7 +989,7 @@ export default function MemberEventsPage() {
                         value={formData.meetingLink}
                         onChange={e => setFormData({ ...formData, meetingLink: e.target.value })}
                         placeholder="e.g. https://meet.google.com/abc-defg-hij"
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                       />
                     </div>
                   )}
@@ -1002,7 +1002,7 @@ export default function MemberEventsPage() {
                       value={formData.title}
                       onChange={e => setFormData({ ...formData, title: e.target.value })}
                       placeholder="Enter a descriptive title"
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
                   </div>
 
@@ -1015,7 +1015,7 @@ export default function MemberEventsPage() {
                       endDate={formData.endDate}
                       onChange={({ date, endDate }) => setFormData(f => ({ ...f, date, endDate }))}
                       labelClassName="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2"
-                      inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                      inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
 
                   <div>
@@ -1026,9 +1026,9 @@ export default function MemberEventsPage() {
                       value={formData.location}
                       onChange={e => setFormData({ ...formData, location: e.target.value })}
                       placeholder="e.g. Nehru Stadium"
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
-                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
 
                   <div className="md:col-span-1">
@@ -1036,7 +1036,7 @@ export default function MemberEventsPage() {
                     <select
                       value={formData.level}
                       onChange={e => setFormData({ ...formData, level: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                     >
                       <option value="DISTRICT">District Level</option>
                       <option value="ZONE">Zone Level</option>
@@ -1049,7 +1049,7 @@ export default function MemberEventsPage() {
                     <select
                       value={formData.gender}
                       onChange={e => setFormData({ ...formData, gender: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                     >
                       {EVENT_GENDER_OPTIONS.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
                     </select>
@@ -1065,7 +1065,7 @@ export default function MemberEventsPage() {
                     <select
                       value={formData.isPaid ? "paid" : "free"}
                       onChange={e => setFormData({ ...formData, isPaid: e.target.value === "paid", entryFee: e.target.value === "free" ? "" : formData.entryFee })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                     >
                       <option value="free">Free</option>
                       <option value="paid">Paid</option>
@@ -1082,7 +1082,7 @@ export default function MemberEventsPage() {
                         value={formData.entryFee}
                         onChange={e => setFormData({ ...formData, entryFee: e.target.value })}
                         placeholder="Enter amount in ₹"
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       />
                     </div>
                   )}
@@ -1094,7 +1094,7 @@ export default function MemberEventsPage() {
                         required
                         value={formData.districtId}
                         onChange={e => setFormData({ ...formData, districtId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       >
                         <option value="">Select District</option>
                         {getFilteredDistrictsForCreation().map(d => (
@@ -1111,7 +1111,7 @@ export default function MemberEventsPage() {
                         required
                         value={formData.zoneId}
                         onChange={e => setFormData({ ...formData, zoneId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       >
                         <option value="">Select Zone</option>
                         {getFilteredZonesForCreation().map(z => (
@@ -1128,7 +1128,7 @@ export default function MemberEventsPage() {
                       value={formData.description}
                       onChange={e => setFormData({ ...formData, description: e.target.value })}
                       placeholder="Detailed description of the event..."
-                      className="w-full h-32 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all resize-none"
+                      className="w-full h-32 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all resize-none"
                     ></textarea>
                   </div>
                 </div>
@@ -1144,7 +1144,7 @@ export default function MemberEventsPage() {
                   <button
                     type="submit"
                     disabled={editSubmitLoading}
-                    className="flex-grow py-5 bg-[#FF7400] text-white font-bold rounded-2xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
+                    className="flex-grow py-5 bg-brand-orange text-white font-bold rounded-2xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                   >
                     {editSubmitLoading ? <Loader2 size={20} className="animate-spin" /> : "Save Changes"}
                   </button>
@@ -1163,7 +1163,7 @@ export default function MemberEventsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
@@ -1195,7 +1195,7 @@ export default function MemberEventsPage() {
               {/* Grid Info */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 bg-slate-50 p-6 rounded-3xl border border-slate-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF7400] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
                     <Calendar size={20} />
                   </div>
                   <div>
@@ -1205,7 +1205,7 @@ export default function MemberEventsPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF7400] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
                     <MapPin size={20} />
                   </div>
                   <div>
@@ -1216,7 +1216,7 @@ export default function MemberEventsPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF7400] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
                     <User size={20} />
                   </div>
                   <div>
@@ -1227,8 +1227,8 @@ export default function MemberEventsPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF7400] flex items-center justify-center">
-                    <span className="font-bold text-md text-[#FF7400]">₹</span>
+                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
+                    <span className="font-bold text-md text-brand-orange">₹</span>
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Entry Fee</p>
@@ -1238,7 +1238,7 @@ export default function MemberEventsPage() {
 
                 {selectedEvent.meetingLink && (
                   <div className="flex items-center gap-3 md:col-span-2 border-t pt-4 mt-2">
-                    <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF7400] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
                       <Video size={20} />
                     </div>
                     <div className="flex-grow">
@@ -1279,7 +1279,7 @@ export default function MemberEventsPage() {
                       handleApply(selectedEvent);
                       setSelectedEvent(null);
                     }}
-                    className="flex-grow py-4 bg-[#FF7400] text-white font-bold rounded-2xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all font-semibold"
+                    className="flex-grow py-4 bg-brand-orange text-white font-bold rounded-2xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all font-semibold"
                   >
                     Apply Now
                   </button>

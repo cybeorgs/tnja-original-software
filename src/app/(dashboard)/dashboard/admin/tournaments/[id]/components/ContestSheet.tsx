@@ -93,7 +93,7 @@ export function ContestSheet({ rounds, players, reveal }: { rounds: BracketMatch
       </span>
     );
     return (
-      <div className={`flex items-center gap-1.5 px-1.5 text-[11px] ${opts.mirror ? "flex-row-reverse text-right" : ""} ${opts.top ? "border-b border-slate-200" : ""} ${opts.win ? "bg-emerald-50" : ""} ${opts.latest ? "bg-orange-50 ring-2 ring-inset ring-[#FF7400]" : ""}`} style={{ height: ROW }}>
+      <div className={`flex items-center gap-1.5 px-1.5 text-[11px] ${opts.mirror ? "flex-row-reverse text-right" : ""} ${opts.top ? "border-b border-slate-200" : ""} ${opts.win ? "bg-emerald-50" : ""} ${opts.latest ? "bg-orange-50 ring-2 ring-inset ring-brand-orange" : ""}`} style={{ height: ROW }}>
         {opts.num !== undefined && <span className="w-4 shrink-0 text-[9px] font-bold text-slate-400 tabular-nums">{String(opts.num).padStart(2, "0")}</span>}
         <span className={`flex-1 min-w-0 flex ${opts.mirror ? "justify-end" : ""}`}>
           {opts.latest ? (
@@ -120,7 +120,7 @@ export function ContestSheet({ rounds, players, reveal }: { rounds: BracketMatch
       <div
         key={mt.matchId}
         title={`Match ${mt.matchNumber} · Mat ${mt.matNumber}${live ? " · in progress" : ""}`}
-        className={`absolute bg-white rounded-md overflow-hidden border ${live ? "border-[#FF7400] ring-2 ring-orange-200" : accent ?? "border-slate-300"} ${byeMatch ? "opacity-60" : ""}`}
+        className={`absolute bg-white rounded-2xl overflow-hidden border ${live ? "border-brand-orange ring-2 ring-orange-200" : accent ?? "border-slate-300"} ${byeMatch ? "opacity-60" : ""}`}
         style={{ left: x, top: y, width: CW, height: MH }}
       >
         {line(mt.slotA, { hidden: hide(gi * 2, mt.slotA), latest: isLatest(gi * 2), win: winA, lose: winB, num: numbered ? drawNo[gi * 2] : undefined, mirror, top: true })}
@@ -182,7 +182,7 @@ export function ContestSheet({ rounds, players, reveal }: { rounds: BracketMatch
           )}
 
           {/* Final + bronze + placings in the middle column */}
-          {card(finalMatch, sides, 0, finalX, finalTop, false, "border-[#FF7400] border-2")}
+          {card(finalMatch, sides, 0, finalX, finalTop, false, "border-brand-orange border-2")}
           {mainBronze && (
             <>
               <div className="absolute text-center text-[9px] font-black uppercase tracking-wider text-amber-700" style={{ left: finalX, width: CW, top: bronzeTop - 14 }}>Bronze</div>
@@ -190,7 +190,7 @@ export function ContestSheet({ rounds, players, reveal }: { rounds: BracketMatch
             </>
           )}
           <div className="absolute rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5" style={{ left: finalX, width: CW, top: placingsTop }}>
-            <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-slate-400 mb-0.5"><Trophy size={10} className="text-[#FF7400]" /> Placings</p>
+            <p className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-slate-400 mb-0.5"><Trophy size={10} className="text-brand-orange" /> Placings</p>
             {placings.map(([place, s], i) => (
               <div key={i} className="flex items-center gap-1.5 text-[11px]" style={{ height: 20 }}>
                 <span className={`w-4 font-black ${place === "1" ? "text-yellow-600" : place === "2" ? "text-slate-500" : "text-amber-700"}`}>{place}.</span>

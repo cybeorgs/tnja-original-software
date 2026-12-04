@@ -191,14 +191,14 @@ function DrawViewInner() {
           <div className="min-w-0 mr-auto">
             <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 truncate">{tournament?.title || "Tournament draw"}</p>
             <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
-              <Trophy size={24} className="text-[#FF7400] shrink-0" />
+              <Trophy size={24} className="text-brand-orange shrink-0" />
               <span className="truncate">{title || "Draw"}</span>
             </h1>
             {draw && (
               <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-bold">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600"><Users size={12} /> {players.length} competitors</span>
                 {draw.matNumber ? <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700"><Grid3x3 size={12} /> Mat {draw.matNumber}</span> : null}
-                <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-[#FF7400]">{isRR ? "Round Robin" : getEliminationFormatLabel(draw.rounds)}</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-brand-orange">{isRR ? "Round Robin" : getEliminationFormatLabel(draw.rounds)}</span>
                 {draw.isConcluded && <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Concluded</span>}
               </div>
             )}
@@ -224,7 +224,7 @@ function DrawViewInner() {
                 <SkipForward size={15} /> Skip
               </button>
             ) : (
-              <button onClick={startCeremony} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF7400] hover:bg-[#E56900] text-white text-sm font-black shadow-md shadow-orange-500/20">
+              <button onClick={startCeremony} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-black shadow-md shadow-orange-500/20">
                 <Play size={15} /> Replay Draw
               </button>
             ))}
@@ -258,7 +258,7 @@ function DrawViewInner() {
                         <span className="text-2xl font-black text-white">Drawing {anim.order.length} names…</span>
                       ) : (
                         <>
-                          <span className="w-12 h-12 shrink-0 rounded-full bg-[#FF7400] text-white flex items-center justify-center text-xl font-black">{latestSlot.playerName.charAt(0)}</span>
+                          <span className="w-12 h-12 shrink-0 rounded-full bg-brand-orange text-white flex items-center justify-center text-xl font-black">{latestSlot.playerName.charAt(0)}</span>
                           <span className="min-w-0">
                             <span className="block text-2xl sm:text-3xl font-black text-white truncate leading-tight">{latestSlot.playerName}</span>
                             {latestFrom && <span className="block text-sm font-semibold text-white/60 truncate">{latestFrom}</span>}
@@ -275,7 +275,7 @@ function DrawViewInner() {
                 )}
               </div>
               <div className="h-1 bg-white/10">
-                <motion.div className="h-full bg-[#FF7400]" animate={{ width: `${(Math.min(anim.step, anim.order.length) / Math.max(1, anim.order.length)) * 100}%` }} transition={{ duration: 0.4 }} />
+                <motion.div className="h-full bg-brand-orange" animate={{ width: `${(Math.min(anim.step, anim.order.length) / Math.max(1, anim.order.length)) * 100}%` }} transition={{ duration: 0.4 }} />
               </div>
             </motion.div>
           )}
@@ -286,7 +286,7 @@ function DrawViewInner() {
         {error ? (
           <p className="flex items-center gap-2 p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 font-semibold text-sm"><AlertCircle size={16} /> {error}</p>
         ) : draws === null ? (
-          <div className="py-24 flex justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>
+          <div className="py-24 flex justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>
         ) : !draw ? (
           <div className="py-24 text-center">
             <Trophy className="w-10 h-10 text-slate-300 mx-auto mb-3" />
@@ -316,7 +316,7 @@ function DrawViewInner() {
 
 export default function DrawViewPage() {
   return (
-    <Suspense fallback={<div className="fixed inset-0 z-[9999] bg-slate-100 flex items-center justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>}>
+    <Suspense fallback={<div className="fixed inset-0 z-[9999] bg-slate-100 flex items-center justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>}>
       <DrawViewInner />
     </Suspense>
   );

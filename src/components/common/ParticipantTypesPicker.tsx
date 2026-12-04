@@ -43,7 +43,7 @@ export default function ParticipantTypesPicker({ value, onChange }: ParticipantT
 
   const chip = (active: boolean) =>
     `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 text-sm font-semibold transition-colors ${
-      active ? "border-[#FF7400] bg-orange-50 text-[#C45A00]" : "border-slate-300 bg-white text-slate-600 hover:border-slate-400"
+      active ? "border-brand-orange bg-orange-50 text-[#C45A00]" : "border-slate-300 bg-white text-slate-600 hover:border-slate-400"
     }`;
 
   return (

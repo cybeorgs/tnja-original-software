@@ -45,10 +45,10 @@ const WhatIsJudo = () => {
           {/* Text Content */}
           <div className="w-full lg:w-1/2 space-y-8">
             <p className="text-gray-700 text-sm md:text-base leading-relaxed text-justify">
-              The term <span className="text-[#FF7400] font-bold">"Judo"</span> means <span className="text-[#FF7400] font-bold">"the gentle way"</span>. This reflects the core principle of using an opponent's energy and movement against them, instead of relying on force. Judo techniques mainly include throws (Nage-waza), ground control such as pins, joint locks, and chokeholds (Katame-waza), all practiced in a safe and controlled manner.
+              The term <span className="text-brand-orange font-bold">"Judo"</span> means <span className="text-brand-orange font-bold">"the gentle way"</span>. This reflects the core principle of using an opponent's energy and movement against them, instead of relying on force. Judo techniques mainly include throws (Nage-waza), ground control such as pins, joint locks, and chokeholds (Katame-waza), all practiced in a safe and controlled manner.
             </p>
             <p className="text-gray-700 text-sm md:text-base leading-relaxed text-justify">
-              Judo is built on two important principles: <span className="text-[#FF7400] font-bold">"Maximum Efficiency with Minimum Effort"</span> and <span className="text-[#FF7400] font-bold">"Mutual Welfare and Benefit"</span>. These values teach respect, humility, and cooperation. Practitioners, known as judokas, develop physical fitness, mental strength, confidence, and discipline through consistent training.
+              Judo is built on two important principles: <span className="text-brand-orange font-bold">"Maximum Efficiency with Minimum Effort"</span> and <span className="text-brand-orange font-bold">"Mutual Welfare and Benefit"</span>. These values teach respect, humility, and cooperation. Practitioners, known as judokas, develop physical fitness, mental strength, confidence, and discipline through consistent training.
             </p>
             <p className="text-gray-700 text-sm md:text-base leading-relaxed text-justify">
               Judo gained international recognition and became an official Olympic sport in the 1964 Summer Olympics. Today, it is practiced in schools, clubs, and institutions across the world, making it one of the most popular martial arts globally.

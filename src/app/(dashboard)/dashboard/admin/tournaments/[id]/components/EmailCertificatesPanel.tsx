@@ -201,7 +201,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
   const filtered = genderFilter !== "all" || ageFilter !== "all" || weightFilter !== "all" || certFilter !== "all";
   // With a category / certificate filter on, the main button sends only to that slice.
   const unsentIds = narrowed.filter((r) => r.ready && !r.emailedAt).map((r) => r.regId);
-  const selectCls = "h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-orange-100";
+  const selectCls = "h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 outline-none focus:border-brand-orange focus:ring-2 focus:ring-orange-100";
   const tabs: { key: Filter; label: string }[] = [
     { key: "unsent", label: "Ready to send" },
     { key: "sent", label: "Sent" },
@@ -214,7 +214,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 px-5 py-4 border-b border-slate-100">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF7400] flex items-center justify-center shrink-0"><Mail size={19} /></div>
+          <div className="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0"><Mail size={19} /></div>
           <div>
             <h4 className="text-base font-black text-slate-800">Email certificates</h4>
             <p className="text-sm text-slate-500 mt-0.5">
@@ -229,7 +229,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
             disabled={loading}
             aria-label="Refresh list"
             title="Refresh list"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:text-[#FF7400] hover:border-orange-200 disabled:opacity-50"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:text-brand-orange hover:border-orange-200 disabled:opacity-50"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           </button>
@@ -237,7 +237,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
             type="button"
             onClick={() => send([...selected], `${selected.size} selected player${selected.size === 1 ? "" : "s"}`)}
             disabled={!selected.size || running || starting}
-            className="h-10 inline-flex items-center gap-2 px-4 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] disabled:opacity-50"
+            className="h-10 inline-flex items-center gap-2 px-4 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange disabled:opacity-50"
           >
             <Send size={15} /> Send to selected{selected.size ? ` (${selected.size})` : ""}
           </button>
@@ -245,7 +245,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
             type="button"
             onClick={() => send(unsentIds, `${filtered ? "the" : "all"} ${unsentIds.length} player${unsentIds.length === 1 ? "" : "s"}${filtered ? " in this filter" : ""} who haven't received one yet`)}
             disabled={!unsentIds.length || running || starting}
-            className="h-10 inline-flex items-center gap-2 px-4 rounded-xl text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-50"
+            className="h-10 inline-flex items-center gap-2 px-4 rounded-xl text-sm font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-50"
           >
             {starting ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />} {filtered ? "Send to filtered not sent" : "Send to all not sent"} ({unsentIds.length})
           </button>
@@ -266,7 +266,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
               <span>{job.done} of {job.total}</span>
             </div>
             <div className="mt-2 h-2 rounded-full bg-orange-100 overflow-hidden">
-              <div className="h-full bg-[#FF7400] transition-all" style={{ width: `${job.total ? (job.done / job.total) * 100 : 0}%` }} />
+              <div className="h-full bg-brand-orange transition-all" style={{ width: `${job.total ? (job.done / job.total) * 100 : 0}%` }} />
             </div>
           </div>
         )}
@@ -300,7 +300,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
               key={t.key}
               type="button"
               onClick={() => setFilter(t.key)}
-              className={`h-8 px-3 rounded-lg text-xs font-bold transition-colors ${filter === t.key ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+              className={`h-8 px-3 rounded-lg text-xs font-bold transition-colors ${filter === t.key ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
             >
               {t.label} <span className="ml-0.5 text-slate-400">{counts[t.key]}</span>
             </button>
@@ -346,7 +346,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
             <button
               type="button"
               onClick={() => { setGenderFilter("all"); setAgeFilter("all"); setWeightFilter("all"); setCertFilter("all"); }}
-              className="h-9 px-3 rounded-lg text-xs font-bold text-slate-500 hover:text-[#FF7400]"
+              className="h-9 px-3 rounded-lg text-xs font-bold text-slate-500 hover:text-brand-orange"
             >
               Clear
             </button>
@@ -357,7 +357,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search name, email or category"
-              className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 text-sm font-medium outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-orange-100"
+              className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 text-sm font-medium outline-none focus:border-brand-orange focus:ring-2 focus:ring-orange-100"
             />
           </label>
         </div>
@@ -383,7 +383,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
                       onChange={toggleAllVisible}
                       disabled={!selectableVisible.length || running}
                       aria-label="Select all shown"
-                      className="w-4 h-4 accent-[#FF7400]"
+                      className="w-4 h-4 accent-brand-orange"
                     />
                   </th>
                   <th className="px-3 py-2.5">Player</th>
@@ -402,7 +402,7 @@ export function EmailCertificatesPanel({ tournamentId, settingsDirty }: { tourna
                         onChange={() => toggle(r.regId)}
                         disabled={!r.ready || running}
                         aria-label={`Select ${r.name}`}
-                        className="w-4 h-4 accent-[#FF7400] disabled:opacity-40"
+                        className="w-4 h-4 accent-brand-orange disabled:opacity-40"
                       />
                     </td>
                     <td className="px-3 py-2.5 min-w-[180px]">

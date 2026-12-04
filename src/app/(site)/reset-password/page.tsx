@@ -73,7 +73,7 @@ function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="bg-white border border-[#DEE2E6] p-8 md:p-12 shadow-sm rounded-sm text-center">
+      <div className="bg-white border border-slate-200 p-8 md:p-12 shadow-sm rounded-2xl text-center">
         <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 size={40} className="text-green-600" />
         </div>
@@ -93,7 +93,7 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="bg-white border border-[#DEE2E6] p-8 md:p-12 shadow-sm rounded-sm">
+    <div className="bg-white border border-slate-200 p-8 md:p-12 shadow-sm rounded-2xl">
       <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Set New Password</h2>
       <p className="text-gray-500 text-sm mb-8">
         Please enter your new password below. Make sure it's secure and easy to remember.
@@ -115,7 +115,7 @@ function ResetPasswordForm() {
               name="newPassword"
               value={passwords.newPassword}
               onChange={handleChange}
-              className="w-full pl-10 pr-12 py-4 bg-[#F8F9FA] border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+              className="w-full pl-10 pr-12 py-4 bg-slate-50 border border-slate-200 rounded text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/20 transition-all"
               placeholder="••••••••"
               required
             />
@@ -123,7 +123,7 @@ function ResetPasswordForm() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF7400] transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-orange transition-colors"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
@@ -138,7 +138,7 @@ function ResetPasswordForm() {
               name="confirmPassword"
               value={passwords.confirmPassword}
               onChange={handleChange}
-              className="w-full pl-10 pr-4 py-4 bg-[#F8F9FA] border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+              className="w-full pl-10 pr-4 py-4 bg-slate-50 border border-slate-200 rounded text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/20 transition-all"
               placeholder="••••••••"
               required
             />

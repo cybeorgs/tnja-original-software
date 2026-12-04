@@ -178,8 +178,8 @@ function FilterSelect({ value, onChange, label, children }: FilterSelectProps) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={label}
-        className={`appearance-none pl-3 pr-8 py-2 bg-white border rounded-lg text-xs font-bold focus:outline-none focus:border-[#FF7400] cursor-pointer ${
-          value === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-[#FF7400] bg-orange-50"
+        className={`appearance-none pl-3 pr-8 py-2 bg-white border rounded-lg text-xs font-bold focus:outline-none focus:border-brand-orange cursor-pointer ${
+          value === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-brand-orange bg-orange-50"
         }`}
       >
         {children}
@@ -203,7 +203,7 @@ function ActionButton({ icon, label, onClick, danger }: ActionButtonProps) {
       title={label}
       aria-label={label}
       className={`w-8 h-8 inline-flex items-center justify-center rounded-md border border-transparent transition-colors ${
-        danger ? "text-slate-400 hover:text-red-600 hover:bg-red-50 hover:border-red-100" : "text-slate-400 hover:text-[#FF7400] hover:bg-orange-50 hover:border-orange-100"
+        danger ? "text-slate-400 hover:text-red-600 hover:bg-red-50 hover:border-red-100" : "text-slate-400 hover:text-brand-orange hover:bg-orange-50 hover:border-orange-100"
       }`}
     >
       {icon}
@@ -849,7 +849,7 @@ export default function UserManagementPage() {
                   <motion.span
                     layoutId="user-role-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    className="absolute inset-0 rounded-md bg-[#FF7400]"
+                    className="absolute inset-0 rounded-full bg-brand-orange"
                   />
                 )}
                 <span className="relative">{tab.label}</span>
@@ -861,20 +861,20 @@ export default function UserManagementPage() {
         <div className="flex flex-wrap gap-2 xl:ml-auto">
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-lg font-bold text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-lg font-bold text-sm transition-colors"
           >
             <Plus size={16} className="stroke-[2.5]" /> Create New
           </button>
           <button
             onClick={() => setImportModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-700 rounded-lg font-bold text-sm transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-700 rounded-lg font-bold text-sm transition-colors"
           >
             <Upload size={16} /> Import
           </button>
           <button
             onClick={handleExportCSV}
             disabled={filteredUsers.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-700 rounded-lg font-bold text-sm transition-colors disabled:opacity-50 disabled:hover:border-slate-200 disabled:hover:text-slate-700"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-700 rounded-lg font-bold text-sm transition-colors disabled:opacity-50 disabled:hover:border-slate-200 disabled:hover:text-slate-700"
           >
             <Download size={16} /> Export
           </button>
@@ -882,7 +882,7 @@ export default function UserManagementPage() {
             onClick={fetchUsers}
             aria-label="Refresh"
             title="Refresh"
-            className="inline-flex items-center justify-center w-10 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-500 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center w-10 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-500 rounded-lg transition-colors"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           </button>
@@ -898,7 +898,7 @@ export default function UserManagementPage() {
             placeholder="Search name, email, mobile or ID"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#FF7400] text-sm text-slate-800"
+            className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-orange text-sm text-slate-800"
           />
         </div>
 
@@ -912,13 +912,13 @@ export default function UserManagementPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setStatusFilter(s.id)}
-                  className={`relative px-3 py-1.5 rounded-md text-xs font-bold transition-colors duration-300 ${active ? "text-[#FF7400]" : "text-slate-500 hover:text-slate-800"}`}
+                  className={`relative px-3 py-1.5 rounded-md text-xs font-bold transition-colors duration-300 ${active ? "text-brand-orange" : "text-slate-500 hover:text-slate-800"}`}
                 >
                   {active && (
                     <motion.span
                       layoutId="user-status-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-0 rounded-md bg-orange-50 border border-orange-200"
+                      className="absolute inset-0 rounded-full bg-orange-50 border border-orange-200"
                     />
                   )}
                   <span className="relative">{s.label}</span>
@@ -953,12 +953,12 @@ export default function UserManagementPage() {
       </div>
 
       {/* ── Directory ── */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
           <p className="text-sm font-bold text-slate-700">
             {loading ? "Loading users…" : `${filteredUsers.length.toLocaleString("en-IN")} ${filteredUsers.length === 1 ? "user" : "users"}`}
           </p>
-          {loading && <Loader2 size={16} className="animate-spin text-[#FF7400]" />}
+          {loading && <Loader2 size={16} className="animate-spin text-brand-orange" />}
         </div>
 
         {!loading && filteredUsers.length === 0 ? (
@@ -1203,7 +1203,7 @@ export default function UserManagementPage() {
                 <button
                   onClick={handleCreate}
                   disabled={actionLoading || dupChecking}
-                  className="h-11 px-6 rounded-xl text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="h-11 px-6 rounded-xl text-sm font-black text-white bg-brand-orange hover:bg-orange-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {actionLoading ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                   Create {createType === "STUDENT" ? "player" : createType === "CLUB" ? "club" : createType === "COACH" ? "coach" : "member"}
@@ -1226,7 +1226,7 @@ export default function UserManagementPage() {
             >
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-2xl font-black text-slate-800 flex items-center gap-2">
-                  <Upload size={24} className="text-[#FF7400]" />
+                  <Upload size={24} className="text-brand-orange" />
                   Import {importType === "STUDENT" ? "Players" : "Coaches"} (Excel)
                 </h3>
                 <button
@@ -1483,7 +1483,7 @@ function ViewDetailsModal({
           <div className="flex justify-between items-center px-8 py-6 border-b border-slate-100 bg-slate-50/50">
             <div>
               <h2 className="text-2xl font-black text-slate-800 flex items-center gap-3">
-                <IdCard className="text-[#FF7400]" size={28} />
+                <IdCard className="text-brand-orange" size={28} />
                 User Details
               </h2>
               {user && (
@@ -1504,7 +1504,7 @@ function ViewDetailsModal({
           <div className="p-8 overflow-y-auto">
             {loading ? (
               <div className="flex flex-col items-center justify-center py-20 text-slate-400">
-                <Loader2 size={40} className="animate-spin mb-4 text-[#FF7400]" />
+                <Loader2 size={40} className="animate-spin mb-4 text-brand-orange" />
                 <p className="font-bold">Fetching user details...</p>
               </div>
             ) : !user ? (

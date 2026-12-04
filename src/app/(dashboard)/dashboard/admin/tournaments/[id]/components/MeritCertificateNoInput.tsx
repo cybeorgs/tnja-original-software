@@ -61,7 +61,7 @@ export function MeritCertificateNoInput({ tournamentId, regId, value, onSaved, o
         maxLength={40}
         className={`w-[92px] rounded-lg border px-2 py-1 pr-6 text-xs font-bold outline-none focus:ring-2 focus:ring-orange-100 ${
           missing ? "border-amber-300 bg-amber-50 placeholder:text-amber-500" : "border-slate-200 bg-white text-slate-700"
-        } focus:border-[#FF7400]`}
+        } focus:border-brand-orange`}
       />
       <span className="pointer-events-none absolute right-1.5">
         {saving ? <Loader2 size={12} className="animate-spin text-slate-400" /> : justSaved ? <Check size={12} className="text-emerald-500" /> : null}

@@ -369,7 +369,7 @@ function ApprovalsContent() {
       {/* Categories Sidebar & Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
         {/* Sidebar */}
-        <div className="lg:col-span-1 bg-white rounded-[2px] border border-slate-100 p-4 space-y-2 shadow-sm">
+        <div className="lg:col-span-1 bg-white rounded-2xl border border-slate-100 p-4 space-y-2 shadow-sm">
           <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">
             Categories
           </p>
@@ -386,11 +386,11 @@ function ApprovalsContent() {
                 }}
                 className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl font-bold text-sm transition-all text-left ${
                   isActive
-                    ? "bg-[#FF7400]/10 text-[#FF7400] shadow-[0_2px_8px_-2px_rgba(255,116,0,0.15)]"
+                    ? "bg-brand-orange/10 text-brand-orange shadow-[0_2px_8px_-2px_rgba(255,116,0,0.15)]"
                     : "text-slate-600 hover:bg-slate-50"
                 }`}
               >
-                <Icon size={18} className={isActive ? "text-[#FF7400]" : "text-slate-400"} />
+                <Icon size={18} className={isActive ? "text-brand-orange" : "text-slate-400"} />
                 {tab.label}
               </button>
             );
@@ -413,7 +413,7 @@ function ApprovalsContent() {
                     }}
                     className={`px-5 py-2.5 rounded-xl font-bold text-xs transition-all ${
                       isActive
-                        ? "bg-[#FF7400] text-white shadow-md shadow-[#FF7400]/20"
+                        ? "bg-brand-orange text-white shadow-md shadow-brand-orange/20"
                         : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/50"
                     }`}
                   >
@@ -429,8 +429,8 @@ function ApprovalsContent() {
                   value={districtFilter}
                   onChange={(e) => setDistrictFilter(e.target.value)}
                   aria-label="District"
-                  className={`appearance-none pl-4 pr-9 py-2.5 bg-white border rounded-xl text-sm font-semibold shadow-sm focus:outline-none focus:border-[#FF7400] cursor-pointer ${
-                    districtFilter === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-[#FF7400] bg-orange-50"
+                  className={`appearance-none pl-4 pr-9 py-2.5 bg-white border rounded-xl text-sm font-semibold shadow-sm focus:outline-none focus:border-brand-orange cursor-pointer ${
+                    districtFilter === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-brand-orange bg-orange-50"
                   }`}
                 >
                   <option value="ALL">All districts</option>
@@ -466,12 +466,12 @@ function ApprovalsContent() {
                     onClick={() => setPaymentFilter(pf.id)}
                     className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all ${
                       isActive
-                        ? "bg-orange-50 border-[#FF7400] text-[#FF7400]"
+                        ? "bg-orange-50 border-brand-orange text-brand-orange"
                         : "bg-white border-slate-200 text-slate-500 hover:text-slate-800"
                     }`}
                   >
                     {pf.label}
-                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] ${isActive ? "bg-[#FF7400] text-white" : "bg-slate-100 text-slate-500"}`}>
+                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] ${isActive ? "bg-brand-orange text-white" : "bg-slate-100 text-slate-500"}`}>
                       {pf.count}
                     </span>
                   </button>
@@ -481,7 +481,7 @@ function ApprovalsContent() {
           )}
 
           {/* List Headers */}
-          <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] gap-4 px-8 text-[#FF7400] font-black text-[15px] mb-4">
+          <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] gap-4 px-8 text-slate-500 font-semibold text-[13px] mb-4">
             <div>Applicant</div>
             <div>Contact</div>
             <div>Location</div>
@@ -490,12 +490,12 @@ function ApprovalsContent() {
           </div>
 
           {loading ? (
-            <div className="p-20 text-center flex flex-col items-center gap-4 bg-white rounded-[2px] border border-slate-100 shadow-sm">
-              <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+            <div className="p-20 text-center flex flex-col items-center gap-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+              <Loader2 size={40} className="animate-spin text-brand-orange" />
               <p className="text-slate-400 font-medium">Fetching pending approvals...</p>
             </div>
           ) : visibleApplications.length === 0 ? (
-            <div className="p-20 text-center flex flex-col items-center gap-4 bg-white rounded-[2px] border border-slate-100 shadow-sm">
+            <div className="p-20 text-center flex flex-col items-center gap-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
               <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-2 text-slate-300">
                 <MessageSquare size={28} />
               </div>
@@ -518,7 +518,7 @@ function ApprovalsContent() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      className="relative overflow-hidden bg-white rounded-[2px] shadow-sm border border-slate-100 py-5 px-8 flex items-center hover:shadow-md transition-all"
+                      className="relative overflow-hidden bg-white rounded-2xl shadow-sm border border-slate-100 py-5 px-8 flex items-center hover:shadow-md transition-all"
                     >
                       {activeTab === "STUDENT" && item.rawData?.isBPL && (
                         <div
@@ -538,7 +538,7 @@ function ApprovalsContent() {
                               className="w-11 h-11 rounded-full object-cover border-2 border-slate-100 shadow-sm shrink-0"
                             />
                           ) : (
-                            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FF7400] to-[#E56900] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+                            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-brand-orange to-brand-orange-dark text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
                               {item.name.charAt(0)}
                             </div>
                           )}
@@ -561,12 +561,12 @@ function ApprovalsContent() {
                         <div className="flex flex-col gap-1.5 min-w-0">
                           {item.phone && item.phone !== "—" && (
                             <div className="flex items-center gap-3 text-[13px] text-slate-600">
-                              <Phone size={16} className="text-[#FF7400] shrink-0" /> <span className="truncate">{item.phone}</span>
+                              <Phone size={16} className="text-brand-orange shrink-0" /> <span className="truncate">{item.phone}</span>
                             </div>
                           )}
                           {item.email && item.email !== "—" && (
                             <div className="flex items-center gap-3 text-[13px] text-slate-600">
-                              <Mail size={16} className="text-[#FF7400] shrink-0" /> <span className="truncate">{item.email}</span>
+                              <Mail size={16} className="text-brand-orange shrink-0" /> <span className="truncate">{item.email}</span>
                             </div>
                           )}
                           {(!item.phone || item.phone === "—") && (!item.email || item.email === "—") && (
@@ -603,7 +603,7 @@ function ApprovalsContent() {
                               <button 
                                 onClick={() => handleApprove(item)}
                                 disabled={actionLoading === item.id}
-                                className="bg-[#FF7400] hover:bg-orange-600 transition-colors text-white px-5 py-2 rounded-lg font-bold text-sm shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5 shrink-0"
+                                className="bg-brand-orange hover:bg-orange-600 transition-colors text-white px-5 py-2 rounded-lg font-bold text-sm shadow-sm disabled:opacity-50 flex items-center justify-center gap-1.5 shrink-0"
                               >
                                 {actionLoading === item.id ? <Loader2 size={13} className="animate-spin" /> : null}
                                 Approve
@@ -626,13 +626,13 @@ function ApprovalsContent() {
                                 </button>
                               )}
                               <div 
-                                className={`p-[1px] rounded-lg shrink-0 inline-flex ${actionLoading === item.id ? 'opacity-50' : ''}`}
-                                style={{ background: 'linear-gradient(to right, #552700 0%, #FF0E00 25%, #FFDA00 75%, #FF7400 100%)' }}
+                                className={`p-[1px] rounded-full bg-slate-200 shrink-0 inline-flex ${actionLoading === item.id ? 'opacity-50' : ''}`}
+                               
                               >
                                 <button 
                                   onClick={() => openRejectModal(item)}
                                   disabled={actionLoading === item.id}
-                                  className="text-slate-800 hover:bg-orange-50 transition-colors px-6 py-2 rounded-[2px] font-bold text-sm bg-white flex items-center justify-center"
+                                  className="text-slate-800 hover:bg-orange-50 transition-colors px-6 py-2 rounded-2xl font-bold text-sm bg-white flex items-center justify-center"
                                 >
                                   Deny
                                 </button>
@@ -714,11 +714,11 @@ function ApprovalsContent() {
                                 )}
                                 <div className="flex gap-2">
                                   <a href={val} target="_blank" rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-200 text-slate-600 hover:text-[#FF7400] rounded-md font-semibold text-xs">
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-200 text-slate-600 hover:text-brand-orange rounded-md font-semibold text-xs">
                                     <Eye size={11} /> View
                                   </a>
                                   <a href={val} download target="_blank" rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FF7400] text-white rounded-md font-bold text-xs">
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-orange text-white rounded-md font-bold text-xs">
                                     <Download size={11} /> Download
                                   </a>
                                 </div>

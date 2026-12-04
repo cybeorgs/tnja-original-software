@@ -204,7 +204,7 @@ export function RoundRobinEditModal({
     }
   };
 
-  const select = "flex-1 min-w-0 h-9 px-2 text-sm font-bold bg-white border border-slate-200 rounded-lg outline-none focus:border-[#FF7400]";
+  const select = "flex-1 min-w-0 h-9 px-2 text-sm font-bold bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-orange";
   // match number of each round's first match (numbers run across the whole pool)
   const roundStart = sched.map((_, i) => sched.slice(0, i).reduce((n, r) => n + r.length, 0));
   // Live: matches keep the numbers officials already use; new ones continue after the highest.
@@ -241,7 +241,7 @@ export function RoundRobinEditModal({
                   onDrop={(e) => { e.preventDefault(); dropPlayer(i); endDrag(); }}
                   onDragEnd={endDrag}
                   className={`flex items-center gap-2 px-2 py-2 rounded-lg border bg-white cursor-grab active:cursor-grabbing transition-colors ${
-                    over === `p${i}` ? "border-[#FF7400] bg-orange-50" : drag?.kind === "player" && drag.index === i ? "opacity-40 border-slate-200" : "border-slate-200 hover:border-slate-300"
+                    over === `p${i}` ? "border-brand-orange bg-orange-50" : drag?.kind === "player" && drag.index === i ? "opacity-40 border-slate-200" : "border-slate-200 hover:border-slate-300"
                   }`}
                   title="Drag to change the pool number"
                 >
@@ -296,7 +296,7 @@ export function RoundRobinEditModal({
                     className={`flex items-center justify-between px-3 py-1.5 rounded-lg mb-1.5 ${over === `r${ri}` ? "bg-orange-100" : "bg-slate-100"}`}
                   >
                     <span className="text-xs font-black text-slate-600">ROUND {ri + 1}</span>
-                    <button onClick={() => addMatch(ri)} title="Add a match to this round" className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-[#FF7400]">
+                    <button onClick={() => addMatch(ri)} title="Add a match to this round" className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-brand-orange">
                       <Plus size={12} /> Match
                     </button>
                   </div>
@@ -321,7 +321,7 @@ export function RoundRobinEditModal({
                             onDragOver={(e) => { if (drag?.kind === "match") { e.preventDefault(); setOver(id); } }}
                             onDrop={(e) => { e.preventDefault(); dropMatch(ri, mi); endDrag(); }}
                             title="Already played or in progress: can't be changed"
-                            className={`flex items-center gap-2 px-2 py-2 rounded-lg border bg-slate-50 ${over === id ? "border-[#FF7400] border-t-4" : "border-slate-200"}`}
+                            className={`flex items-center gap-2 px-2 py-2 rounded-lg border bg-slate-50 ${over === id ? "border-brand-orange border-t-4" : "border-slate-200"}`}
                           >
                             <Lock size={14} className="text-slate-400 shrink-0" />
                             <span className="w-12 text-[11px] font-black text-slate-400 shrink-0">#{numberOf(ri, mi, m)}</span>
@@ -343,7 +343,7 @@ export function RoundRobinEditModal({
                           onDrop={(e) => { e.preventDefault(); dropMatch(ri, mi); endDrag(); }}
                           onDragEnd={endDrag}
                           className={`flex items-center gap-2 px-2 py-1.5 rounded-lg border bg-white transition-colors ${
-                            over === id ? "border-[#FF7400] border-t-4" : drag?.kind === "match" && drag.round === ri && drag.index === mi ? "opacity-40 border-slate-200" : bad ? "border-red-200" : repeatKeys.has(m.key) ? "border-rose-300 bg-rose-50" : "border-slate-200"
+                            over === id ? "border-brand-orange border-t-4" : drag?.kind === "match" && drag.round === ri && drag.index === mi ? "opacity-40 border-slate-200" : bad ? "border-red-200" : repeatKeys.has(m.key) ? "border-rose-300 bg-rose-50" : "border-slate-200"
                           }`}
                         >
                           <span title="Drag to change the play order or round" className="cursor-grab active:cursor-grabbing text-slate-300 hover:text-slate-500"><GripVertical size={15} /></span>
@@ -364,7 +364,7 @@ export function RoundRobinEditModal({
                   </div>
                 </div>
               ))}
-              <button onClick={addRound} className="w-full h-9 inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 text-xs font-bold text-slate-500 hover:border-[#FF7400] hover:text-[#FF7400]">
+              <button onClick={addRound} className="w-full h-9 inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 text-xs font-bold text-slate-500 hover:border-brand-orange hover:text-brand-orange">
                 <Plus size={13} /> Add round
               </button>
             </div>
@@ -379,7 +379,7 @@ export function RoundRobinEditModal({
           <button
             onClick={save}
             disabled={saving || blocking}
-            className="h-10 px-5 inline-flex items-center gap-2 rounded-lg text-sm font-black text-white bg-[#FF7400] hover:bg-[#e66800] disabled:opacity-50"
+            className="h-10 px-5 inline-flex items-center gap-2 rounded-lg text-sm font-black text-white bg-brand-orange hover:bg-brand-orange-dark disabled:opacity-50"
           >
             {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Save draw
           </button>

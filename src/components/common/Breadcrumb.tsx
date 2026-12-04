@@ -25,12 +25,12 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className = "" }) => {
             {item.href ? (
               <Link 
                 href={item.href} 
-                className="text-black hover:text-[#FF7400] transition-colors whitespace-nowrap"
+                className="text-black hover:text-brand-orange transition-colors whitespace-nowrap"
               >
                 {item.label}
               </Link>
             ) : (
-              <span className="text-[#FF7400] whitespace-nowrap">
+              <span className="text-brand-orange whitespace-nowrap">
                 {item.label}
               </span>
             )}

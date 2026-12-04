@@ -83,16 +83,16 @@ export default function ChangePasswordPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8F9FA] py-20 px-4">
+    <main className="min-h-screen bg-slate-50 py-20 px-4">
       <div className="max-w-[500px] mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white border border-[#DEE2E6] shadow-sm p-8 md:p-12 rounded-sm"
+          className="bg-white border border-slate-200 shadow-sm p-8 md:p-12 rounded-sm"
         >
           <div className="text-center mb-10">
             <div className="w-16 h-16 bg-[#FFF5EE] rounded-full flex items-center justify-center mx-auto mb-6">
-              <Key size={32} className="text-[#FF7400]" />
+              <Key size={32} className="text-brand-orange" />
             </div>
             <h2 className="text-2xl font-bold text-[#1A1A1A] mb-2">Update Password</h2>
             <p className="text-gray-500 text-sm">Please set a new password for your account</p>
@@ -122,7 +122,7 @@ export default function ChangePasswordPage() {
                     name="currentPassword"
                     value={passwords.currentPassword}
                     onChange={handleChange}
-                    className="w-full pl-10 pr-12 py-4 bg-[#F8F9FA] border border-[#DEE2E6] rounded-sm text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+                    className="w-full pl-10 pr-12 py-4 bg-slate-50 border border-slate-200 rounded-sm text-sm text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/20 transition-all"
                     placeholder="Enter current password"
                     required
                   />
@@ -145,7 +145,7 @@ export default function ChangePasswordPage() {
                     name="newPassword"
                     value={passwords.newPassword}
                     onChange={handleChange}
-                    className="w-full pl-10 pr-12 py-4 bg-[#F8F9FA] border border-[#DEE2E6] rounded-sm text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+                    className="w-full pl-10 pr-12 py-4 bg-slate-50 border border-slate-200 rounded-sm text-sm text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/20 transition-all"
                     placeholder="Enter new password"
                     required
                   />
@@ -168,7 +168,7 @@ export default function ChangePasswordPage() {
                     name="confirmPassword"
                     value={passwords.confirmPassword}
                     onChange={handleChange}
-                    className="w-full pl-10 pr-4 py-4 bg-[#F8F9FA] border border-[#DEE2E6] rounded-sm text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+                    className="w-full pl-10 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-sm text-sm text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/20 transition-all"
                     placeholder="Confirm new password"
                     required
                   />

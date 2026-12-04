@@ -262,7 +262,7 @@ function DateBadge({ date }: { date: string }) {
   const d = new Date(date);
   return (
     <div className="w-14 shrink-0 text-center border border-slate-200 rounded-lg overflow-hidden h-fit">
-      <p className="text-[10px] font-black uppercase py-0.5 text-white bg-[#FF7400]">{d.toLocaleDateString("en-IN", { month: "short" })}</p>
+      <p className="text-[10px] font-black uppercase py-0.5 text-white bg-brand-orange">{d.toLocaleDateString("en-IN", { month: "short" })}</p>
       <p className="text-xl font-black text-slate-800 leading-tight pt-1">{d.getDate()}</p>
       <p className="text-[10px] font-bold text-slate-400 pb-1">{d.getFullYear()}</p>
     </div>
@@ -318,7 +318,7 @@ function MessageThread({ messages }: { messages?: TournamentMessage[] }) {
       {messages.map((msg) => (
         <div key={msg.id} className="flex items-start gap-2">
           <span className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[9px] font-black ${
-            msg.senderRole === "CLUB" ? "bg-sky-100 text-sky-700" : "bg-orange-100 text-[#FF7400]"
+            msg.senderRole === "CLUB" ? "bg-sky-100 text-sky-700" : "bg-orange-100 text-brand-orange"
           }`}>
             {msg.senderName.charAt(0)}
           </span>
@@ -347,7 +347,7 @@ function ManageLink({ t }: { t: Tournament }) {
   return (
     <Link
       href={`/dashboard/admin/tournaments/${t.id}`}
-      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#FF7400] hover:bg-[#E56900] text-white text-xs font-bold rounded-lg transition-colors"
+      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-xs font-bold rounded-lg transition-colors"
     >
       <Trophy size={13} /> Manage <ChevronRight size={13} />
     </Link>
@@ -370,7 +370,7 @@ interface TournamentCardProps {
 function TournamentCard({ t, strip, status, actions, faded, remark, messages, chatOpen, onToggleChat }: TournamentCardProps) {
   return (
     <motion.div layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-      className={`bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col hover:shadow-md transition-shadow ${faded ? "opacity-80" : ""}`}>
+      className={`bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col hover:shadow-md transition-shadow ${faded ? "opacity-80" : ""}`}>
       <div className={`h-1 ${strip}`} />
       <div className="p-4 flex gap-4 flex-1">
         <DateBadge date={t.date} />
@@ -387,7 +387,7 @@ function TournamentCard({ t, strip, status, actions, faded, remark, messages, ch
 
       <div className="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
         {status}
-        <button onClick={onToggleChat} className="inline-flex items-center gap-1 text-xs font-bold text-slate-400 hover:text-[#FF7400]" aria-expanded={chatOpen}>
+        <button onClick={onToggleChat} className="inline-flex items-center gap-1 text-xs font-bold text-slate-400 hover:text-brand-orange" aria-expanded={chatOpen}>
           <MessageSquare size={13} /> Messages{messages?.length ? ` (${messages.length})` : ""}
         </button>
       </div>
@@ -407,7 +407,7 @@ function TournamentCard({ t, strip, status, actions, faded, remark, messages, ch
 
 function EmptyState({ icon, title, text, action }: { icon: React.ReactNode; title: string; text: string; action?: React.ReactNode }) {
   return (
-    <div className="text-center py-16 bg-white border border-dashed border-slate-200 rounded-lg text-slate-300">
+    <div className="text-center py-16 bg-white border border-dashed border-slate-200 rounded-2xl text-slate-300">
       <div className="flex justify-center mb-3">{icon}</div>
       <p className="text-sm font-bold text-slate-500">{title}</p>
       <p className="text-xs text-slate-400 mt-1">{text}</p>
@@ -905,7 +905,7 @@ export default function AdminTournamentsPage() {
                   <motion.span
                     layoutId="tournament-view-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    className="absolute inset-0 rounded-md bg-[#FF7400]"
+                    className="absolute inset-0 rounded-full bg-brand-orange"
                   />
                 )}
                 <span className="relative">{tab.label}</span>
@@ -921,8 +921,8 @@ export default function AdminTournamentsPage() {
                 value={zoneFilter}
                 onChange={e => { setZoneFilter(e.target.value); setDistrictFilter("ALL"); }}
                 aria-label="Zone"
-                className={`w-full truncate appearance-none pl-3 pr-9 py-2.5 bg-white border rounded-lg text-sm font-bold focus:outline-none focus:border-[#FF7400] cursor-pointer ${
-                  zoneFilter === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-[#FF7400] bg-orange-50"
+                className={`w-full truncate appearance-none pl-3 pr-9 py-2.5 bg-white border rounded-lg text-sm font-bold focus:outline-none focus:border-brand-orange cursor-pointer ${
+                  zoneFilter === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-brand-orange bg-orange-50"
                 }`}
               >
                 <option value="ALL">All zones</option>
@@ -939,8 +939,8 @@ export default function AdminTournamentsPage() {
                 value={districtFilter}
                 onChange={e => setDistrictFilter(e.target.value)}
                 aria-label="District"
-                className={`w-full truncate appearance-none pl-3 pr-9 py-2.5 bg-white border rounded-lg text-sm font-bold focus:outline-none focus:border-[#FF7400] cursor-pointer ${
-                  districtFilter === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-[#FF7400] bg-orange-50"
+                className={`w-full truncate appearance-none pl-3 pr-9 py-2.5 bg-white border rounded-lg text-sm font-bold focus:outline-none focus:border-brand-orange cursor-pointer ${
+                  districtFilter === "ALL" ? "border-slate-200 text-slate-600" : "border-orange-200 text-brand-orange bg-orange-50"
                 }`}
               >
                 <option value="ALL">All districts</option>
@@ -958,13 +958,13 @@ export default function AdminTournamentsPage() {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search title or location"
-              className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#FF7400] text-sm text-slate-700"
+              className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-orange text-sm text-slate-700"
             />
           </div>
           {canCreate && (
             <button
               onClick={() => setIsCreateOpen(true)}
-              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF7400] hover:bg-[#E56900] text-white font-bold rounded-lg text-sm whitespace-nowrap transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold rounded-lg text-sm whitespace-nowrap transition-colors"
             >
               <Plus size={16} className="stroke-[2.5]" /> Create Tournament
             </button>
@@ -984,18 +984,18 @@ export default function AdminTournamentsPage() {
                 aria-selected={active}
                 onClick={() => setFilter(tab.id)}
                 className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors duration-300 ${
-                  active ? "text-[#FF7400]" : "text-slate-500 hover:text-slate-800"
+                  active ? "text-brand-orange" : "text-slate-500 hover:text-slate-800"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="tournament-status-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    className="absolute inset-0 rounded-md bg-orange-50 border border-orange-200"
+                    className="absolute inset-0 rounded-full bg-orange-50 border border-orange-200"
                   />
                 )}
                 <span className="relative">{tab.label}</span>
-                <span className={`relative tabular-nums ${active ? "text-[#FF7400]/70" : "text-slate-400"}`}>{count}</span>
+                <span className={`relative tabular-nums ${active ? "text-brand-orange/70" : "text-slate-400"}`}>{count}</span>
               </button>
             );
           })}
@@ -1005,7 +1005,7 @@ export default function AdminTournamentsPage() {
       {/* ── Lists ── */}
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 size={32} className="animate-spin text-[#FF7400]" />
+          <Loader2 size={32} className="animate-spin text-brand-orange" />
         </div>
       ) : (
         <>
@@ -1019,7 +1019,7 @@ export default function AdminTournamentsPage() {
                   const approvedAbove = safeStatus(t.superAdminApproval) === "APPROVED" || safeStatus(t.ceoApproval) === "APPROVED";
                   return (
                     <motion.div key={t.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                      className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                      className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                       <div className="h-1 bg-amber-400" />
                       <div className="p-4 flex flex-col md:flex-row gap-4">
                         <div className="flex gap-4 flex-1 min-w-0">
@@ -1039,7 +1039,7 @@ export default function AdminTournamentsPage() {
                               <button
                                 onClick={() => handleAction(t.id, "APPROVED")}
                                 disabled={actionLoading === t.id}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF7400] hover:bg-[#E56900] text-white text-sm font-bold rounded-lg disabled:opacity-50"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-bold rounded-lg disabled:opacity-50"
                               >
                                 {actionLoading === t.id ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />} Approve
                               </button>
@@ -1065,13 +1065,13 @@ export default function AdminTournamentsPage() {
                             value={replyTexts[t.id] || ""}
                             onChange={(e) => setReplyTexts(prev => ({ ...prev, [t.id]: e.target.value }))}
                             onKeyDown={(e) => e.key === "Enter" && handleSendTournamentReply(t.id)}
-                            className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:border-[#FF7400]"
+                            className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:border-brand-orange"
                           />
                           <button
                             onClick={() => handleSendTournamentReply(t.id)}
                             disabled={!replyTexts[t.id]?.trim() || replyLoading[t.id]}
                             aria-label="Send reply"
-                            className="p-2.5 bg-white border border-slate-200 text-slate-500 hover:text-[#FF7400] hover:border-[#FF7400] rounded-lg disabled:opacity-40"
+                            className="p-2.5 bg-white border border-slate-200 text-slate-500 hover:text-brand-orange hover:border-brand-orange rounded-lg disabled:opacity-40"
                           >
                             {replyLoading[t.id] ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                           </button>
@@ -1104,7 +1104,7 @@ export default function AdminTournamentsPage() {
                         <button
                           onClick={() => handleDownloadReport(t.id, t.title)}
                           disabled={downloadingReportId === t.id}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 text-slate-600 hover:text-[#FF7400] hover:border-[#FF7400] text-xs font-bold rounded-lg disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 text-slate-600 hover:text-brand-orange hover:border-brand-orange text-xs font-bold rounded-lg disabled:opacity-50"
                           title="Download tournament report"
                         >
                           {downloadingReportId === t.id ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />} Report
@@ -1125,7 +1125,7 @@ export default function AdminTournamentsPage() {
                 icon={<Trophy size={32} />}
                 title={myTournaments.length === 0 ? "No tournaments yet" : "No tournaments match your filters"}
                 text={myTournaments.length === 0 ? "Create your first tournament to get started." : "Try another status or clear the search."}
-                action={myTournaments.length === 0 && canCreate ? <button onClick={() => setIsCreateOpen(true)} className="mt-3 text-sm font-bold text-[#FF7400] hover:underline">Create Tournament</button> : undefined}
+                action={myTournaments.length === 0 && canCreate ? <button onClick={() => setIsCreateOpen(true)} className="mt-3 text-sm font-bold text-brand-orange hover:underline">Create Tournament</button> : undefined}
               />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -1143,7 +1143,7 @@ export default function AdminTournamentsPage() {
                         <>
                           <button
                             onClick={() => openEditModal(t)}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 text-slate-600 hover:text-[#FF7400] hover:border-[#FF7400] text-xs font-bold rounded-lg"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 text-slate-600 hover:text-brand-orange hover:border-brand-orange text-xs font-bold rounded-lg"
                             title="Edit tournament details"
                           >
                             <Edit2 size={13} /> Edit
@@ -1168,7 +1168,7 @@ export default function AdminTournamentsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl lg:max-w-4xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl lg:max-w-4xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
@@ -1197,7 +1197,7 @@ export default function AdminTournamentsPage() {
                       required type="text" value={formData.title}
                       onChange={e => setFormData({ ...formData, title: e.target.value })}
                       placeholder="e.g. District Championship 2026"
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                     />
                   </div>
 
@@ -1210,7 +1210,7 @@ export default function AdminTournamentsPage() {
                     <select
                       value={formData.level}
                       onChange={e => setFormData({ ...formData, level: e.target.value, zoneId: "", districtId: "", clubId: "" })}
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                     >
                       <option value="CLUB">Club</option>
                       <option value="DISTRICT">District</option>
@@ -1226,7 +1226,7 @@ export default function AdminTournamentsPage() {
                         required type="text" maxLength={60} value={formData.levelOther}
                         onChange={e => setFormData((prev: any) => ({ ...prev, levelOther: e.target.value }))}
                         placeholder="e.g. Inter-School, University, Open"
-                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                       />
                     </div>
                   )}
@@ -1238,7 +1238,7 @@ export default function AdminTournamentsPage() {
                         required
                         value={formData.zoneId || ""}
                         onChange={e => setFormData({ ...formData, zoneId: e.target.value })}
-                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                       >
                         <option value="" disabled>Select a Zone</option>
                         {zones.map((zone) => (
@@ -1255,7 +1255,7 @@ export default function AdminTournamentsPage() {
                         required
                         value={formData.districtId || ""}
                         onChange={e => setFormData({ ...formData, districtId: e.target.value })}
-                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                       >
                         <option value="" disabled>Select a District</option>
                         {districts.map((d) => (
@@ -1272,7 +1272,7 @@ export default function AdminTournamentsPage() {
                         <select
                           value={formData.districtId || ""}
                           onChange={e => setFormData({ ...formData, districtId: e.target.value, clubId: "" })}
-                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                         >
                           <option value="">Select a District</option>
                           {districts.map((d) => (
@@ -1286,7 +1286,7 @@ export default function AdminTournamentsPage() {
                           required
                           value={formData.clubId || ""}
                           onChange={e => setFormData({ ...formData, clubId: e.target.value })}
-                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                         >
                           <option value="" disabled>Select a Club</option>
                           {clubs
@@ -1306,7 +1306,7 @@ export default function AdminTournamentsPage() {
                       <select
                         value={formData.gender}
                         onChange={e => setFormData({ ...formData, gender: e.target.value })}
-                        className="w-full pl-11 pr-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold"
+                        className="w-full pl-11 pr-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold"
                       >
                         <option value="BOTH">Both</option>
                         <option value="MALE">Male Only</option>
@@ -1326,7 +1326,7 @@ export default function AdminTournamentsPage() {
                         onFocus={openDatePicker} onClick={openDatePicker} onKeyDown={blockDateTyping}
                         className="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                       />
-                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-[#FF7400]/50">
+                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-brand-orange/50">
                         <span className={formData.dateFrom ? "text-slate-800 font-medium" : "text-slate-400"}>
                           {formData.dateFrom ? formatDDMMYYYY(formData.dateFrom) : "DD/MM/YYYY"}
                         </span>
@@ -1344,7 +1344,7 @@ export default function AdminTournamentsPage() {
                         onFocus={openDatePicker} onClick={openDatePicker} onKeyDown={blockDateTyping}
                         className="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                       />
-                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-[#FF7400]/50">
+                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-brand-orange/50">
                         <span className={formData.dateTo ? "text-slate-800 font-medium" : "text-slate-400"}>
                           {formData.dateTo ? formatDDMMYYYY(formData.dateTo) : "DD/MM/YYYY"}
                         </span>
@@ -1375,9 +1375,9 @@ export default function AdminTournamentsPage() {
                     <input
                       required type="text" value={formData.location}
                       onChange={e => setFormData({ ...formData, location: e.target.value.replace(/[^a-zA-Z0-9\s,.'-]/g, '') })}
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                     />
-                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50" />
+                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50" />
                   </div>
 
                   <div>
@@ -1385,14 +1385,14 @@ export default function AdminTournamentsPage() {
                     <BeltEligibilityField
                       value={formData.beltEligibility}
                       onChange={(beltEligibility) => setFormData((prev: any) => ({ ...prev, beltEligibility }))}
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                     />
                   </div>
 
                   <EntryFeeField
                     value={formData.entryFee}
                     onChange={(entryFee) => setFormData((prev: any) => ({ ...prev, entryFee, allowBPL: entryFee === "0" ? false : prev.allowBPL }))}
-                    inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                    inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                   />
 
 
@@ -1406,7 +1406,7 @@ export default function AdminTournamentsPage() {
                           allowBPL: e.target.checked
                         });
                       }}
-                      className="w-5 h-5 accent-[#FF7400]"
+                      className="w-5 h-5 accent-brand-orange"
                     />
                     <label htmlFor="bpl_create" className="text-sm font-bold text-slate-700">
                       Allow BPL Students to Register for Free
@@ -1419,7 +1419,7 @@ export default function AdminTournamentsPage() {
                     <textarea
                       required value={formData.description}
                       onChange={e => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full h-24 px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 resize-none"
+                      className="w-full h-24 px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 resize-none"
                     />
                   </div>
                 </div>
@@ -1433,7 +1433,7 @@ export default function AdminTournamentsPage() {
                   </button>
                   <button
                     type="submit" disabled={submitLoading}
-                    className="flex-1 py-4 bg-[#FF7400] text-white font-bold rounded-xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2 transition-all"
+                    className="flex-1 py-4 bg-brand-orange text-white font-bold rounded-xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2 transition-all"
                   >
                     {submitLoading
                       ? <Loader2 size={20} className="animate-spin" />
@@ -1454,13 +1454,13 @@ export default function AdminTournamentsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl lg:max-w-4xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl lg:max-w-4xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <h2 className="text-3xl font-bold text-slate-800">Edit Tournament</h2>
                   <p className="text-slate-500 text-sm mt-1">
-                    Update details for <span className="font-bold text-[#FF7400]">{editingTournament.title}</span>
+                    Update details for <span className="font-bold text-brand-orange">{editingTournament.title}</span>
                   </p>
                 </div>
                 <button
@@ -1480,7 +1480,7 @@ export default function AdminTournamentsPage() {
                       required type="text" value={editFormData.title}
                       onChange={e => setEditFormData({ ...editFormData, title: e.target.value })}
                       placeholder="e.g. District Championship 2026"
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                     />
                   </div>
 
@@ -1493,7 +1493,7 @@ export default function AdminTournamentsPage() {
                     <select
                       value={editFormData.level}
                       onChange={e => setEditFormData({ ...editFormData, level: e.target.value, zoneId: "", districtId: "", clubId: "" })}
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                     >
                       <option value="CLUB">Club</option>
                       <option value="DISTRICT">District</option>
@@ -1509,7 +1509,7 @@ export default function AdminTournamentsPage() {
                         required type="text" maxLength={60} value={editFormData.levelOther}
                         onChange={e => setEditFormData((prev: any) => ({ ...prev, levelOther: e.target.value }))}
                         placeholder="e.g. Inter-School, University, Open"
-                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                       />
                     </div>
                   )}
@@ -1521,7 +1521,7 @@ export default function AdminTournamentsPage() {
                         required
                         value={editFormData.zoneId || ""}
                         onChange={e => setEditFormData({ ...editFormData, zoneId: e.target.value })}
-                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                       >
                         <option value="" disabled>Select a Zone</option>
                         {zones.map((zone) => (
@@ -1538,7 +1538,7 @@ export default function AdminTournamentsPage() {
                         required
                         value={editFormData.districtId || ""}
                         onChange={e => setEditFormData({ ...editFormData, districtId: e.target.value })}
-                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                        className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                       >
                         <option value="" disabled>Select a District</option>
                         {districts.map((d) => (
@@ -1555,7 +1555,7 @@ export default function AdminTournamentsPage() {
                         <select
                           value={editFormData.districtId || ""}
                           onChange={e => setEditFormData({ ...editFormData, districtId: e.target.value, clubId: "" })}
-                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                         >
                           <option value="">Select a District</option>
                           {districts.map((d) => (
@@ -1569,7 +1569,7 @@ export default function AdminTournamentsPage() {
                           required
                           value={editFormData.clubId || ""}
                           onChange={e => setEditFormData({ ...editFormData, clubId: e.target.value })}
-                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold text-slate-900"
+                          className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold text-slate-900"
                         >
                           <option value="" disabled>Select a Club</option>
                           {clubs
@@ -1589,7 +1589,7 @@ export default function AdminTournamentsPage() {
                       <select
                         value={editFormData.gender}
                         onChange={e => setEditFormData({ ...editFormData, gender: e.target.value })}
-                        className="w-full pl-11 pr-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 font-semibold"
+                        className="w-full pl-11 pr-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 font-semibold"
                       >
                         <option value="BOTH">Both</option>
                         <option value="MALE">Male Only</option>
@@ -1609,7 +1609,7 @@ export default function AdminTournamentsPage() {
                         onFocus={openDatePicker} onClick={openDatePicker} onKeyDown={blockDateTyping}
                         className="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                       />
-                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-[#FF7400]/50">
+                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-brand-orange/50">
                         <span className={editFormData.dateFrom ? "text-slate-800 font-medium" : "text-slate-400"}>
                           {editFormData.dateFrom ? formatDDMMYYYY(editFormData.dateFrom) : "DD/MM/YYYY"}
                         </span>
@@ -1627,7 +1627,7 @@ export default function AdminTournamentsPage() {
                         onFocus={openDatePicker} onClick={openDatePicker} onKeyDown={blockDateTyping}
                         className="peer absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                       />
-                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-[#FF7400]/50">
+                      <div className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between peer-focus:ring-2 peer-focus:ring-brand-orange/50">
                         <span className={editFormData.dateTo ? "text-slate-800 font-medium" : "text-slate-400"}>
                           {editFormData.dateTo ? formatDDMMYYYY(editFormData.dateTo) : "DD/MM/YYYY"}
                         </span>
@@ -1658,9 +1658,9 @@ export default function AdminTournamentsPage() {
                     <input
                       required type="text" value={editFormData.location}
                       onChange={e => setEditFormData({ ...editFormData, location: e.target.value.replace(/[^a-zA-Z0-9\s,.'-]/g, '') })}
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                     />
-                    <MapLinkField value={editFormData.mapLink} onChange={(url) => setEditFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50" />
+                    <MapLinkField value={editFormData.mapLink} onChange={(url) => setEditFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50" />
                   </div>
 
                   <div>
@@ -1668,14 +1668,14 @@ export default function AdminTournamentsPage() {
                     <BeltEligibilityField
                       value={editFormData.beltEligibility}
                       onChange={(beltEligibility) => setEditFormData((prev: any) => ({ ...prev, beltEligibility }))}
-                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                      className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                     />
                   </div>
 
                   <EntryFeeField
                     value={editFormData.entryFee}
                     onChange={(entryFee) => setEditFormData((prev: any) => ({ ...prev, entryFee, allowBPL: entryFee === "0" ? false : prev.allowBPL }))}
-                    inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50"
+                    inputClassName="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50"
                   />
 
 
@@ -1689,7 +1689,7 @@ export default function AdminTournamentsPage() {
                           allowBPL: e.target.checked
                         });
                       }}
-                      className="w-5 h-5 accent-[#FF7400]"
+                      className="w-5 h-5 accent-brand-orange"
                     />
                     <label htmlFor="bpl_edit" className="text-sm font-bold text-slate-700">
                       Allow BPL Students to Register for Free
@@ -1708,7 +1708,7 @@ export default function AdminTournamentsPage() {
                   </button>
                   <button
                     type="submit" disabled={editLoading}
-                    className="flex-1 py-4 bg-[#FF7400] text-white font-bold rounded-xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2 transition-all"
+                    className="flex-1 py-4 bg-brand-orange text-white font-bold rounded-xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2 transition-all"
                   >
                     {editLoading
                       ? <Loader2 size={20} className="animate-spin" />

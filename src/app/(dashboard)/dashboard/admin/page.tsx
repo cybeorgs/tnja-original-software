@@ -113,7 +113,7 @@ export default function AdminDashboard() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-[60vh] gap-3 text-slate-400">
-      <Loader2 size={28} className="animate-spin text-[#FF7400]" />
+      <Loader2 size={28} className="animate-spin text-brand-orange" />
       <span className="font-semibold text-sm">Loading dashboard…</span>
     </div>
   );
@@ -122,7 +122,7 @@ export default function AdminDashboard() {
     <div className="flex flex-col items-center justify-center h-[60vh] gap-4">
       <ShieldCheck size={32} className="text-red-400" />
       <p className="text-slate-500 text-sm font-semibold">{error}</p>
-      <button onClick={() => window.location.reload()} className="px-5 py-2.5 bg-[#FF7400] text-white font-bold rounded-lg text-sm">
+      <button onClick={() => window.location.reload()} className="px-5 py-2.5 bg-brand-orange text-white font-bold rounded-lg text-sm">
         Retry
       </button>
     </div>
@@ -143,7 +143,7 @@ export default function AdminDashboard() {
       {/* Context: whose data this is, and the most-used shortcuts */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-sm text-slate-500">
-          <MapPin size={15} className="text-[#FF7400]" />
+          <MapPin size={15} className="text-brand-orange" />
           <span className="font-bold text-slate-800">{jurisdiction}</span>
           <span className="text-slate-300">·</span>
           {roleLabel(role)}
@@ -151,20 +151,20 @@ export default function AdminDashboard() {
         <div className="flex flex-wrap gap-2">
           {!isZoneOfficer && (
             <Link href="/dashboard/admin/approvals?type=STUDENT"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#FF7400] hover:bg-[#E56900] text-white text-sm font-bold rounded-lg transition-colors">
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-bold rounded-lg transition-colors">
               <ShieldCheck size={16} /> Review approvals
               {stats.pending.total > 0 && (
-                <span className="min-w-5 px-1.5 py-0.5 rounded-full bg-white text-[#FF7400] text-[11px] font-black text-center">{stats.pending.total}</span>
+                <span className="min-w-5 px-1.5 py-0.5 rounded-full bg-white text-brand-orange text-[11px] font-black text-center">{stats.pending.total}</span>
               )}
             </Link>
           )}
           <Link href="/dashboard/admin/tournaments"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-700 text-sm font-bold rounded-lg transition-colors">
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-700 text-sm font-bold rounded-lg transition-colors">
             <Trophy size={16} /> Tournaments
           </Link>
           {/* Super Admin / CEO use User Management; other officials have the read-only members list. */}
           <Link href={role === "SUPER_ADMIN" || role === "CEO" ? "/dashboard/admin/users" : "/dashboard/admin/members"}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] text-slate-700 text-sm font-bold rounded-lg transition-colors">
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:border-brand-orange hover:text-brand-orange text-slate-700 text-sm font-bold rounded-lg transition-colors">
             <Users size={16} /> {role === "SUPER_ADMIN" || role === "CEO" ? "Users" : "Administrative Members"}
           </Link>
         </div>
@@ -176,15 +176,15 @@ export default function AdminDashboard() {
           const pending = stats.pending[key] ?? 0;
           return (
             <Link key={key} href={isZoneOfficer ? "/dashboard/admin/members" : `/dashboard/admin/approvals?type=${key}`}
-              className="group bg-white border border-slate-200 rounded-xl p-5 hover:border-[#FF7400] hover:shadow-md transition-all">
+              className="group bg-white border border-slate-200 rounded-xl p-5 hover:border-brand-orange hover:shadow-md transition-all">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500">{label}</span>
-                <span className="w-8 h-8 rounded-lg bg-orange-50 text-[#FF7400] flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-orange-50 text-brand-orange flex items-center justify-center">
                   <Icon size={16} />
                 </span>
               </div>
               <p className="text-3xl font-black text-slate-900 mt-3 tracking-tight">{(stats.counts[key] ?? 0).toLocaleString("en-IN")}</p>
-              <p className={`text-xs font-semibold mt-1 ${pending > 0 ? "text-[#FF7400]" : "text-slate-400"}`}>
+              <p className={`text-xs font-semibold mt-1 ${pending > 0 ? "text-brand-orange" : "text-slate-400"}`}>
                 {pending > 0 ? `${pending} awaiting approval` : "Nothing pending"}
               </p>
             </Link>
@@ -213,7 +213,7 @@ export default function AdminDashboard() {
                       </p>
                     </div>
                     <Link href={`/dashboard/admin/approvals?type=${APPROVAL_TYPE[item.type]}&id=${item.id}`}
-                      className="shrink-0 px-3 py-1.5 text-xs font-bold text-[#FF7400] border border-orange-200 hover:bg-orange-50 rounded-lg transition-colors">
+                      className="shrink-0 px-3 py-1.5 text-xs font-bold text-brand-orange border border-orange-200 hover:bg-orange-50 rounded-lg transition-colors">
                       Review
                     </Link>
                   </li>
@@ -263,7 +263,7 @@ export default function AdminDashboard() {
         <Panel title="Upcoming events" href="/dashboard/admin/events" icon={<CalendarDays size={16} />}>
           {events.length === 0 ? (
             <Empty icon={<CalendarDays size={26} />} text="No upcoming events.">
-              <Link href="/dashboard/admin/events" className="text-xs font-bold text-[#FF7400] hover:underline">Create an event</Link>
+              <Link href="/dashboard/admin/events" className="text-xs font-bold text-brand-orange hover:underline">Create an event</Link>
             </Empty>
           ) : (
             <ul className="space-y-2">
@@ -272,7 +272,7 @@ export default function AdminDashboard() {
                 return (
                   <li key={ev.id} className="flex items-center gap-3 p-2 -mx-2 rounded-lg hover:bg-slate-50">
                     <div className="w-12 shrink-0 text-center border border-orange-200 rounded-lg overflow-hidden">
-                      <p className="bg-[#FF7400] text-white text-[10px] font-black uppercase py-0.5">
+                      <p className="bg-brand-orange text-white text-[10px] font-black uppercase py-0.5">
                         {d.toLocaleDateString("en-IN", { month: "short" })}
                       </p>
                       <p className="text-lg font-black text-slate-800 py-0.5">{d.getDate()}</p>
@@ -307,11 +307,11 @@ function Panel({ title, href, icon, count, children }: PanelProps) {
     <section className="bg-white border border-slate-200 rounded-xl p-5">
       <div className="flex items-center justify-between mb-3">
         <h2 className="flex items-center gap-2 text-sm font-black text-slate-800">
-          <span className="text-[#FF7400]">{icon}</span>
+          <span className="text-brand-orange">{icon}</span>
           {title}
-          {!!count && <span className="px-2 py-0.5 rounded-full bg-orange-50 text-[#FF7400] text-[11px] font-black">{count}</span>}
+          {!!count && <span className="px-2 py-0.5 rounded-full bg-orange-50 text-brand-orange text-[11px] font-black">{count}</span>}
         </h2>
-        <Link href={href} className="text-xs font-bold text-slate-400 hover:text-[#FF7400] inline-flex items-center gap-1 transition-colors">
+        <Link href={href} className="text-xs font-bold text-slate-400 hover:text-brand-orange inline-flex items-center gap-1 transition-colors">
           View all <ArrowUpRight size={13} />
         </Link>
       </div>

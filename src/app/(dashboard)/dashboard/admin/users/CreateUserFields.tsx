@@ -1,5 +1,6 @@
 "use client";
 
+import { BLOOD_GROUP_SECTIONS } from "@/lib/bloodGroups";
 import type { ReactNode } from "react";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { PincodeHint } from "@/components/features/registers/usePincodeLookup";
@@ -16,11 +17,11 @@ const TYPE_TABS: { key: CreateType; label: string }[] = [
   { key: "MEMBER", label: "Member" },
 ];
 
-const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const BLOOD_GROUPS = BLOOD_GROUP_SECTIONS.flatMap((s) => s.groups);
 
 const inputBase =
   "w-full h-11 px-3.5 rounded-xl border bg-white text-sm font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal transition-colors focus:outline-none focus:ring-2";
-const inputOk = "border-slate-200 hover:border-slate-300 focus:border-[#FF7400] focus:ring-orange-100";
+const inputOk = "border-slate-200 hover:border-slate-300 focus:border-brand-orange focus:ring-orange-100";
 const inputBad = "border-red-300 bg-red-50/40 focus:border-red-400 focus:ring-red-100";
 
 // ── Building blocks ──────────────────────────────────────────────────────────
@@ -158,7 +159,7 @@ export function CreateUserFields({
             aria-selected={createType === t.key}
             onClick={() => onTypeChange(t.key)}
             className={`h-9 rounded-lg text-sm font-bold transition-colors ${
-              createType === t.key ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-800"
+              createType === t.key ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-800"
             }`}
           >
             {t.label}

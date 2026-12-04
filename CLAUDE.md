@@ -227,7 +227,7 @@ src/
 
 ### Styling
 
-- Tailwind CSS 4; color scheme: Orange primary (`#FF7400`), slate neutrals, emerald/red for status
+- Tailwind CSS 4; color scheme: Orange primary (`brand-orange`, defined with radii and neutrals in `globals.css`; never hard-code the hex), slate neutrals, emerald/red for status
 - Responsive breakpoints used implicitly via Tailwind (no custom media queries usually needed)
 - Animations via Framer Motion; avoid setTimeout delays where possible (use transitions instead)
 

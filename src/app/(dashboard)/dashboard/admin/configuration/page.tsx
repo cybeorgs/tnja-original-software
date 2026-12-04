@@ -94,7 +94,7 @@ export default function ConfigurationPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
         <p className="text-slate-500 font-medium">Loading settings...</p>
       </div>
     );
@@ -117,7 +117,7 @@ export default function ConfigurationPage() {
             aria-selected={tab === id}
             onClick={() => setTab(id)}
             className={`flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
-              tab === id ? "bg-[#FF7400] text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
+              tab === id ? "bg-brand-orange text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
             }`}
           >
             <Icon size={18} />
@@ -138,7 +138,7 @@ export default function ConfigurationPage() {
         className="bg-white rounded-3xl p-8 shadow-sm border border-slate-200"
       >
         <div className="flex items-center gap-3 mb-8 pb-4 border-b border-slate-100">
-          <div className="p-2 bg-[#FF7400]/10 text-[#FF7400] rounded-lg">
+          <div className="p-2 bg-brand-orange/10 text-brand-orange rounded-lg">
             <CreditCard size={20} />
           </div>
           <h2 className="text-xl font-bold text-slate-800">Registration Fees (INR)</h2>
@@ -163,7 +163,7 @@ export default function ConfigurationPage() {
             {feeItems.map((item) => (
               <div key={item.key} className="space-y-2">
                 <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                  <item.icon size={16} className="text-[#FF7400]" />
+                  <item.icon size={16} className="text-brand-orange" />
                   {item.label}
                 </label>
                 <div className="relative">
@@ -172,7 +172,7 @@ export default function ConfigurationPage() {
                     type="number"
                     value={(settings as any)[item.key]}
                     onChange={(e) => setSettings({ ...settings, [item.key]: parseFloat(e.target.value) })}
-                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/20 focus:border-[#FF7400] transition-all font-bold text-slate-800"
+                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange transition-all font-bold text-slate-800"
                     placeholder="0.00"
                     required
                     min="0"
@@ -186,7 +186,7 @@ export default function ConfigurationPage() {
             <button 
               type="submit"
               disabled={saving}
-              className="px-8 py-3 bg-[#FF7400] text-white rounded-xl font-bold hover:bg-orange-600 transition-all flex items-center gap-2 disabled:opacity-70 shadow-lg shadow-orange-500/20 cursor-pointer"
+              className="px-8 py-3 bg-brand-orange text-white rounded-xl font-bold hover:bg-orange-600 transition-all flex items-center gap-2 disabled:opacity-70 shadow-lg shadow-orange-500/20 cursor-pointer"
             >
               {saving ? (
                 <>
@@ -206,7 +206,7 @@ export default function ConfigurationPage() {
 
       <div className="bg-orange-50 rounded-2xl p-6 border border-orange-100">
         <div className="flex gap-4">
-          <div className="p-2 bg-orange-100 text-[#FF7400] rounded-lg h-fit">
+          <div className="p-2 bg-orange-100 text-brand-orange rounded-lg h-fit">
             <AlertCircle size={20} />
           </div>
           <div>
@@ -296,7 +296,7 @@ function DistrictCodes() {
     <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[#FF7400]/10 text-[#FF7400] rounded-lg">
+          <div className="p-2 bg-brand-orange/10 text-brand-orange rounded-lg">
             <MapPin size={20} />
           </div>
           <div>
@@ -308,7 +308,7 @@ function DistrictCodes() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search district…"
-          className="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#FF7400] w-full sm:w-56"
+          className="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-orange w-full sm:w-56"
         />
       </div>
 
@@ -320,7 +320,7 @@ function DistrictCodes() {
 
       {loading ? (
         <div className="py-10 flex justify-center">
-          <Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" />
+          <Loader2 className="w-8 h-8 text-brand-orange animate-spin" />
         </div>
       ) : visible.length === 0 ? (
         <p className="py-10 text-center text-slate-400 font-medium">
@@ -350,7 +350,7 @@ function DistrictCodes() {
                   value={draft}
                   onChange={(e) => setDrafts({ ...drafts, [d.id]: e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 5) })}
                   aria-label={`${d.name} code`}
-                  className="w-24 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-slate-800 uppercase focus:outline-none focus:border-[#FF7400]"
+                  className="w-24 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-slate-800 uppercase focus:outline-none focus:border-brand-orange"
                   placeholder="CODE"
                 />
                 <button
@@ -359,7 +359,7 @@ function DistrictCodes() {
                     saveCode(d);
                   }}
                   disabled={!changed || draft.length < 2 || savingId === d.id}
-                  className="px-4 py-2 bg-[#FF7400] text-white rounded-lg text-sm font-bold disabled:opacity-40 flex items-center gap-1.5"
+                  className="px-4 py-2 bg-brand-orange text-white rounded-lg text-sm font-bold disabled:opacity-40 flex items-center gap-1.5"
                 >
                   {savingId === d.id ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Save
@@ -435,7 +435,7 @@ function ZoneNames() {
   return (
     <div className="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200">
       <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-        <div className="p-2 bg-[#FF7400]/10 text-[#FF7400] rounded-lg">
+        <div className="p-2 bg-brand-orange/10 text-brand-orange rounded-lg">
           <MapIcon size={20} />
         </div>
         <div>
@@ -454,7 +454,7 @@ function ZoneNames() {
 
       {loading ? (
         <div className="py-10 flex justify-center">
-          <Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" />
+          <Loader2 className="w-8 h-8 text-brand-orange animate-spin" />
         </div>
       ) : (
         <div className="space-y-6">
@@ -475,12 +475,12 @@ function ZoneNames() {
                       onChange={(e) => setRenaming({ from: zone, to: e.target.value })}
                       aria-label={`New name for ${zone}`}
                       maxLength={40}
-                      className="flex-1 min-w-[160px] px-3 py-2 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-[#FF7400]"
+                      className="flex-1 min-w-[160px] px-3 py-2 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-brand-orange"
                     />
                     <button
                       type="submit"
                       disabled={busy === `zone:${zone}` || renaming.to.trim().length < 2 || renaming.to.trim() === zone}
-                      className="px-4 py-2 bg-[#FF7400] text-white rounded-lg text-sm font-bold disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 bg-brand-orange text-white rounded-lg text-sm font-bold disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
                     >
                       {busy === `zone:${zone}` ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                       Rename
@@ -498,7 +498,7 @@ function ZoneNames() {
                     {zone && (
                       <button
                         onClick={() => setRenaming({ from: zone, to: zone })}
-                        className="flex items-center gap-1.5 text-sm font-bold text-[#FF7400] hover:text-orange-600 cursor-pointer"
+                        className="flex items-center gap-1.5 text-sm font-bold text-brand-orange hover:text-orange-600 cursor-pointer"
                       >
                         <Pencil size={14} /> Rename zone
                       </button>
@@ -526,12 +526,12 @@ function ZoneNames() {
                           placeholder="New zone name"
                           aria-label={`New zone for ${d.name}`}
                           maxLength={40}
-                          className="w-44 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:outline-none focus:border-[#FF7400]"
+                          className="w-44 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:outline-none focus:border-brand-orange"
                         />
                         <button
                           type="submit"
                           disabled={busy === d.id || newZoneFor.name.trim().length < 2}
-                          className="px-3 py-2 bg-[#FF7400] text-white rounded-lg text-sm font-bold disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-2 bg-brand-orange text-white rounded-lg text-sm font-bold disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
                         >
                           {busy === d.id ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                           Save
@@ -542,13 +542,13 @@ function ZoneNames() {
                       </form>
                     ) : (
                       <div className="flex items-center gap-2">
-                        {busy === d.id && <Loader2 size={14} className="animate-spin text-[#FF7400]" />}
+                        {busy === d.id && <Loader2 size={14} className="animate-spin text-brand-orange" />}
                         <select
                           value={d.zoneName ?? ""}
                           disabled={busy === d.id}
                           onChange={(e) => moveDistrict(d, e.target.value)}
                           aria-label={`Zone for ${d.name}`}
-                          className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 focus:outline-none focus:border-[#FF7400] cursor-pointer"
+                          className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 focus:outline-none focus:border-brand-orange cursor-pointer"
                         >
                           {!d.zoneName && <option value="">Select zone…</option>}
                           {zones.map((z) => (

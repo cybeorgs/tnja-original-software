@@ -13,7 +13,7 @@ type Taluk = { id: string; name: string };
 type ClubOption = { id: string; name: string };
 type CoachOption = { id: string; fullName: string };
 
-const inputCls = "w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 focus:border-[#FF7400]/50";
+const inputCls = "w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/30 focus:border-brand-orange/50";
 const labelCls = "block text-[10.5px] font-black text-slate-400 uppercase tracking-wide mb-1.5";
 
 export function AddPlayerModal({
@@ -204,14 +204,14 @@ export function AddPlayerModal({
   };
 
   return createPortal(
-    <div className="tnja-dashboard fixed inset-0 w-screen h-screen bg-slate-900/70 z-[999999] flex items-center justify-center p-4">
+    <div className="fixed inset-0 w-screen h-screen bg-slate-900/70 z-[999999] flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl flex flex-col h-[min(88vh,820px)] overflow-hidden">
 
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 bg-orange-50 rounded-xl flex items-center justify-center shrink-0">
-              <Users size={18} className="text-[#FF7400]" />
+              <Users size={18} className="text-brand-orange" />
             </div>
             <div>
               <h2 className="text-base font-black text-slate-900">Add Player</h2>
@@ -230,7 +230,7 @@ export function AddPlayerModal({
               type="button"
               onClick={() => { setMode("search"); setErrorMsg(""); }}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-black transition-all ${
-                mode === "search" ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500"
+                mode === "search" ? "bg-white text-brand-orange shadow-sm" : "text-slate-500"
               }`}
             >
               <Search size={13} /> Search Existing
@@ -239,7 +239,7 @@ export function AddPlayerModal({
               type="button"
               onClick={() => { setMode("create"); setErrorMsg(""); }}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-black transition-all ${
-                mode === "create" ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500"
+                mode === "create" ? "bg-white text-brand-orange shadow-sm" : "text-slate-500"
               }`}
             >
               <UserPlus size={13} /> Create New Player
@@ -286,7 +286,7 @@ export function AddPlayerModal({
                           onClick={() => pickStudent(s)}
                           className="w-full flex items-center gap-3 px-4 py-3 border-b border-slate-100 last:border-0 hover:bg-orange-50/50 text-left"
                         >
-                          <div className="w-8 h-8 rounded-full bg-orange-50 text-[#FF7400] flex items-center justify-center font-black text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-orange-50 text-brand-orange flex items-center justify-center font-black text-xs shrink-0">
                             {s.name.split(" ").map((p) => p[0]).slice(-2).join("").toUpperCase()}
                           </div>
                           <div className="min-w-0">
@@ -307,7 +307,7 @@ export function AddPlayerModal({
                     <p className="font-black text-emerald-800 text-[15px]">{selected.name}</p>
                     <p className="text-[11.5px] text-emerald-600 font-bold">{selected.refId} · {selected.club}, {selected.district}</p>
                   </div>
-                  <button type="button" onClick={() => setSelected(null)} className="text-xs font-black text-[#FF7400]">
+                  <button type="button" onClick={() => setSelected(null)} className="text-xs font-black text-brand-orange">
                     Change
                   </button>
                 </div>
@@ -359,7 +359,7 @@ export function AddPlayerModal({
                         key={c}
                         type="button"
                         onClick={() => setWeightClass(c)}
-                        className={`px-3 py-1.5 rounded-lg border text-xs font-black transition-colors ${activeClass === c ? "bg-[#FF7400] border-[#FF7400] text-white" : "bg-white border-slate-200 text-slate-600 hover:border-[#FF7400]/50"}`}
+                        className={`px-3 py-1.5 rounded-lg border text-xs font-black transition-colors ${activeClass === c ? "bg-brand-orange border-brand-orange text-white" : "bg-white border-slate-200 text-slate-600 hover:border-brand-orange/50"}`}
                       >
                         {c}
                       </button>
@@ -369,7 +369,7 @@ export function AddPlayerModal({
                       onChange={(e) => changeWeight(e.target.value.replace(/[^0-9.]/g, ""))}
                       placeholder="or type kg"
                       aria-label="Weight in kg"
-                      className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold focus:outline-none focus:border-[#FF7400]"
+                      className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold focus:outline-none focus:border-brand-orange"
                     />
                   </div>
                 ) : (
@@ -464,7 +464,7 @@ export function AddPlayerModal({
               type="button"
               onClick={handleAddExisting}
               disabled={!selected || submitting}
-              className="px-6 py-2.5 rounded-xl font-black text-[13px] bg-[#FF7400] text-white flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-6 py-2.5 rounded-xl font-black text-[13px] bg-brand-orange text-white flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting && <Loader2 size={16} className="animate-spin" />}
               Add to Tournament
@@ -474,7 +474,7 @@ export function AddPlayerModal({
               type="button"
               onClick={handleCreateAndAdd}
               disabled={!canCreate || submitting}
-              className="px-6 py-2.5 rounded-xl font-black text-[13px] bg-[#FF7400] text-white flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-6 py-2.5 rounded-xl font-black text-[13px] bg-brand-orange text-white flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting && <Loader2 size={16} className="animate-spin" />}
               Create & Add to Tournament

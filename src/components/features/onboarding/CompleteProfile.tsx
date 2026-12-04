@@ -48,7 +48,7 @@ function Section({ title, note, children }: { title: string; note?: React.ReactN
 }
 
 const inputClass = (missing: boolean) =>
-  `w-full px-4 py-3 rounded-xl border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-[#FF7400]/20 ${missing ? "border-amber-400" : "border-slate-300"}`;
+  `w-full px-4 py-3 rounded-xl border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 ${missing ? "border-amber-400" : "border-slate-300"}`;
 
 /**
  * Imported players: review the details the import stored, fill in what's missing, verify mobile (SMS OTP)
@@ -136,7 +136,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
         <div className="max-w-md text-center space-y-4 self-center">
           <div className="mx-auto w-fit p-4 bg-red-50 text-red-600 rounded-full"><AlertCircle size={32} /></div>
           <p className="text-slate-600">{loadError}</p>
-          <button onClick={() => window.location.reload()} className="px-6 py-2 bg-[#FF7400] text-white rounded-lg font-bold">Try again</button>
+          <button onClick={() => window.location.reload()} className="px-6 py-2 bg-brand-orange text-white rounded-lg font-bold">Try again</button>
         </div>
       </OnboardingShell>
     );
@@ -144,7 +144,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
   if (!data || !form) {
     return (
       <OnboardingShell step={0}>
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin self-center" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin self-center" />
       </OnboardingShell>
     );
   }
@@ -335,7 +335,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
               </span>
             ) : (
               <button type="button" onClick={() => { setVerifiedAadhaar(form.aadhaarNumber); digilocker.start(form.aadhaarNumber); }} disabled={digilocker.loading || form.aadhaarNumber.length !== 12}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF7400] px-5 py-3 text-sm font-bold text-white hover:bg-[#E56900] disabled:opacity-60">
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-3 text-sm font-bold text-white hover:bg-brand-orange-dark disabled:opacity-60">
                 {digilocker.loading ? <Loader2 size={18} className="animate-spin" /> : <Fingerprint size={18} />}
                 {digilocker.waiting ? "Waiting for DigiLocker…" : "Verify with DigiLocker"}
               </button>
@@ -345,7 +345,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
             <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-slate-700 space-y-2">
               <p>Sign in to DigiLocker in the window that opened and allow access to your Aadhaar. This page updates when you&apos;re done.</p>
               <div className="flex flex-wrap gap-3">
-                <button type="button" onClick={digilocker.checkNow} className="font-bold text-[#FF7400] hover:underline">I&apos;ve finished in DigiLocker</button>
+                <button type="button" onClick={digilocker.checkNow} className="font-bold text-brand-orange hover:underline">I&apos;ve finished in DigiLocker</button>
                 {digilocker.authorizationUrl && (
                   <a href={digilocker.authorizationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-slate-600 hover:underline">
                     Open DigiLocker again <ExternalLink size={13} />
@@ -398,7 +398,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
 
         <Section title="Residential address" note="Where you live now.">
           <label className="flex items-center gap-3 rounded-xl border border-slate-300 px-4 py-3 cursor-pointer select-none hover:bg-slate-50">
-            <input type="checkbox" checked={sameAsAadhaar} onChange={(e) => setSameAsAadhaar(e.target.checked)} className="h-5 w-5 accent-[#FF7400]" />
+            <input type="checkbox" checked={sameAsAadhaar} onChange={(e) => setSameAsAadhaar(e.target.checked)} className="h-5 w-5 accent-brand-orange" />
             <span className="text-sm font-bold text-slate-700">Same as Aadhaar address</span>
           </label>
           {!sameAsAadhaar && (
@@ -458,7 +458,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
             </div>
           )}
           <button type="submit" disabled={saving}
-            className="w-full py-4 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-xl font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-70">
+            className="w-full py-4 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-70">
             {saving ? <><Loader2 size={20} className="animate-spin" /> Saving…</> : "Save and continue to payment"}
           </button>
         </div>

@@ -78,7 +78,7 @@ const Header = () => {
     <header className="w-full relative z-50">
       {/* Top Header - Hidden on Mobile, Shown on Desktop (xl+) */}
       <div 
-        className="hidden xl:block relative w-full text-[#FF7400] py-2 md:py-3 overflow-hidden min-h-[36px] md:min-h-[40px] shadow-[0_2px_8px_0_rgba(43,19,0,0.4)]"
+        className="hidden xl:block relative w-full text-brand-orange py-2 md:py-3 overflow-hidden min-h-[36px] md:min-h-[40px] shadow-[0_2px_8px_0_rgba(43,19,0,0.4)]"
         style={{
           background: 'linear-gradient(to right, #FFFFFF 0%, #2B1300 12%, #2B1300 88%, #FFFFFF 100%)'
         }}
@@ -121,7 +121,7 @@ const Header = () => {
                 sizes="(max-width: 768px) 100vw, 100px"
                 className="w-auto h-12 md:h-16 object-contain transition-transform group-hover:scale-105"
               />
-              <span className="block xl:hidden text-[9px] xs:text-[10px] sm:text-sm font-[900] text-[#FF7400] tracking-wider leading-tight uppercase whitespace-nowrap">
+              <span className="block xl:hidden text-[9px] xs:text-[10px] sm:text-sm font-[900] text-brand-orange tracking-wider leading-tight uppercase whitespace-nowrap">
                 TAMIL NADU JUDO ASSOCIATION 329/2017
               </span>
             </Link>
@@ -132,11 +132,11 @@ const Header = () => {
             {mainNavLinks.map((link) => (
               <div key={link.name} className="group relative py-4 cursor-pointer">
                 <div className="flex items-center gap-1">
-                  <Link href={link.href} className="text-[14px] font-bold text-gray-900 group-hover:text-[#f26522] transition-colors">
+                  <Link href={link.href} className="text-[14px] font-bold text-gray-900 group-hover:text-brand-orange transition-colors">
                     {link.name}
                   </Link>
                   {link.hasDropdown && (
-                    <svg className="w-2.5 h-2.5 text-gray-500 group-hover:text-[#f26522] transition-colors mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-2.5 h-2.5 text-gray-500 group-hover:text-brand-orange transition-colors mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7" />
                     </svg>
                   )}
@@ -155,8 +155,8 @@ const Header = () => {
                           href={item.href}
                           className={`flex items-center justify-between px-10 py-3.5 transition-all relative group/item ${
                             item.isHighlighted 
-                              ? "bg-[#FF7400] text-white mx-6 rounded-xl my-1.5 shadow-lg shadow-[#FF7400]/30 hover:scale-[1.02] active:scale-[0.98]" 
-                              : "text-[#2B1300] hover:text-[#FF7400] font-bold hover:bg-orange-50/50"
+                              ? "bg-brand-orange text-white mx-6 rounded-xl my-1.5 shadow-lg shadow-brand-orange/30 hover:scale-[1.02] active:scale-[0.98]" 
+                              : "text-[#2B1300] hover:text-brand-orange font-bold hover:bg-orange-50/50"
                           }`}
                         >
                           {/* Decorative quote icon for highlighted item */}
@@ -203,9 +203,9 @@ const Header = () => {
                         ? "/dashboard/member"
                         : "/dashboard/admin"
                   }
-                  className="flex items-center gap-2 px-4 py-2 bg-orange-50 text-[#FF7400] rounded-full border border-orange-100 hover:bg-orange-100 transition-all font-bold text-sm shadow-sm"
+                  className="flex items-center gap-2 px-4 py-2 bg-orange-50 text-brand-orange rounded-full border border-orange-100 hover:bg-orange-100 transition-all font-bold text-sm shadow-sm"
                 >
-                  <div className="w-8 h-8 bg-[#FF7400] rounded-full flex items-center justify-center text-white text-xs">
+                  <div className="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white text-xs">
                     {userName?.charAt(0) || 'U'}
                   </div>
                   <span className="max-w-[150px] truncate">{userName || "Profile"}</span>
@@ -224,7 +224,7 @@ const Header = () => {
 
             {/* Hamburger Button */}
             <button 
-              className="xl:hidden p-2 text-gray-600 hover:text-[#f26522] transition-colors"
+              className="xl:hidden p-2 text-gray-600 hover:text-brand-orange transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? (
@@ -248,12 +248,12 @@ const Header = () => {
                 <div key={link.name} className="border-b border-gray-50 last:border-0">
                   <Link 
                     href={link.href}
-                    className="py-3 text-lg font-bold text-gray-800 hover:text-[#f26522] flex items-center justify-between group"
+                    className="py-3 text-lg font-bold text-gray-800 hover:text-brand-orange flex items-center justify-between group"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
                     {link.hasDropdown && (
-                      <svg className="w-4 h-4 text-gray-400 group-hover:text-[#f26522]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
+                      <svg className="w-4 h-4 text-gray-400 group-hover:text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
                     )}
                   </Link>
                 </div>
@@ -262,13 +262,13 @@ const Header = () => {
 
             {/* Top Bar Links Section */}
             <div className="bg-gray-50/50 rounded-2xl p-4 flex flex-col gap-1">
-              <span className="text-[10px] font-black text-[#FF7400] uppercase tracking-widest mb-3">Quick Links</span>
+              <span className="text-[10px] font-black text-brand-orange uppercase tracking-widest mb-3">Quick Links</span>
               <div className="grid grid-cols-2 gap-x-4 gap-y-3">
                 {topNavLinks.map((link) => (
                   <Link 
                     key={link.name} 
                     href={link.href}
-                    className="text-[13px] font-bold text-gray-600 hover:text-[#FF7400] transition-colors"
+                    className="text-[13px] font-bold text-gray-600 hover:text-brand-orange transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.name}
@@ -291,12 +291,12 @@ const Header = () => {
                   className="flex items-center gap-3 p-4 bg-orange-50 rounded-2xl border border-orange-100"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  <div className="w-12 h-12 bg-[#FF7400] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                  <div className="w-12 h-12 bg-brand-orange rounded-xl flex items-center justify-center text-white text-xl font-bold">
                     {userName?.charAt(0) || 'U'}
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-bold text-[#2B1300]">{userName || "My Profile"}</span>
-                    <span className="text-[10px] text-[#FF7400] font-black uppercase tracking-widest">View Dashboard</span>
+                    <span className="text-[10px] text-brand-orange font-black uppercase tracking-widest">View Dashboard</span>
                   </div>
                 </Link>
               ) : (

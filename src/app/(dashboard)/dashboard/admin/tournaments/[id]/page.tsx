@@ -1257,7 +1257,7 @@ export default function TournamentDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <Loader2 className="animate-spin text-[#FF7400]" size={40} />
+        <Loader2 className="animate-spin text-brand-orange" size={40} />
       </div>
     );
   }
@@ -1310,7 +1310,7 @@ export default function TournamentDetailPage() {
                     <span key={label} className="inline-flex items-center gap-3 min-w-0">
                       {i > 0 && <span className="w-1 h-1 rounded-full bg-slate-300" aria-hidden />}
                       <span title={label} className="inline-flex items-center gap-1.5 min-w-0">
-                        <Icon size={15} className="text-[#FF7400] shrink-0" />
+                        <Icon size={15} className="text-brand-orange shrink-0" />
                         <span className="truncate max-w-[16rem]">{value}</span>
                       </span>
                     </span>
@@ -1337,7 +1337,7 @@ export default function TournamentDetailPage() {
                   </span>
                   <button
                     onClick={handleCloseRegistration}
-                    className="inline-flex items-center gap-1.5 h-10 px-4 bg-[#FF7400] hover:bg-orange-600 text-white font-bold rounded-xl transition-colors text-sm"
+                    className="inline-flex items-center gap-1.5 h-10 px-4 bg-brand-orange hover:bg-orange-600 text-white font-bold rounded-xl transition-colors text-sm"
                   >
                     <Lock size={14} /> Close Registration
                   </button>
@@ -1366,15 +1366,15 @@ export default function TournamentDetailPage() {
                     lockedByExpiry
                       ? "border-transparent text-slate-300 cursor-not-allowed"
                       : active
-                      ? "border-[#FF7400] text-[#FF7400]"
+                      ? "border-brand-orange text-brand-orange"
                       : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-200"
                   }`}
                 >
-                  {lockedByExpiry ? <Lock size={15} /> : <Icon size={16} className={active ? "text-[#FF7400]" : tab === "players" ? "text-[#FF7400]" : "text-slate-400"} />}
+                  {lockedByExpiry ? <Lock size={15} /> : <Icon size={16} className={active ? "text-brand-orange" : tab === "players" ? "text-brand-orange" : "text-slate-400"} />}
                   {label}
                   {tab === "players" && (
                     <span className={`min-w-[24px] h-6 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-black border ${
-                      active ? "bg-[#FF7400] border-[#FF7400] text-white" : "bg-orange-50 border-orange-200 text-[#FF7400]"
+                      active ? "bg-brand-orange border-brand-orange text-white" : "bg-orange-50 border-orange-200 text-brand-orange"
                     }`}>
                       {players.length}
                     </span>
@@ -1520,7 +1520,7 @@ export default function TournamentDetailPage() {
                   placeholder="Search by Name, TNJA ID, Club..."
                   value={regSearchQuery}
                   onChange={e => { setRegSearchQuery(e.target.value); setRegCurrentPage(1); }}
-                  className="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold text-sm"
+                  className="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold text-sm"
                 />
                 {regSearchQuery && (
                   <button
@@ -1536,13 +1536,13 @@ export default function TournamentDetailPage() {
                 <button
                   type="button"
                   onClick={() => setRegFiltersExpanded(!regFiltersExpanded)}
-                  className={`flex items-center justify-center gap-2 px-4 py-2.5 border font-bold rounded-xl text-sm transition-all flex-1 md:flex-none ${regFiltersExpanded || [regDistrictFilter !== "All Districts", regClubFilter !== "All Clubs", regGenderFilter !== "All Genders", regCategoryFilter !== "All Categories", regBeltFilter !== "All Belts", regPaymentFilter !== "All Payment Status"].some(Boolean) ? 'bg-[#FF7400]/10 border-[#FF7400]/20 text-[#FF7400]' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`flex items-center justify-center gap-2 px-4 py-2.5 border font-bold rounded-xl text-sm transition-all flex-1 md:flex-none ${regFiltersExpanded || [regDistrictFilter !== "All Districts", regClubFilter !== "All Clubs", regGenderFilter !== "All Genders", regCategoryFilter !== "All Categories", regBeltFilter !== "All Belts", regPaymentFilter !== "All Payment Status"].some(Boolean) ? 'bg-brand-orange/10 border-brand-orange/20 text-brand-orange' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}
                 >
                   <FilterX size={16} />
                   Filters
                   {(() => {
                     const count = [regDistrictFilter !== "All Districts", regClubFilter !== "All Clubs", regGenderFilter !== "All Genders", regCategoryFilter !== "All Categories", regBeltFilter !== "All Belts", regPaymentFilter !== "All Payment Status"].filter(Boolean).length;
-                    return count > 0 ? <span className="ml-1 bg-[#FF7400] text-white text-[10px] px-1.5 py-0.5 rounded-full">{count}</span> : null;
+                    return count > 0 ? <span className="ml-1 bg-brand-orange text-white text-[10px] px-1.5 py-0.5 rounded-full">{count}</span> : null;
                   })()}
                 </button>
                 <div className="w-px h-8 bg-slate-200 hidden md:block mx-1"></div>
@@ -1576,7 +1576,7 @@ export default function TournamentDetailPage() {
                     <button
                       type="button"
                       onClick={() => { setFatherNamesImport(false); setIsImportWizardOpen(true); }}
-                      className="flex flex-1 md:flex-none items-center justify-center gap-2 px-4 py-2.5 bg-[#FF7400] text-white font-bold rounded-xl text-sm transition-all shadow-sm shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98]"
+                      className="flex flex-1 md:flex-none items-center justify-center gap-2 px-4 py-2.5 bg-brand-orange text-white font-bold rounded-xl text-sm transition-all shadow-sm shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98]"
                     >
                       <Upload size={16} />
                       <span className="hidden md:inline">Import</span>
@@ -1609,7 +1609,7 @@ export default function TournamentDetailPage() {
                           <select
                             value={filter.value}
                             onChange={(e) => { filter.setter(e.target.value); setRegCurrentPage(1); }}
-                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-[#FF7400] transition-colors"
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-brand-orange transition-colors"
                           >
                             {filter.options.map((opt) => (
                               <option key={opt} value={opt}>{opt}</option>
@@ -1633,7 +1633,7 @@ export default function TournamentDetailPage() {
                             { label: regBeltFilter, isActive: regBeltFilter !== "All Belts", reset: () => setRegBeltFilter("All Belts") },
                             { label: regPaymentFilter, isActive: regPaymentFilter !== "All Payment Status", reset: () => setRegPaymentFilter("All Payment Status") }
                           ].map(chip => chip.isActive && (
-                            <div key={chip.label} className="flex items-center gap-1.5 px-3 py-1 bg-[#FF7400]/10 text-[#FF7400] rounded-lg text-xs font-bold">
+                            <div key={chip.label} className="flex items-center gap-1.5 px-3 py-1 bg-brand-orange/10 text-brand-orange rounded-lg text-xs font-bold">
                               {chip.label}
                               <button onClick={() => { chip.reset(); setRegCurrentPage(1); }} className="hover:text-red-500">
                                 <X size={12} />
@@ -1848,7 +1848,7 @@ export default function TournamentDetailPage() {
                             <button
                               key={page}
                               onClick={() => setRegCurrentPage(page)}
-                              className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-bold transition-colors ${regCurrentPage === page ? "bg-[#FF7400] text-white" : "border border-slate-200 text-slate-600 hover:bg-slate-50"}`}
+                              className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-bold transition-colors ${regCurrentPage === page ? "bg-brand-orange text-white" : "border border-slate-200 text-slate-600 hover:bg-slate-50"}`}
                             >
                               {page}
                             </button>
@@ -1882,7 +1882,7 @@ export default function TournamentDetailPage() {
             initial={{ opacity: 0, scale: 0.85, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85 }}
-            className="bg-gradient-to-r from-yellow-400 via-[#FF7400] to-yellow-500 rounded-3xl p-6 shadow-2xl shadow-orange-500/30 flex items-center gap-5"
+            className="bg-gradient-to-r from-yellow-400 via-brand-orange to-yellow-500 rounded-3xl p-6 shadow-2xl shadow-orange-500/30 flex items-center gap-5"
           >
             <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center shrink-0">
               <Trophy size={32} className="text-white animate-bounce" />
@@ -2050,7 +2050,7 @@ export default function TournamentDetailPage() {
                       <div key={key} className="bg-white rounded-3xl border border-slate-100 shadow-sm mb-6">
                         <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                           <h3 className="font-black text-slate-800 flex items-center gap-2">
-                            <Trophy size={16} className="text-[#FF7400]" />
+                            <Trophy size={16} className="text-brand-orange" />
                             {ageGroup} · {gender === "FEMALE" ? "Girls" : "Boys"} · {weightLabel} {weightLabel !== "Under 50" && !weightLabel.includes("kg") ? "kg" : ""}
                           </h3>
                           <div className="flex items-center gap-3">
@@ -2059,7 +2059,7 @@ export default function TournamentDetailPage() {
                                 <select
                                   value={shownDrawMethod(categoryDrawMethod[key], catDrawPlayers.length, draw?.generated ? draw.rounds : undefined)}
                                   onChange={(e) => setCategoryDrawMethod(prev => ({ ...prev, [key]: e.target.value as DrawMethod }))}
-                                  className="px-2.5 py-1.5 text-[11px] font-bold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/20 transition-all cursor-pointer"
+                                  className="px-2.5 py-1.5 text-[11px] font-bold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-orange/20 transition-all cursor-pointer"
                                 >
                                   <option value="round-robin">1.Round Robin</option>
                                   <option value="straight-elimination">2.Straight elimination</option>
@@ -2092,7 +2092,7 @@ export default function TournamentDetailPage() {
                                 <button
                                   onClick={() => openDrawView(draw)}
                                   title="Open this draw in a new tab, view only"
-                                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#FF7400] text-[#FF7400] rounded-lg font-bold text-xs hover:bg-orange-50 transition-colors"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-brand-orange text-brand-orange rounded-lg font-bold text-xs hover:bg-orange-50 transition-colors"
                                 >
                                   <Eye size={13} /> View Draw ↗
                                 </button>
@@ -2179,7 +2179,7 @@ export default function TournamentDetailPage() {
                                   <button
                                     onClick={() => setEditingDrawKey(key)}
                                     title={canEditRoundRobin(draw.rounds) ? "Drag players and matches, decide who fights whom (before Start)" : "Change first-round pairings and who gets a BYE (before Start)"}
-                                    className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-bold text-slate-600 border border-slate-200 hover:border-[#FF7400] hover:text-[#FF7400] transition-colors"
+                                    className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-bold text-slate-600 border border-slate-200 hover:border-brand-orange hover:text-brand-orange transition-colors"
                                   >
                                     <Edit2 size={13} /> Edit draw
                                   </button>
@@ -2188,7 +2188,7 @@ export default function TournamentDetailPage() {
                                   onClick={() => exportCategoryChartPDF(tournament, key, draw, catDrawPlayers)}
                                   title="Download bracket chart (PDF)"
                                   aria-label="Download bracket chart (PDF)"
-                                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-[#FF7400] hover:border-orange-200 transition-colors"
+                                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-brand-orange hover:border-orange-200 transition-colors"
                                 >
                                   <Download size={16} />
                                 </button>
@@ -2196,14 +2196,14 @@ export default function TournamentDetailPage() {
                                   onClick={() => exportCategoryReport(tournament, key, draw, catDrawPlayers)}
                                   title="Print match report"
                                   aria-label="Print match report"
-                                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-[#FF7400] hover:border-orange-200 transition-colors"
+                                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-brand-orange hover:border-orange-200 transition-colors"
                                 >
                                   <Printer size={16} />
                                 </button>
                                 <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
                                   {(isCatRoundRobin ? (["bracket", "list", "leaderboard"] as ViewMode[]) : (["bracket", "sheet", "list"] as ViewMode[])).map((v) => (
                                     <button key={v} onClick={() => setCategoryViewMode(prev => ({ ...prev, [key]: v }))}
-                                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${effectiveCatViewMode === v ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-400"}`}>
+                                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${effectiveCatViewMode === v ? "bg-white text-brand-orange shadow-sm" : "text-slate-400"}`}>
                                       {v === "bracket" ? <><Grid size={12} className="inline mr-1" />Bracket</>
                                         : v === "sheet" ? <><LayoutList size={12} className="inline mr-1" />Sheet</>
                                         : v === "list" ? <><List size={12} className="inline mr-1" />List</>
@@ -2291,7 +2291,7 @@ export default function TournamentDetailPage() {
                                             </div>
                                             {isMatchReady(match) && (
                                               <button onClick={() => openScoreboard(match)}
-                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#FF7400] text-white rounded-xl text-[10px] font-black hover:scale-105 transition-all">
+                                                className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-orange text-white rounded-xl text-[10px] font-black hover:scale-105 transition-all">
                                                 <Monitor size={11} /> Scoreboard
                                               </button>
                                             )}
@@ -2452,7 +2452,7 @@ export default function TournamentDetailPage() {
                               value={shownDrawMethod(detailDrawMethod, drawPlayers.length, generated ? currentDraw?.rounds : undefined)}
                               onChange={(e) => setDetailDrawMethod(e.target.value as DrawMethodType)}
                               aria-label="Draw format"
-                              className="h-9 pl-3 pr-8 text-sm font-bold bg-white border border-slate-200 text-slate-700 rounded-lg outline-none focus:border-[#FF7400] hover:border-slate-300 cursor-pointer appearance-none"
+                              className="h-9 pl-3 pr-8 text-sm font-bold bg-white border border-slate-200 text-slate-700 rounded-lg outline-none focus:border-brand-orange hover:border-slate-300 cursor-pointer appearance-none"
                             >
                               <option value="round-robin">Round Robin</option>
                               <option value="straight-elimination">Straight Elimination</option>
@@ -2477,7 +2477,7 @@ export default function TournamentDetailPage() {
                             }}
                             disabled={busy}
                             className={`h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-sm font-black transition-colors disabled:opacity-50 ${
-                              generated ? "bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 hover:border-amber-400" : "bg-[#FF7400] text-white hover:bg-orange-600"
+                              generated ? "bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 hover:border-amber-400" : "bg-brand-orange text-white hover:bg-orange-600"
                             }`}
                           >
                             {busy ? <Loader2 size={15} className="animate-spin" />
@@ -2569,7 +2569,7 @@ export default function TournamentDetailPage() {
                                 <Tip key={v} text={v === "bracket" ? "Bracket view: the tree of all rounds" : v === "sheet" ? "Sheet view: one-page contest sheet, left and right halves" : v === "list" ? "List view: every match, round by round" : "Standings: round robin table"} align="end">
                                 <button
                                   onClick={() => setViewMode(v)}
-                                  className={`h-8 px-3 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-colors ${effectiveViewMode === v ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+                                  className={`h-8 px-3 rounded-md text-xs font-bold inline-flex items-center gap-1 transition-colors ${effectiveViewMode === v ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
                                 >
                                   {v === "bracket" ? <><Grid size={12} />Bracket</> : v === "sheet" ? <><LayoutList size={12} />Sheet</> : v === "list" ? <><List size={12} />List</> : <><BarChart3 size={12} />Standings</>}
                                 </button>
@@ -2621,7 +2621,7 @@ export default function TournamentDetailPage() {
                                   onChange={(e) => setPlayerSearch(e.target.value)}
                                   placeholder="Search player name or ID"
                                   aria-label="Search players in this category"
-                                  className="w-full h-8 pl-8 pr-8 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg outline-none focus:bg-white focus:border-[#FF7400]"
+                                  className="w-full h-8 pl-8 pr-8 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg outline-none focus:bg-white focus:border-brand-orange"
                                 />
                                 {playerSearch && (
                                   <button onClick={() => setPlayerSearch("")} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded text-slate-400 hover:text-slate-600">
@@ -2669,7 +2669,7 @@ export default function TournamentDetailPage() {
                             <button
                               onClick={() => openEditMetricsModal(p)}
                               aria-label={`Edit ${p.name}'s weight`}
-                              className="text-slate-300 hover:text-[#FF7400] transition-colors"
+                              className="text-slate-300 hover:text-brand-orange transition-colors"
                             >
                               <Edit2 size={11} />
                             </button>
@@ -2765,7 +2765,7 @@ export default function TournamentDetailPage() {
                               )}
                               {isMatchReady(match) && (
                                 <button onClick={() => openScoreboard(match)}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#FF7400] text-white rounded-xl text-[10px] font-black hover:scale-105 transition-all">
+                                  className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-orange text-white rounded-xl text-[10px] font-black hover:scale-105 transition-all">
                                   <Monitor size={11} /> Scoreboard
                                 </button>
                                 )}
@@ -2866,7 +2866,7 @@ export default function TournamentDetailPage() {
                   <p className="text-slate-500 font-bold text-lg">No Draw for This Category</p>
                   <p className="text-slate-400 font-semibold text-sm mt-1">Generate a draw first</p>
                   <button onClick={() => setActiveTab("draws")}
-                    className="mt-5 px-6 py-2.5 bg-[#FF7400] text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-105 transition-all">
+                    className="mt-5 px-6 py-2.5 bg-brand-orange text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-105 transition-all">
                     Go to Draw Generation →
                   </button>
                 </div>
@@ -2886,13 +2886,13 @@ export default function TournamentDetailPage() {
                 {isMultiCategory && (
                   <div className="flex items-center justify-between px-1">
                     <h3 className="font-black text-slate-800 flex items-center gap-2">
-                      <Trophy size={16} className="text-[#FF7400]" />
+                      <Trophy size={16} className="text-brand-orange" />
                       {ageGroup} · {gender === "FEMALE" ? "Girls" : "Boys"} · {weightLabel}{weightLabel && !weightLabel.includes("kg") ? " kg" : ""}
                     </h3>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => exportCategoryChartPDF(tournament, key, draw, eligiblePlayers)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#FF7400] hover:bg-[#e66800] text-white rounded-xl text-xs font-bold transition-all shadow-sm"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl text-xs font-bold transition-all shadow-sm"
                         title="Download Official Visual Competition Bracket Chart as PDF"
                       >
                         <Download size={13} /> Download Chart (PDF)
@@ -2901,7 +2901,7 @@ export default function TournamentDetailPage() {
                         onClick={() => exportCategoryReport(tournament, key, draw, eligiblePlayers)}
                         className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all border border-slate-200"
                       >
-                        <Printer size={13} className="text-[#FF7400]" /> Print Category Report
+                        <Printer size={13} className="text-brand-orange" /> Print Category Report
                       </button>
                     </div>
                   </div>
@@ -2931,7 +2931,7 @@ export default function TournamentDetailPage() {
                     const round = fullRound.filter(m => matchStatusFilter === "ALL" || m.status === matchStatusFilter);
                     if (round.length === 0) return null;
                     return (
-                    <div key={ri} className="bg-white rounded-[2px] border border-slate-100 shadow-lg shadow-slate-200/40 overflow-hidden">
+                    <div key={ri} className="bg-white rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/40 overflow-hidden">
                       <div className="px-6 py-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
@@ -2948,7 +2948,7 @@ export default function TournamentDetailPage() {
 
                         {/* Left: Mat & Match Info */}
                         <div className="flex items-center gap-4 shrink-0">
-                          <div className="flex flex-col items-center justify-center w-16 h-16 bg-slate-100 group-hover:bg-white rounded-2xl border border-slate-200 group-hover:border-[#FF7400]/30 group-hover:shadow-lg group-hover:shadow-[#FF7400]/10 transition-all">
+                          <div className="flex flex-col items-center justify-center w-16 h-16 bg-slate-100 group-hover:bg-white rounded-2xl border border-slate-200 group-hover:border-brand-orange/30 group-hover:shadow-lg group-hover:shadow-brand-orange/10 transition-all">
                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Mat</span>
                             <span className="text-2xl font-black text-slate-800 leading-none mt-0.5">{match.matNumber}</span>
                           </div>
@@ -3036,7 +3036,7 @@ export default function TournamentDetailPage() {
                           )}
                           {isMatchReady(match) && (
                             <button onClick={() => openScoreboard(match)}
-                              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#FF7400] to-orange-500 text-white rounded-xl text-xs font-black shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all">
+                              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-orange to-orange-500 text-white rounded-xl text-xs font-black shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all">
                               <Monitor size={13} /> Open Scoreboard ↗
                             </button>
                           )}
@@ -3069,7 +3069,7 @@ export default function TournamentDetailPage() {
                 trailing={
                   <button
                     onClick={() => exportOverallTournamentReport(tournament, players, draws, placements)}
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-orange-200 bg-orange-50 text-[#FF7400] text-sm font-bold hover:bg-orange-100 transition-colors"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-orange-200 bg-orange-50 text-brand-orange text-sm font-bold hover:bg-orange-100 transition-colors"
                   >
                     <Printer size={15} /> Completion report
                   </button>
@@ -3093,7 +3093,7 @@ export default function TournamentDetailPage() {
             <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
               <div className="flex items-start gap-4 mb-6">
                 <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center shrink-0">
-                  <Award size={24} className="text-[#FF7400]" />
+                  <Award size={24} className="text-brand-orange" />
                 </div>
                 <div>
                   <h3 className="text-lg font-black text-slate-800">Conclude Category & Issue Certificates</h3>
@@ -3165,7 +3165,7 @@ export default function TournamentDetailPage() {
                           <div className="relative shrink-0">
                             <button
                               onClick={() => setOpenDropdownId(openDropdownId === player.id ? null : player.id)}
-                              className="flex items-center justify-between w-[120px] gap-2 text-xs font-bold bg-white border border-slate-200 text-slate-700 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#FF7400]"
+                              className="flex items-center justify-between w-[120px] gap-2 text-xs font-bold bg-white border border-slate-200 text-slate-700 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-orange"
                             >
                               <span className="flex items-center gap-1.5">
                                 {placement === "FIRST" && <><Trophy size={14} className="text-yellow-500"/> 1st Place</>}
@@ -3219,14 +3219,14 @@ export default function TournamentDetailPage() {
                           <button
                             onClick={() => handleDownloadCertificate(player, "view")}
                             title="View certificate"
-                            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-200 text-slate-500 rounded-xl text-xs font-bold shrink-0 hover:border-[#FF7400] hover:text-[#FF7400] transition-colors"
+                            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-200 text-slate-500 rounded-xl text-xs font-bold shrink-0 hover:border-brand-orange hover:text-brand-orange transition-colors"
                           >
                             <Eye size={14} />
                           </button>
                           <button
                             onClick={() => handleDownloadCertificate(player)}
                             title="Download certificate"
-                            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-200 text-slate-500 rounded-xl text-xs font-bold shrink-0 hover:border-[#FF7400] hover:text-[#FF7400] transition-colors"
+                            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-200 text-slate-500 rounded-xl text-xs font-bold shrink-0 hover:border-brand-orange hover:text-brand-orange transition-colors"
                           >
                             <Download size={14} />
                           </button>
@@ -3240,7 +3240,7 @@ export default function TournamentDetailPage() {
                     <button
                       onClick={() => setIsConcludeModalOpen(true)}
                       disabled={submittingResults || filteredPlayers.length === 0}
-                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#FF7400] to-orange-500 text-white rounded-2xl font-black text-sm shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-orange to-orange-500 text-white rounded-2xl font-black text-sm shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submittingResults ? <><Loader2 size={16} className="animate-spin" /> Concluding...</> : <><Trophy size={16} /> Conclude Category & Issue Certificates</>}
                     </button>
@@ -3351,7 +3351,7 @@ export default function TournamentDetailPage() {
                               ) : (
                                 <button
                                   onClick={() => handleDownloadCertificate(player)}
-                                  className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-slate-200 text-slate-500 rounded-lg text-[11px] font-bold hover:border-[#FF7400] hover:text-[#FF7400] transition-colors"
+                                  className="flex items-center gap-1.5 px-2.5 py-1 bg-white border border-slate-200 text-slate-500 rounded-lg text-[11px] font-bold hover:border-brand-orange hover:text-brand-orange transition-colors"
                                 >
                                   <Download size={12} /> Certificate
                                 </button>
@@ -3401,7 +3401,7 @@ export default function TournamentDetailPage() {
                   <p className="text-slate-500 font-bold text-lg">No Draw for This Category</p>
                   <p className="text-slate-400 font-semibold text-sm mt-1">Generate a draw first to start matches</p>
                   <button onClick={() => setActiveTab("draws")}
-                    className="mt-5 px-6 py-2.5 bg-[#FF7400] text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-105 transition-all">
+                    className="mt-5 px-6 py-2.5 bg-brand-orange text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-105 transition-all">
                     Go to Draw Generation →
                   </button>
                 </div>
@@ -3417,7 +3417,7 @@ export default function TournamentDetailPage() {
                 <div key={key} className="space-y-6">
                   {isMultiCategory && (
                     <h3 className="font-black text-slate-800 flex items-center gap-2 px-1">
-                      <Trophy size={16} className="text-[#FF7400]" />
+                      <Trophy size={16} className="text-brand-orange" />
                       {ageGroup} · {gender === "FEMALE" ? "Girls" : "Boys"} · {weightLabel}{weightLabel && !weightLabel.includes("kg") ? " kg" : ""}
                     </h3>
                   )}
@@ -3588,7 +3588,7 @@ export default function TournamentDetailPage() {
                     Clear All Seeds
                   </button>
                   <button onClick={() => { setShowSeedModal(false); setAssigningSeed(null); }}
-                    className="px-6 py-2.5 bg-[#FF7400] text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-105 transition-all">
+                    className="px-6 py-2.5 bg-brand-orange text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-500/20 hover:scale-105 transition-all">
                     Done ✓
                   </button>
                 </div>
@@ -3700,7 +3700,7 @@ export default function TournamentDetailPage() {
                   <button
                     type="submit"
                     disabled={savingMetrics}
-                    className="px-6 py-2 rounded-xl font-bold text-white bg-gradient-to-r from-orange-500 to-[#FFDA00] hover:shadow-lg transition-all disabled:opacity-50"
+                    className="px-6 py-2 rounded-xl font-bold text-white bg-brand-orange hover:bg-brand-orange-dark hover:shadow-lg transition-all disabled:opacity-50"
                   >
                     {savingMetrics ? "Saving..." : "Save Metrics"}
                   </button>
@@ -3931,7 +3931,7 @@ export default function TournamentDetailPage() {
                       confirmModal.action?.();
                       close();
                     }}
-                    className={`px-5 py-2.5 rounded-xl font-black text-white shadow-sm transition-colors ${danger ? "bg-red-600 hover:bg-red-700" : "bg-[#FF7400] hover:bg-orange-600"}`}
+                    className={`px-5 py-2.5 rounded-xl font-black text-white shadow-sm transition-colors ${danger ? "bg-red-600 hover:bg-red-700" : "bg-brand-orange hover:bg-orange-600"}`}
                   >
                     {confirmModal.confirmLabel || "Confirm"}
                   </button>
@@ -3994,7 +3994,7 @@ function SheetPrintBar({ onPrint }: { onPrint: () => void }) {
     <div className="flex justify-end mb-3">
       <button
         onClick={onPrint}
-        className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-[#FF7400] hover:text-[#FF7400] transition-colors"
+        className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-brand-orange hover:text-brand-orange transition-colors"
       >
         <Printer size={14} /> Print sheet
       </button>

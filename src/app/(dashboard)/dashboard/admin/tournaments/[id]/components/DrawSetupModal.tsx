@@ -88,8 +88,8 @@ export function DrawSetupModal({
         <p className="text-2xl font-black text-slate-800">{value}</p>
         {step && (
           <span className="flex items-center gap-1">
-            <button type="button" onClick={step.down} disabled={!step.canDown} aria-label={`Fewer ${label.toLowerCase()}`} className="w-7 h-7 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-[#FF7400] hover:text-[#FF7400] disabled:opacity-30 disabled:hover:border-slate-200 disabled:hover:text-slate-600"><Minus size={13} /></button>
-            <button type="button" onClick={step.up} disabled={!step.canUp} aria-label={`More ${label.toLowerCase()}`} className="w-7 h-7 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-[#FF7400] hover:text-[#FF7400] disabled:opacity-30 disabled:hover:border-slate-200 disabled:hover:text-slate-600"><Plus size={13} /></button>
+            <button type="button" onClick={step.down} disabled={!step.canDown} aria-label={`Fewer ${label.toLowerCase()}`} className="w-7 h-7 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-brand-orange hover:text-brand-orange disabled:opacity-30 disabled:hover:border-slate-200 disabled:hover:text-slate-600"><Minus size={13} /></button>
+            <button type="button" onClick={step.up} disabled={!step.canUp} aria-label={`More ${label.toLowerCase()}`} className="w-7 h-7 inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-brand-orange hover:text-brand-orange disabled:opacity-30 disabled:hover:border-slate-200 disabled:hover:text-slate-600"><Plus size={13} /></button>
           </span>
         )}
       </div>
@@ -97,7 +97,7 @@ export function DrawSetupModal({
   );
 
   return createPortal(
-    <div className="tnja-dashboard fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onClick={onCancel}>
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onClick={onCancel}>
       <div role="dialog" aria-modal="true" aria-labelledby="draw-setup-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -134,14 +134,14 @@ export function DrawSetupModal({
                 <span
                   key={i}
                   className={`flex-1 border-r-2 border-white last:border-r-0 ${
-                    i < setup.firstRoundFights ? "bg-[#FF7400]" : i < setup.firstRoundFights + setup.byes ? "bg-amber-300" : "bg-slate-200"
+                    i < setup.firstRoundFights ? "bg-brand-orange" : i < setup.firstRoundFights + setup.byes ? "bg-amber-300" : "bg-slate-200"
                   }`}
                 />
               ))}
             </div>
             <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-600">
               <span className="font-black text-slate-800">{setup.size / 2} round-1 matches ({setup.size}-place bracket):</span>
-              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#FF7400]" /> {setup.firstRoundFights} fight{setup.firstRoundFights === 1 ? "" : "s"}</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-brand-orange" /> {setup.firstRoundFights} fight{setup.firstRoundFights === 1 ? "" : "s"}</span>
               <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-amber-300" /> {setup.byes} bye{setup.byes === 1 ? "" : "s"}</span>
               {setup.empties > 0 && <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-slate-200" /> {setup.empties} empty</span>}
             </p>
@@ -165,9 +165,9 @@ export function DrawSetupModal({
                     key={m}
                     type="button"
                     onClick={() => { setMode(m); setError(""); }}
-                    className={`rounded-xl border px-3 py-2.5 text-left transition-colors ${mode === m ? "border-[#FF7400] bg-orange-50" : "border-slate-200 hover:border-slate-300"}`}
+                    className={`rounded-xl border px-3 py-2.5 text-left transition-colors ${mode === m ? "border-brand-orange bg-orange-50" : "border-slate-200 hover:border-slate-300"}`}
                   >
-                    <p className={`text-sm font-bold ${mode === m ? "text-[#FF7400]" : "text-slate-700"}`}>{m === "auto" ? "Automatic" : "I'll choose"}</p>
+                    <p className={`text-sm font-bold ${mode === m ? "text-brand-orange" : "text-slate-700"}`}>{m === "auto" ? "Automatic" : "I'll choose"}</p>
                     <p className="text-[11px] text-slate-500">{m === "auto" ? "Picked at random in the draw" : `Tick ${setup.byes} player${setup.byes === 1 ? "" : "s"} below`}</p>
                   </button>
                 ))}
@@ -182,12 +182,12 @@ export function DrawSetupModal({
                       const full = !on && picked.size >= setup.byes;
                       return (
                         <label key={p.id} className={`flex items-center gap-3 px-3 py-2 ${full ? "opacity-50" : "cursor-pointer hover:bg-orange-50/40"}`}>
-                          <input type="checkbox" checked={on} disabled={full} onChange={() => toggle(p.id)} className="w-4 h-4 accent-[#FF7400]" />
+                          <input type="checkbox" checked={on} disabled={full} onChange={() => toggle(p.id)} className="w-4 h-4 accent-brand-orange" />
                           <span className="min-w-0 flex-1">
                             <span className="block text-sm font-bold text-slate-800 truncate">{p.name}</span>
                             <span className="block text-xs text-slate-500 truncate">{p.club || p.district}</span>
                           </span>
-                          {on && <span className="text-[11px] font-black text-[#FF7400]">BYE</span>}
+                          {on && <span className="text-[11px] font-black text-brand-orange">BYE</span>}
                         </label>
                       );
                     })}
@@ -210,7 +210,7 @@ export function DrawSetupModal({
 
         <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
           <button onClick={onCancel} className="h-10 px-5 rounded-xl text-sm font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100">Cancel</button>
-          <button onClick={confirm} disabled={notWeighed > 0} title={notWeighed > 0 ? "Weigh everyone in first (above)" : undefined} className="h-10 inline-flex items-center gap-2 px-5 rounded-xl text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed">
+          <button onClick={confirm} disabled={notWeighed > 0} title={notWeighed > 0 ? "Weigh everyone in first (above)" : undefined} className="h-10 inline-flex items-center gap-2 px-5 rounded-xl text-sm font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed">
             <Shuffle size={15} /> {isRedraw ? "Redraw" : "Generate draw"}
           </button>
         </div>

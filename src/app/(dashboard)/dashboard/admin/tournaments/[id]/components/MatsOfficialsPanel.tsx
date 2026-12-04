@@ -163,7 +163,7 @@ export function MatsOfficialsPanel({
 
   const allAssigned = totalMats > 0 && assignedCount === totalMats;
   const stepBtn =
-    "w-9 h-9 flex items-center justify-center text-slate-500 hover:text-[#FF7400] hover:bg-orange-50 transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-500";
+    "w-9 h-9 flex items-center justify-center text-slate-500 hover:text-brand-orange hover:bg-orange-50 transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-500";
 
   return (
     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
@@ -244,12 +244,12 @@ export function MatsOfficialsPanel({
                     onClick={() => selectMat(matNum)}
                     className={`shrink-0 md:w-full min-w-[160px] text-left px-3 py-2.5 rounded-xl transition-colors flex items-center gap-3 border ${
                       isSelected
-                        ? "bg-white border-[#FF7400] shadow-sm"
+                        ? "bg-white border-brand-orange shadow-sm"
                         : "bg-transparent border-transparent hover:bg-white hover:border-slate-200"
                     }`}
                   >
                     <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
-                      isSelected ? "bg-[#FF7400] text-white" : assigned ? "bg-orange-100 text-[#FF7400]" : "bg-slate-100 text-slate-400"
+                      isSelected ? "bg-brand-orange text-white" : assigned ? "bg-orange-100 text-brand-orange" : "bg-slate-100 text-slate-400"
                     }`}>
                       {matNum}
                     </span>
@@ -280,7 +280,7 @@ export function MatsOfficialsPanel({
                     return (
                       <div className="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-11 h-11 rounded-xl bg-[#FF7400] text-white flex items-center justify-center font-black shrink-0">
+                          <div className="w-11 h-11 rounded-xl bg-brand-orange text-white flex items-center justify-center font-black shrink-0">
                             {assigned.refereeName!.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()}
                           </div>
                           <div className="min-w-0">
@@ -295,7 +295,7 @@ export function MatsOfficialsPanel({
                             <button
                               onClick={() => { setReassigningMat(selectedMatForAssignment); setRefSearchQuery(""); }}
                               disabled={savingMats}
-                              className="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-3.5 py-2 text-slate-600 hover:text-[#FF7400] border border-slate-200 rounded-xl transition-colors font-bold text-sm disabled:opacity-50"
+                              className="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-3.5 py-2 text-slate-600 hover:text-brand-orange border border-slate-200 rounded-xl transition-colors font-bold text-sm disabled:opacity-50"
                             >
                               <Edit2 size={14} /> Change
                             </button>
@@ -336,7 +336,7 @@ export function MatsOfficialsPanel({
                           onChange={(e) => setRefSearchQuery(e.target.value)}
                           placeholder="Search referee by name or ID"
                           autoComplete="off"
-                          className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 focus:border-[#FF7400]/50 text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
+                          className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-orange/30 focus:border-brand-orange/50 text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
                         />
                         {refSearching && <Loader2 size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 animate-spin" />}
                       </div>
@@ -356,7 +356,7 @@ export function MatsOfficialsPanel({
                               disabled={savingMats}
                               className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-orange-50/60 transition-colors text-left disabled:opacity-50"
                             >
-                              <div className="w-8 h-8 rounded-full bg-orange-100 text-[#FF7400] flex items-center justify-center font-black text-[11px] shrink-0">
+                              <div className="w-8 h-8 rounded-full bg-orange-100 text-brand-orange flex items-center justify-center font-black text-[11px] shrink-0">
                                 {r.name.split(" ").map((p) => p[0]).slice(-2).join("").toUpperCase()}
                               </div>
                               <div className="min-w-0 flex-1">

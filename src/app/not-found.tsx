@@ -26,7 +26,7 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-[#FF7400] rounded-full hover:bg-[#e66a00] hover:shadow-lg hover:shadow-orange-200 transition-all duration-300 transform hover:-translate-y-0.5"
+          className="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-brand-orange rounded-full hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-orange-200 transition-all duration-300 transform hover:-translate-y-0.5"
         >
           Return to Homepage
         </Link>

@@ -210,7 +210,7 @@ export default function AdminGrievancePage() {
               key={f.id}
               onClick={() => setFilter(f.id)}
               className={`px-5 py-2 rounded-xl font-bold whitespace-nowrap transition-all cursor-pointer ${
-                filter === f.id ? "bg-[#FF7400] text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
+                filter === f.id ? "bg-brand-orange text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
               }`}
             >
               {f.label}
@@ -221,7 +221,7 @@ export default function AdminGrievancePage() {
 
       <div className="grid grid-cols-1 gap-4">
         {filteredGrievances.length === 0 ? (
-          <div className="bg-white rounded-[2px] p-12 text-center border border-slate-100">
+          <div className="bg-white rounded-2xl p-12 text-center border border-slate-100">
             <div className="w-16 h-16 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center mx-auto mb-4">
               <MessageSquare size={32} />
             </div>
@@ -277,7 +277,7 @@ export default function AdminGrievancePage() {
                     </div>
                   </div>
                   <div className="flex items-center">
-                    <div className="p-3 bg-slate-50 rounded-2xl text-slate-400 group-hover:bg-orange-50 group-hover:text-[#FF7400] transition-all">
+                    <div className="p-3 bg-slate-50 rounded-2xl text-slate-400 group-hover:bg-orange-50 group-hover:text-brand-orange transition-all">
                       <Reply size={24} />
                     </div>
                   </div>
@@ -303,7 +303,7 @@ export default function AdminGrievancePage() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-white rounded-[2px] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
             >
               <div className="p-6 md:p-8 space-y-6 overflow-y-auto flex-grow">
                 <div className="flex justify-between items-start gap-4">
@@ -313,7 +313,7 @@ export default function AdminGrievancePage() {
                       {selected.category && (
                         <span className="px-2 py-0.5 bg-slate-800 text-white rounded-sm text-[10px] font-bold uppercase">{CATEGORY_LABEL[selected.category] ?? selected.category}</span>
                       )}
-                      <span className="px-2 py-0.5 bg-orange-100 text-[#FF7400] rounded-sm text-[10px] font-bold uppercase">{selected.role}</span>
+                      <span className="px-2 py-0.5 bg-orange-100 text-brand-orange rounded-sm text-[10px] font-bold uppercase">{selected.role}</span>
                     </div>
                     <h2 className="text-2xl font-bold text-slate-800">{selected.subject}</h2>
                   </div>

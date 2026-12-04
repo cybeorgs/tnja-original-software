@@ -41,7 +41,7 @@ export default function MembershipPaywall({ name, fee, playerId, imported = fals
   return (
     <OnboardingShell step={1} showSteps={imported}>
       <div className="w-full max-w-lg self-start sm:self-center bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 p-6 sm:p-10">
-        <div className="w-14 h-14 rounded-2xl bg-orange-50 text-[#FF7400] flex items-center justify-center mb-6">
+        <div className="w-14 h-14 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center mb-6">
           <CreditCard size={28} />
         </div>
         <h1 className="text-2xl sm:text-3xl font-black text-slate-900">Complete your membership</h1>
@@ -78,7 +78,7 @@ export default function MembershipPaywall({ name, fee, playerId, imported = fals
         )}
 
         <button onClick={pay} disabled={paying}
-          className="mt-8 w-full py-4 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-xl font-bold text-lg shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 disabled:opacity-70 transition-colors">
+          className="mt-8 w-full py-4 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl font-bold text-lg shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 disabled:opacity-70 transition-colors">
           {paying ? <><Loader2 size={20} className="animate-spin" /> Processing…</> : <><CreditCard size={20} /> Pay ₹{fee} now</>}
         </button>
         <p className="text-xs text-slate-400 text-center mt-3">Secure payment by Razorpay. A receipt is emailed to you once the payment is confirmed.</p>

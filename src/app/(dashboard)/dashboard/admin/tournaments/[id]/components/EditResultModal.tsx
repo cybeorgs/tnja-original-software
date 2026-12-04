@@ -71,9 +71,9 @@ export function EditResultModal({ match, rounds, title, onClose, onSave }: {
   return createPortal(
     <div className="fixed inset-0 z-[200] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden" onClick={(e) => e.stopPropagation()}>
-        <div className="h-1.5 bg-gradient-to-r from-[#FF7400] to-amber-400" />
+        <div className="h-1.5 bg-gradient-to-r from-brand-orange to-amber-400" />
         <div className="flex items-start gap-3 px-5 pt-5 pb-3">
-          <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FF7400] flex items-center justify-center shrink-0"><Pencil size={18} /></div>
+          <div className="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center shrink-0"><Pencil size={18} /></div>
           <div className="flex-1 min-w-0">
             <h3 className="font-black text-slate-800">Edit match result</h3>
             <p className="text-xs font-semibold text-slate-400 truncate">{title} · Match #{match.matchNumber}</p>
@@ -94,7 +94,7 @@ export function EditResultModal({ match, rounds, title, onClose, onSave }: {
             <select
               value={method}
               onChange={(e) => setMethod(e.target.value)}
-              className="w-full h-10 px-3 border border-slate-200 rounded-lg text-sm font-semibold outline-none focus:border-[#FF7400] bg-white"
+              className="w-full h-10 px-3 border border-slate-200 rounded-lg text-sm font-semibold outline-none focus:border-brand-orange bg-white"
             >
               {METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
             </select>
@@ -125,7 +125,7 @@ export function EditResultModal({ match, rounds, title, onClose, onSave }: {
         <div className="flex items-center gap-2 px-5 pb-5">
           <button onClick={onClose} className="ml-auto h-10 px-4 rounded-lg text-sm font-bold text-slate-600 border border-slate-200 hover:bg-slate-50">Cancel</button>
           <button onClick={save} disabled={!changed || !preview || saving}
-            className="h-10 px-5 inline-flex items-center gap-2 rounded-lg text-sm font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed">
+            className="h-10 px-5 inline-flex items-center gap-2 rounded-lg text-sm font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed">
             {saving ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} Save result
           </button>
         </div>

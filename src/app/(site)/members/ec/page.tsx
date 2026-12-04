@@ -10,9 +10,9 @@ export default function ECMembersPage() {
 
   const title = (
     <>
-      <span className="text-[#FF7400]">Executive</span> Committee <br />
+      <span className="text-brand-orange">Executive</span> Committee <br />
       and <br />
-      Honorary <span className="text-[#FF7400]">Administrative Members</span>
+      Honorary <span className="text-brand-orange">Administrative Members</span>
     </>
   );
 
@@ -123,7 +123,7 @@ export default function ECMembersPage() {
           <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-6 uppercase tracking-tight">
             Our Executive Committee
           </h2>
-          <div className="w-24 h-1.5 bg-[#FF7400] mx-auto rounded-full mb-8"></div>
+          <div className="w-24 h-1.5 bg-brand-orange mx-auto rounded-full mb-8"></div>
           <p className="text-slate-600 text-lg leading-relaxed font-medium">
             Meet the leadership team of the Tamil Nadu Judo Association. Our committee is composed of 
             distinguished individuals dedicated to promoting the sport of Judo and supporting our athletes across the region.

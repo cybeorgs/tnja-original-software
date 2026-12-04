@@ -73,7 +73,7 @@ export default function TestimonialPage() {
       <PageHero
         title={
           <span>
-            <span className="text-[#FF7400]">TESTI</span>MONIAL
+            <span className="text-brand-orange">TESTI</span>MONIAL
           </span>
         }
         breadcrumbItems={[
@@ -86,13 +86,13 @@ export default function TestimonialPage() {
       <div className="container mx-auto px-4 mt-20 max-w-5xl">
         {/* Intro description */}
         <div className="text-center mb-16 max-w-2xl mx-auto">
-          <p className="text-[#FF7400] font-extrabold uppercase tracking-widest text-xs mb-3">
+          <p className="text-brand-orange font-extrabold uppercase tracking-widest text-xs mb-3">
             Voices of Champions
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
             What Our Judo Community Says
           </h2>
-          <div className="w-16 h-1 bg-[#FF7400] mx-auto mt-4 rounded-full"></div>
+          <div className="w-16 h-1 bg-brand-orange mx-auto mt-4 rounded-full"></div>
         </div>
 
         {/* Vertical Zigzag Testimonials Layout */}
@@ -150,7 +150,7 @@ export default function TestimonialPage() {
 
                       {/* User Profile details */}
                       <div className="mt-3 w-[85%] text-left">
-                        <h3 className="text-lg sm:text-xl font-extrabold text-[#FF7400] tracking-wide leading-none">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-brand-orange tracking-wide leading-none">
                           {item.name}
                         </h3>
                         <p className="text-[10px] sm:text-xs font-black text-gray-500 tracking-wider uppercase mt-1">
@@ -158,7 +158,7 @@ export default function TestimonialPage() {
                         </p>
                         
                         {/* Quote Text */}
-                        <p className="text-gray-700 text-xs sm:text-sm font-semibold italic mt-3 leading-relaxed relative pl-3 border-l-2 border-[#FF7400]/40">
+                        <p className="text-gray-700 text-xs sm:text-sm font-semibold italic mt-3 leading-relaxed relative pl-3 border-l-2 border-brand-orange/40">
                           "{item.quote}"
                         </p>
                       </div>

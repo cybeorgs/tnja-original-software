@@ -176,7 +176,7 @@ export function DisqualifyTab({
 
   const anyFilter = fGender !== "all" || fAge !== "all" || fWeight !== "all" || fDistrict !== "all" || fReason !== "all" || !!fQuery;
   const clearFilters = () => { setFGender("all"); setFAge("all"); setFWeight("all"); setFDistrict("all"); setFReason("all"); setFQuery(""); };
-  const selectCls = "h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-orange-100";
+  const selectCls = "h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 outline-none focus:border-brand-orange focus:ring-2 focus:ring-orange-100";
 
   const reasonBtn = (r: Reason, label: string, hint: string, Icon: typeof Scale) => (
     <button
@@ -396,7 +396,7 @@ export function DisqualifyTab({
               key={k}
               type="button"
               onClick={() => setFReason(k)}
-              className={`h-8 px-3 rounded-lg text-xs font-bold transition-colors ${fReason === k ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+              className={`h-8 px-3 rounded-lg text-xs font-bold transition-colors ${fReason === k ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
             >
               {label} <span className="ml-0.5 text-slate-400">{reasonCounts[k]}</span>
             </button>
@@ -436,7 +436,7 @@ export function DisqualifyTab({
       {anyFilter && (
         <div className="px-6 -mt-2 pb-3 flex items-center gap-3 text-xs font-semibold text-slate-500">
           Showing {listed.length} of {disqualified.length}
-          <button type="button" onClick={clearFilters} className="font-bold text-[#FF7400] hover:underline">Clear filters</button>
+          <button type="button" onClick={clearFilters} className="font-bold text-brand-orange hover:underline">Clear filters</button>
         </div>
       )}
 

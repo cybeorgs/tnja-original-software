@@ -80,7 +80,7 @@ export default function BeltEligibilityField({ value, onChange, className }: {
   const row = (i: number) =>
     `flex cursor-pointer items-center gap-3 px-4 py-2 text-sm ${i === active ? "bg-orange-50 text-slate-900" : "text-slate-700"}`;
   const box = (on: boolean) => (
-    <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${on ? "border-[#FF7400] bg-[#FF7400] text-white" : "border-slate-300 bg-white"}`}>
+    <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${on ? "border-brand-orange bg-brand-orange text-white" : "border-slate-300 bg-white"}`}>
       {on && <Check size={12} strokeWidth={3} />}
     </span>
   );

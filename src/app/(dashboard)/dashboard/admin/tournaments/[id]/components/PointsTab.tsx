@@ -112,7 +112,7 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
   };
 
   if (!data) {
-    return message ? <Banner {...message} /> : <div className="py-16 flex justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>;
+    return message ? <Banner {...message} /> : <div className="py-16 flex justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>;
   }
 
   const max = data.settings.sportsmanshipPoints;
@@ -124,7 +124,7 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-orange-50 text-[#FF7400] rounded-lg"><Medal size={20} /></div>
+            <div className="p-2 bg-orange-50 text-brand-orange rounded-lg"><Medal size={20} /></div>
             <div>
               <h3 className="font-black text-slate-800">Results & sportsmanship</h3>
               <p className="text-xs text-slate-500">
@@ -184,8 +184,8 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
                             </select>
                             <input value={editing.reason} onChange={(e) => setEditing({ ...editing, reason: e.target.value })}
                               placeholder={Number(editing.points) < max ? "Reason (required)" : "Reason (optional)"}
-                              className="flex-1 min-w-[160px] px-2 py-1.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
-                            <button onClick={saveSportsmanship} disabled={busy} className="p-1.5 rounded-lg bg-[#FF7400] text-white disabled:opacity-50" aria-label="Save"><Save size={14} /></button>
+                              className="flex-1 min-w-[160px] px-2 py-1.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
+                            <button onClick={saveSportsmanship} disabled={busy} className="p-1.5 rounded-lg bg-brand-orange text-white disabled:opacity-50" aria-label="Save"><Save size={14} /></button>
                             <button onClick={() => setEditing(null)} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Cancel"><X size={14} /></button>
                           </div>
                         ) : (
@@ -193,11 +193,11 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
                             <span className={`font-bold tabular-nums ${p.sportsmanship.points < max ? "text-red-600" : "text-emerald-600"}`}>{p.sportsmanship.points}/{max}</span>
                             {p.sportsmanship.reason && <span className="text-xs text-slate-500 truncate max-w-[200px]" title={p.sportsmanship.reason}>{p.sportsmanship.reason}</span>}
                             <button onClick={() => setEditing({ playerId: p.playerId, points: String(p.sportsmanship!.points), reason: p.sportsmanship!.reason ?? "" })}
-                              className="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-[#FF7400]" aria-label={`Adjust ${p.name}'s sportsmanship`}><Pencil size={13} /></button>
+                              className="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-brand-orange" aria-label={`Adjust ${p.name}'s sportsmanship`}><Pencil size={13} /></button>
                           </div>
                         )}
                       </td>
-                      <td className="py-3 px-5 text-right font-black text-[#FF7400] tabular-nums">
+                      <td className="py-3 px-5 text-right font-black text-brand-orange tabular-nums">
                         {p.placementPoints !== null ? p.placementPoints + (p.sportsmanship?.points ?? 0) : "—"}
                       </td>
                     </tr>
@@ -211,7 +211,7 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
 
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-3 p-5 border-b border-slate-100">
-          <div className="p-2 bg-orange-50 text-[#FF7400] rounded-lg"><HeartHandshake size={20} /></div>
+          <div className="p-2 bg-orange-50 text-brand-orange rounded-lg"><HeartHandshake size={20} /></div>
           <div>
             <h3 className="font-black text-slate-800">Volunteers</h3>
             <p className="text-xs text-slate-500">
@@ -224,20 +224,20 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
           <label className="block">
             <span className="text-xs font-bold text-slate-500">Player ID</span>
             <input value={vol.player} onChange={(e) => setVol({ ...vol, player: e.target.value })} placeholder="e.g. CBE-STU-A001"
-              className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-[#FF7400]" />
+              className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-brand-orange" />
           </label>
           <label className="block">
             <span className="text-xs font-bold text-slate-500">In time</span>
             <input type="datetime-local" value={vol.inTime} onChange={(e) => setVol({ ...vol, inTime: e.target.value })}
-              className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
+              className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
           </label>
           <label className="block">
             <span className="text-xs font-bold text-slate-500">Out time</span>
             <input type="datetime-local" value={vol.outTime} onChange={(e) => setVol({ ...vol, outTime: e.target.value })}
-              className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
+              className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
           </label>
           <button onClick={saveVolunteer} disabled={busy || !vol.player.trim() || !vol.inTime}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-lg text-sm font-bold disabled:opacity-50">
+            className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-lg text-sm font-bold disabled:opacity-50">
             {busy ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Record
           </button>
         </div>
@@ -253,7 +253,7 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
                   <p className="text-xs text-slate-400 font-mono">{v.ref}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs text-slate-500"><Clock size={13} /> {fmtTime(v.inTime)} → {v.outTime ? fmtTime(v.outTime) : <b className="text-amber-600">still on shift</b>}</span>
-                <span className="w-16 text-right font-black text-[#FF7400] tabular-nums">{v.points ?? "—"}</span>
+                <span className="w-16 text-right font-black text-brand-orange tabular-nums">{v.points ?? "—"}</span>
                 {!v.outTime && (
                   <button onClick={() => setVol({ player: v.ref, inTime: toLocalInput(v.inTime), outTime: toLocalInput(new Date().toISOString()) })}
                     className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Check out</button>

@@ -176,7 +176,7 @@ const TalentedPlayers = () => {
           className="mb-16"
         >
           <h2 className="text-4xl md:text-5xl lg:text-5xl font-extrabold text-black mb-4 tracking-tight">
-            Our <span className="text-[#FF7400]">Talented</span> Players
+            Our <span className="text-brand-orange">Talented</span> Players
           </h2>
           <p className="text-gray-600 font-medium italic tracking-[0.18em] md:tracking-[0.35em] text-xs sm:text-sm md:text-lg uppercase">
             Our Coaches, Our Pride
@@ -235,7 +235,7 @@ const TalentedPlayers = () => {
               >
                 {/* Card Wrapper */}
                 <div
-                  className="bg-white rounded-[32px] overflow-hidden flex flex-col md:flex-row border border-[#FF7400]/20 h-full"
+                  className="bg-white rounded-[32px] overflow-hidden flex flex-col md:flex-row border border-brand-orange/20 h-full"
                   style={{ boxShadow: '0px 0px 40px 0px rgba(255, 116, 0, 0.239)' }}
                 >
                   {/* Left Side: Content */}
@@ -251,7 +251,7 @@ const TalentedPlayers = () => {
                     </div>
 
                     <div className="text-right mt-auto">
-                      <h4 className="text-[#FF7400] font-black text-lg md:text-xl tracking-wider uppercase mb-1">
+                      <h4 className="text-brand-orange font-black text-lg md:text-xl tracking-wider uppercase mb-1">
                         {players[currentIndex].name}
                       </h4>
                       {players[currentIndex].role && (
@@ -307,13 +307,13 @@ const TalentedPlayers = () => {
         <div className="flex justify-center gap-6 mt-16">
           <button
             onClick={prevSlide}
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#FF7400] text-white flex items-center justify-center hover:bg-[#e06700] transition-all duration-300 shadow-md group"
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-orange text-white flex items-center justify-center hover:bg-brand-orange-dark transition-all duration-300 shadow-md group"
           >
             <ChevronLeft size={24} strokeWidth={3} className="transition-transform group-hover:-translate-x-1" />
           </button>
           <button
             onClick={nextSlide}
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#FF7400] text-white flex items-center justify-center hover:bg-[#e06700] transition-all duration-300 shadow-md group"
+            className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-orange text-white flex items-center justify-center hover:bg-brand-orange-dark transition-all duration-300 shadow-md group"
           >
             <ChevronRight size={24} strokeWidth={3} className="transition-transform group-hover:translate-x-1" />
           </button>

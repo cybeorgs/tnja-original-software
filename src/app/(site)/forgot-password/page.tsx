@@ -65,7 +65,7 @@ export default function ForgotPasswordPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white border border-[#DEE2E6] p-8 md:p-12 shadow-sm rounded-sm text-left"
+            className="bg-white border border-slate-200 p-8 md:p-12 shadow-sm rounded-sm text-left"
           >
             <h2 className="text-2xl font-bold text-[#1A1A1A] mb-4">Reset Password</h2>
             <p className="text-gray-500 text-sm mb-8">
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-4 bg-[#F8F9FA] border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all"
+                    className="w-full pl-10 pr-4 py-4 bg-slate-50 border border-slate-200 rounded text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange/20 transition-all"
                     placeholder="Enter your registered email"
                     required
                   />
@@ -106,7 +106,7 @@ export default function ForgotPasswordPage() {
               </Button>
 
               <div className="text-center pt-4">
-                <Link href="/login" className="text-sm text-gray-500 hover:text-[#FF7400] font-medium flex items-center justify-center gap-2">
+                <Link href="/login" className="text-sm text-gray-500 hover:text-brand-orange font-medium flex items-center justify-center gap-2">
                   <ArrowLeft size={16} />
                   Back to Login
                 </Link>
@@ -117,7 +117,7 @@ export default function ForgotPasswordPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white border border-[#DEE2E6] p-8 md:p-12 shadow-sm rounded-sm"
+            className="bg-white border border-slate-200 p-8 md:p-12 shadow-sm rounded-sm"
           >
             <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 size={40} className="text-green-600" />

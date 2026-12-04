@@ -56,7 +56,7 @@ export function DrawCategoryFilters({
     };
     const hasWeights = ageFilter !== "ALL" && availableWeights.length > 0 && availableWeights[0] !== "0";
     const selectCls =
-      "h-10 w-full pl-3 pr-9 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 appearance-none cursor-pointer outline-none hover:border-slate-300 focus:border-[#FF7400] focus:ring-2 focus:ring-orange-100 disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed";
+      "h-10 w-full pl-3 pr-9 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 appearance-none cursor-pointer outline-none hover:border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-orange-100 disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed";
     const Chevron = () => (
       <svg className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
     );
@@ -241,7 +241,7 @@ export function DrawCategoryFilters({
                   onClick={() => setWeightFilter("ALL")}
                   className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold border transition-all ${
                     weightFilter === "ALL"
-                      ? "bg-[#FF7400] text-white border-[#FF7400] shadow-md shadow-orange-500/20"
+                      ? "bg-brand-orange text-white border-brand-orange shadow-md shadow-orange-500/20"
                       : "bg-white text-slate-600 border-slate-200 hover:border-orange-300"
                   }`}
                 >
@@ -260,7 +260,7 @@ export function DrawCategoryFilters({
                       onClick={() => setWeightFilter(w)}
                       className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold border transition-all ${
                         weightFilter === w
-                          ? "bg-[#FF7400] text-white border-[#FF7400] shadow-md shadow-orange-500/20"
+                          ? "bg-brand-orange text-white border-brand-orange shadow-md shadow-orange-500/20"
                           : "bg-white text-slate-600 border-slate-200 hover:border-orange-300 hover:-translate-y-0.5"
                       }`}
                     >

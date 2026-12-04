@@ -81,12 +81,12 @@ export default function RankingsPage() {
     <div className="max-w-6xl space-y-6 pb-12">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3"><Trophy className="text-[#FF7400]" /> Rankings</h1>
+          <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3"><Trophy className="text-brand-orange" /> Rankings</h1>
           <p className="text-slate-500 mt-1">Ranking points from tournaments, sportsmanship, volunteering, attendance and discipline.</p>
         </div>
         <div className="relative w-40">
           <select value={season} onChange={(e) => changeSeason(e.target.value)} aria-label="Season"
-            className="w-full appearance-none pl-3 pr-9 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-700 focus:outline-none focus:border-[#FF7400]">
+            className="w-full appearance-none pl-3 pr-9 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-700 focus:outline-none focus:border-brand-orange">
             {seasons.map((s) => <option key={s} value={s}>Season {s}</option>)}
             <option value="all">All time</option>
           </select>
@@ -97,7 +97,7 @@ export default function RankingsPage() {
       <div role="tablist" className="flex bg-white p-1 rounded-2xl border border-slate-200 overflow-x-auto">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button key={id} role="tab" aria-selected={type === id} onClick={() => changeType(id)}
-            className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${type === id ? "bg-[#FF7400] text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"}`}>
+            className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${type === id ? "bg-brand-orange text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"}`}>
             <Icon size={16} /> {label}
           </button>
         ))}
@@ -106,12 +106,12 @@ export default function RankingsPage() {
       <div className="relative max-w-sm">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name…"
-          className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#FF7400]" />
+          className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-brand-orange" />
       </div>
 
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>
+          <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>
         ) : error ? (
           <p className="py-16 text-center text-red-500 font-semibold flex items-center justify-center gap-2"><AlertCircle size={18} /> {error}</p>
         ) : visible.length === 0 ? (
@@ -145,7 +145,7 @@ export default function RankingsPage() {
                       </p>
                     </td>
                     {SOURCES.map((s) => <td key={s} className="py-3 px-3 text-right text-slate-500 tabular-nums hidden lg:table-cell">{r.breakdown[s] || "—"}</td>)}
-                    <td className="py-3 px-4 text-right font-black text-[#FF7400] text-base tabular-nums">{r.points}</td>
+                    <td className="py-3 px-4 text-right font-black text-brand-orange text-base tabular-nums">{r.points}</td>
                   </tr>
                 ))}
               </tbody>

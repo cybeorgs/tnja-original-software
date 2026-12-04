@@ -46,7 +46,7 @@ export default function MapLinkField({ value, onChange, inputClassName }: MapLin
       {invalid ? (
         <p className="text-xs font-semibold text-red-500">Paste a Google Maps link (google.com/maps or maps.app.goo.gl).</p>
       ) : value.trim() ? (
-        <a href={value.trim()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#FF7400] hover:underline">
+        <a href={value.trim()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand-orange hover:underline">
           <ExternalLink size={12} /> Check the link
         </a>
       ) : (
@@ -65,7 +65,7 @@ export function MapLink({ href, className = "" }: { href?: string | null; classN
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => e.stopPropagation()}
-      className={`inline-flex items-center gap-1 text-xs font-bold text-[#FF7400] hover:underline ${className}`}
+      className={`inline-flex items-center gap-1 text-xs font-bold text-brand-orange hover:underline ${className}`}
     >
       <MapPin size={12} /> Open in Google Maps
     </a>

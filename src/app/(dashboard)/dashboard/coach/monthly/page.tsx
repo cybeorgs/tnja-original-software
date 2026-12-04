@@ -134,11 +134,11 @@ export default function CoachMonthlyPage() {
     <div className="max-w-5xl space-y-6 pb-12">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3"><CalendarCheck className="text-[#FF7400]" /> Monthly Update</h1>
+          <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3"><CalendarCheck className="text-brand-orange" /> Monthly Update</h1>
           <p className="text-slate-500 mt-1">Record each student&apos;s attendance and discipline. These earn them ranking points.</p>
         </div>
         <select value={month} onChange={(e) => changeMonth(e.target.value)} aria-label="Month"
-          className="px-3 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-700 focus:outline-none focus:border-[#FF7400]">
+          className="px-3 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-700 focus:outline-none focus:border-brand-orange">
           {months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
         </select>
       </header>
@@ -151,7 +151,7 @@ export default function CoachMonthlyPage() {
       )}
 
       {loading || !data ? (
-        <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>
+        <div className="py-20 flex justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>
       ) : (
         <>
           <div className="flex items-start gap-2 p-4 rounded-xl bg-blue-50 border border-blue-100 text-sm text-blue-700">
@@ -173,7 +173,7 @@ export default function CoachMonthlyPage() {
               <label className="text-sm font-bold text-slate-700" htmlFor="held">Sessions held in {monthLabel(month)}</label>
               <input id="held" inputMode="numeric" value={sessionsHeld} disabled={!data.editable}
                 onChange={(e) => setSessionsHeld(e.target.value.replace(/[^0-9]/g, ""))}
-                className="w-24 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-[#FF7400] disabled:opacity-60" />
+                className="w-24 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-brand-orange disabled:opacity-60" />
             </div>
 
             {data.students.length === 0 ? (
@@ -206,14 +206,14 @@ export default function CoachMonthlyPage() {
                             <span className="inline-flex items-center gap-1.5">
                               <input inputMode="numeric" value={row.attended} disabled={!data.editable} aria-label={`${s.name} sessions attended`}
                                 onChange={(e) => setRow(s.id, "attended", e.target.value)}
-                                className="w-16 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-[#FF7400] disabled:opacity-60" />
+                                className="w-16 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-brand-orange disabled:opacity-60" />
                               <span className="text-slate-400">/ {sessionsHeld || "–"}</span>
                             </span>
                           </td>
                           <td className="py-3 px-3">
                             <select value={row.discipline} disabled={!data.editable} aria-label={`${s.name} discipline`}
                               onChange={(e) => setRow(s.id, "discipline", e.target.value)}
-                              className="px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-[#FF7400] disabled:opacity-60">
+                              className="px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-brand-orange disabled:opacity-60">
                               <option value="">–</option>
                               {Array.from({ length: data.settings.disciplineMaxPoints + 1 }, (_, i) => <option key={i} value={i}>{i}</option>)}
                             </select>
@@ -226,7 +226,7 @@ export default function CoachMonthlyPage() {
                           </td>
                           <td className="py-3 px-5 text-right">
                             {att !== null && dis !== null ? (
-                              <span className="font-black text-[#FF7400] tabular-nums">{att + dis}</span>
+                              <span className="font-black text-brand-orange tabular-nums">{att + dis}</span>
                             ) : s.points?.autoMinimum ? (
                               <span className="text-xs font-semibold text-amber-600">Not updated · {s.points.discipline} pt minimum</span>
                             ) : (
@@ -245,7 +245,7 @@ export default function CoachMonthlyPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-t border-slate-100">
                 <p className="text-sm text-slate-500">{filled.length} of {data.students.length} students filled in. Only filled rows are saved.</p>
                 <button onClick={save} disabled={saving || filled.length === 0 || sessionsHeld === ""}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-lg font-bold disabled:opacity-50">
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-lg font-bold disabled:opacity-50">
                   {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save Monthly Update
                 </button>
               </div>

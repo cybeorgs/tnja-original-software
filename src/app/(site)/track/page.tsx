@@ -336,7 +336,7 @@ function TrackPageContent() {
       <div className="max-w-6xl mx-auto">
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-[#FF7400] transition-colors mb-6"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-brand-orange transition-colors mb-6"
         >
           <ChevronLeft size={16} />
           Back to Login
@@ -347,7 +347,7 @@ function TrackPageContent() {
           <aside className="bg-white rounded-3xl shadow-xl shadow-orange-100/60 border border-orange-100 p-6 lg:sticky lg:top-6">
             <div className="flex items-center gap-3 mb-6">
               <div
-                style={{ backgroundColor: "#FF7400" }}
+                style={{ backgroundColor: "var(--color-brand-orange)" }}
                 className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-orange-200"
               >
                 <ClipboardCheck size={24} color="#fff" />
@@ -367,7 +367,7 @@ function TrackPageContent() {
                   onChange={(e) => setTempId(e.target.value)}
                   placeholder="Temporary ID (e.g. TEMP-STU-XXXXXX)"
                   required
-                  className="w-full pl-9 pr-4 py-3 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-[#FF7400]/10 transition-all"
+                  className="w-full pl-9 pr-4 py-3 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/10 transition-all"
                 />
               </div>
               <div className="relative">
@@ -378,7 +378,7 @@ function TrackPageContent() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Temporary Password"
                   required
-                  className="w-full pl-9 pr-12 py-3 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-[#FF7400] focus:ring-2 focus:ring-[#FF7400]/10 transition-all"
+                  className="w-full pl-9 pr-12 py-3 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/10 transition-all"
                 />
                 <button
                   type="button"
@@ -392,7 +392,7 @@ function TrackPageContent() {
               <button
                 type="submit"
                 disabled={loading || !tempId.trim() || !password.trim()}
-                style={{ backgroundColor: "#FF7400" }}
+                style={{ backgroundColor: "var(--color-brand-orange)" }}
                 className="w-full py-3 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-60 hover:opacity-90 transition-all shadow-md shadow-orange-200"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
@@ -430,7 +430,7 @@ function TrackPageContent() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3 min-w-0">
                         <div
-                          style={{ backgroundColor: "#FF7400" }}
+                          style={{ backgroundColor: "var(--color-brand-orange)" }}
                           className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-white font-black text-lg"
                         >
                           {(result.fullName || "?").charAt(0).toUpperCase()}
@@ -489,7 +489,7 @@ function TrackPageContent() {
                               <span className="text-[11px] font-bold text-slate-500 text-center leading-tight">{step.label}</span>
                             </div>
                             {next && (
-                              <div className={`grow h-0.5 mx-2 mb-5 rounded-full ${next !== "pending" ? "bg-[#FF7400]" : "bg-slate-200"}`} />
+                              <div className={`grow h-0.5 mx-2 mb-5 rounded-full ${next !== "pending" ? "bg-brand-orange" : "bg-slate-200"}`} />
                             )}
                           </React.Fragment>
                         );
@@ -556,12 +556,12 @@ function TrackPageContent() {
                         <>
                           <div className="flex items-end justify-between">
                             <span className="text-sm font-bold text-slate-600">Registration fee</span>
-                            <span className="text-3xl font-black text-[#FF7400]">{fee !== null ? `₹${fee.toLocaleString("en-IN")}` : "…"}</span>
+                            <span className="text-3xl font-black text-brand-orange">{fee !== null ? `₹${fee.toLocaleString("en-IN")}` : "…"}</span>
                           </div>
                           <button
                             onClick={handlePayment}
                             disabled={!!actionLoading}
-                            style={{ backgroundColor: "#FF7400" }}
+                            style={{ backgroundColor: "var(--color-brand-orange)" }}
                             className="w-full py-3 text-white font-bold text-sm rounded-xl shadow-md shadow-orange-200 flex items-center justify-center gap-2 disabled:opacity-60 hover:opacity-90 transition-all"
                           >
                             {actionLoading === "pay" ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
@@ -599,7 +599,7 @@ function TrackPageContent() {
                         <div>
                           <button
                             onClick={goToDashboard}
-                            style={{ backgroundColor: "#FF7400" }}
+                            style={{ backgroundColor: "var(--color-brand-orange)" }}
                             className="flex justify-center items-center gap-2 w-full py-3 text-white font-bold text-sm rounded-xl shadow-md shadow-orange-200 hover:opacity-90 transition-all"
                           >
                             {result.status === "REPLAY" ? "Update My Application" : "Go to Dashboard"} <ArrowRight size={16} />
@@ -617,7 +617,7 @@ function TrackPageContent() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                       <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 space-y-3">
                         <p className="text-sm font-black text-slate-800 flex items-center gap-2">
-                          <Upload size={16} className="text-[#FF7400]" /> Option 1: Resubmit BPL proof
+                          <Upload size={16} className="text-brand-orange" /> Option 1: Resubmit BPL proof
                         </p>
                         <FileUpload
                           label="New BPL proof"
@@ -637,13 +637,13 @@ function TrackPageContent() {
                       </div>
                       <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 space-y-3">
                         <p className="text-sm font-black text-slate-800 flex items-center gap-2">
-                          <CreditCard size={16} className="text-[#FF7400]" /> Option 2: Continue without BPL
+                          <CreditCard size={16} className="text-brand-orange" /> Option 2: Continue without BPL
                         </p>
                         <p className="text-sm text-slate-500">Pay the registration fee and receive your Player ID straight away.</p>
                         <button
                           onClick={handleContinueWithoutBpl}
                           disabled={!!actionLoading}
-                          style={{ backgroundColor: "#FF7400" }}
+                          style={{ backgroundColor: "var(--color-brand-orange)" }}
                           className="w-full py-3 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 disabled:opacity-50 hover:opacity-90 transition-all"
                         >
                           {actionLoading === "decline" && <Loader2 size={16} className="animate-spin" />}
@@ -689,7 +689,7 @@ export default function TrackPage() {
     <Suspense
       fallback={
         <main className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50 flex flex-col items-center justify-center px-4 py-12">
-          <Loader2 className="animate-spin text-[#FF7400]" size={40} />
+          <Loader2 className="animate-spin text-brand-orange" size={40} />
         </main>
       }
     >

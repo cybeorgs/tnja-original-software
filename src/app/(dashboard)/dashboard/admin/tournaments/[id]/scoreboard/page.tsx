@@ -1032,9 +1032,9 @@ function ScoreboardInner() {
           </span>
         </div>
         <div className="flex flex-col items-center min-w-0">
-          <h1 className="text-[#f97316] text-base lg:text-lg font-black tracking-wide uppercase text-center">{tournamentTitle}</h1>
+          <h1 className="text-brand-orange text-base lg:text-lg font-black tracking-wide uppercase text-center">{tournamentTitle}</h1>
           <p className="text-gray-400 text-xs lg:text-sm font-medium tracking-wide text-center">
-            {weightCategory} <span className="text-[#f97316]">●</span> Match {matchNumber} <span className="text-[#f97316]">●</span> Mat {matNumber}
+            {weightCategory} <span className="text-brand-orange">●</span> Match {matchNumber} <span className="text-brand-orange">●</span> Mat {matNumber}
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-end justify-self-end gap-2 lg:gap-3">
@@ -1383,7 +1383,7 @@ function ScoreboardInner() {
               initial={{ scale: 0.7, opacity: 0, y: 40 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 220, damping: 18 }}
-              className="bg-[#1a1a1a] border-2 border-yellow-500/50 shadow-[0_0_60px_rgba(250,204,21,0.25)] px-6 sm:px-12 py-8 sm:py-12 mx-4 rounded-[2px] flex flex-col items-center max-w-2xl w-full text-center relative overflow-hidden"
+              className="bg-[#1a1a1a] border-2 border-yellow-500/50 shadow-[0_0_60px_rgba(250,204,21,0.25)] px-6 sm:px-12 py-8 sm:py-12 mx-4 rounded-2xl flex flex-col items-center max-w-2xl w-full text-center relative overflow-hidden"
             >
               <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-yellow-400 via-orange-500 to-yellow-400" />
 
@@ -1405,7 +1405,7 @@ function ScoreboardInner() {
 
               <div className="bg-[#111] px-6 py-4 rounded-2xl border border-[#333] mb-8 sm:mb-10 w-full shadow-inner">
                 <span className="text-xs font-bold text-gray-500 tracking-[0.2em] uppercase block mb-1">Method of Victory</span>
-                <span className="text-xl sm:text-2xl font-black text-[#FF7400] uppercase tracking-wider">{winMethod || "Decision"}</span>
+                <span className="text-xl sm:text-2xl font-black text-brand-orange uppercase tracking-wider">{winMethod || "Decision"}</span>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 w-full">

@@ -74,7 +74,10 @@ export function useOtpVerification(channel: Channel) {
         setStatus('sent');
         setResendIn(RESEND_COOLDOWN_S);
       } else {
-        setError(data.error || "Failed to send OTP.");
+        // 503 = SMS isn't set up on the server, which then accepts the form without a verified number.
+        setError(channel === 'mobile' && res.status === 503
+          ? "Mobile verification isn't switched on yet. You can continue without it."
+          : data.error || "Failed to send OTP.");
         setStatus(statusOnError);
         const retryAfter = Number(res.headers.get('Retry-After'));
         if (res.status === 429 && retryAfter > 0 && retryAfter <= 3600) setResendIn(retryAfter);
@@ -159,7 +162,7 @@ export default function OtpVerificationField({ label, name, placeholder, value, 
 
   return (
     <div className="flex flex-col gap-2 w-full">
-      <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+      <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
         {label} <Asterisk size={10} className="text-red-500 stroke-[4px]" />
       </label>
       <div className="flex gap-2">
@@ -172,14 +175,14 @@ export default function OtpVerificationField({ label, name, placeholder, value, 
             onChange={onChange}
             maxLength={maxLength}
             disabled={locked}
-            className={`w-full pl-10 py-3 bg-white border border-[#DEE2E6] rounded text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all placeholder:text-gray-400 ${locked ? 'bg-gray-100 cursor-not-allowed text-gray-500' : ''}`}
+            className={`w-full pl-10 py-3 bg-white border border-slate-300 rounded text-[20px] text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all placeholder:text-gray-400 ${locked ? 'bg-gray-100 cursor-not-allowed text-gray-500' : ''}`}
           />
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-orange">
             <Icon size={18} />
           </div>
         </div>
         {verified ? (
-          <div className="flex items-center justify-center px-4 bg-green-50 border border-green-200 text-green-600 rounded whitespace-nowrap font-bold text-sm">
+          <div className="flex items-center justify-center px-4 bg-green-50 border border-green-200 text-green-600 rounded-full whitespace-nowrap font-bold text-sm">
             <Check size={16} className="mr-1" /> Verified
           </div>
         ) : (
@@ -188,7 +191,7 @@ export default function OtpVerificationField({ label, name, placeholder, value, 
             variant="primary"
             onClick={() => otp.send(value)}
             disabled={status === 'sending' || status === 'verifying' || !value || otp.resendIn > 0}
-            className="whitespace-nowrap px-6"
+            className="whitespace-nowrap px-6 h-auto!"
           >
             {status === 'sending'
               ? 'Sending...'
@@ -201,8 +204,8 @@ export default function OtpVerificationField({ label, name, placeholder, value, 
       {error && <p className="text-red-500 text-xs font-medium">{error}</p>}
 
       {!verified && otp.otpSent && (
-        <div className="mt-2 p-4 bg-blue-50 border border-blue-100 rounded flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
-          <p className="text-xs text-blue-800 font-medium">{sentText(value)}</p>
+        <div className="mt-2 p-4 bg-orange-50 border border-orange-200 rounded flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
+          <p className="text-xs text-slate-800 font-medium">{sentText(value)}</p>
           <div className="flex gap-2">
             <input
               type="text"
@@ -212,14 +215,14 @@ export default function OtpVerificationField({ label, name, placeholder, value, 
               maxLength={6}
               value={otp.otpValue}
               onChange={(e) => otp.setOtpValue(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-blue-200 rounded text-sm focus:outline-none focus:border-blue-500"
+              className="w-full px-3 py-2 bg-white border border-orange-200 rounded text-sm focus:outline-none focus:border-brand-orange"
             />
             <Button
               type="button"
               variant="primary"
               onClick={() => otp.verify(value)}
               disabled={status === 'verifying' || otp.otpValue.length !== 6}
-              className="whitespace-nowrap bg-blue-600 hover:bg-blue-700 text-white border-blue-600"
+              className="whitespace-nowrap"
             >
               {status === 'verifying' ? 'Verifying...' : 'Verify'}
             </Button>

@@ -231,13 +231,13 @@ export default function GalleryPage() {
             transition={{ duration: 0.8 }}
             className="space-y-4"
           >
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-[#FF7400] uppercase drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-brand-orange uppercase drop-shadow-lg">
               Gallery
             </h1>
             <div className="flex items-center gap-2 text-xs md:text-sm text-gray-300 font-bold">
-              <Link href="/" className="hover:text-[#FF7400] transition-colors">Home</Link>
+              <Link href="/" className="hover:text-brand-orange transition-colors">Home</Link>
               <BreadcrumbRight size={14} className="text-gray-500" />
-              <span className="text-[#FF7400]">Gallery</span>
+              <span className="text-brand-orange">Gallery</span>
             </div>
           </motion.div>
         </div>
@@ -253,7 +253,7 @@ export default function GalleryPage() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={handlePrevYear}
-              className="w-10 h-10 md:w-12 md:h-12 bg-[#FF7400] hover:bg-black text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20 transition-colors duration-300"
+              className="w-10 h-10 md:w-12 md:h-12 bg-brand-orange hover:bg-black text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20 transition-colors duration-300"
             >
               <ChevronLeft size={24} />
             </motion.button>
@@ -278,7 +278,7 @@ export default function GalleryPage() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={handleNextYear}
-              className="w-10 h-10 md:w-12 md:h-12 bg-[#FF7400] hover:bg-black text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20 transition-colors duration-300"
+              className="w-10 h-10 md:w-12 md:h-12 bg-brand-orange hover:bg-black text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20 transition-colors duration-300"
             >
               <ChevronRight size={24} />
             </motion.button>
@@ -323,7 +323,7 @@ export default function GalleryPage() {
                 {/* Dark Hover Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6 md:p-8">
                   {/* Category Tag */}
-                  <span className="flex items-center gap-1.5 text-xs text-[#FF7400] font-black uppercase tracking-wider mb-2">
+                  <span className="flex items-center gap-1.5 text-xs text-brand-orange font-black uppercase tracking-wider mb-2">
                     <Tag size={12} />
                     {item.category}
                   </span>
@@ -339,7 +339,7 @@ export default function GalleryPage() {
                       <Calendar size={12} />
                       {item.date}
                     </span>
-                    <span className="p-1 rounded bg-[#FF7400]/20 text-[#FF7400]">
+                    <span className="p-1 rounded bg-brand-orange/20 text-brand-orange">
                       <Maximize2 size={12} />
                     </span>
                   </div>
@@ -427,7 +427,7 @@ export default function GalleryPage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="w-full max-w-2xl text-center mt-6 text-white space-y-2 px-4"
               >
-                <div className="flex items-center justify-center gap-2 text-xs text-[#FF7400] font-black uppercase tracking-widest">
+                <div className="flex items-center justify-center gap-2 text-xs text-brand-orange font-black uppercase tracking-widest">
                   <Tag size={12} />
                   <span>{filteredItems[lightboxIndex].category}</span>
                   <span className="text-gray-600">•</span>

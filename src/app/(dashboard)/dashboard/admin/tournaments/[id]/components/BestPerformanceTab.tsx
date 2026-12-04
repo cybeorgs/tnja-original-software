@@ -97,7 +97,7 @@ export function BestPerformanceTab({ players }: { players: RegisteredPlayer[] })
               key={v.key}
               onClick={() => setView(v.key)}
               aria-pressed={active}
-              className={`text-left p-5 rounded-2xl border shadow-sm transition-colors ${active ? "bg-orange-50 border-[#FF7400]" : "bg-white border-slate-200 hover:border-slate-300"}`}
+              className={`text-left p-5 rounded-2xl border shadow-sm transition-colors ${active ? "bg-orange-50 border-brand-orange" : "bg-white border-slate-200 hover:border-slate-300"}`}
             >
               <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">{v.label} championship</p>
               {top ? (
@@ -121,7 +121,7 @@ export function BestPerformanceTab({ players }: { players: RegisteredPlayer[] })
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-orange-50 text-[#FF7400] rounded-lg"><Trophy size={20} /></div>
+            <div className="p-2 bg-orange-50 text-brand-orange rounded-lg"><Trophy size={20} /></div>
             <div>
               <h3 className="font-black text-slate-800">{meta.title}</h3>
               <p className="text-xs text-slate-500">
@@ -169,7 +169,7 @@ export function BestPerformanceTab({ players }: { players: RegisteredPlayer[] })
                     <td className="py-3 px-3 text-right tabular-nums text-slate-700">{r.gold}</td>
                     <td className="py-3 px-3 text-right tabular-nums text-slate-700">{r.silver}</td>
                     <td className="py-3 px-3 text-right tabular-nums text-slate-700">{r.bronze}</td>
-                    <td className="py-3 px-5 text-right font-black text-[#FF7400] tabular-nums">{r.points}</td>
+                    <td className="py-3 px-5 text-right font-black text-brand-orange tabular-nums">{r.points}</td>
                   </tr>
                 ))}
               </tbody>

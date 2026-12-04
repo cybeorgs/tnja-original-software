@@ -56,7 +56,7 @@ export function CategoryStartBoard({
     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm">
       <button type="button" onClick={() => setOpen((o) => !o)} className="w-full flex items-center justify-between gap-3 px-5 py-3.5" aria-expanded={open}>
         <span className="flex items-center gap-2">
-          <Radio size={16} className="text-[#FF7400]" />
+          <Radio size={16} className="text-brand-orange" />
           <span className="font-black text-slate-800 text-sm">Category start board</span>
           <span className="text-xs font-semibold text-slate-400">
             {counts.LIVE} live · {counts.READY} ready to start · {counts.DONE} finished

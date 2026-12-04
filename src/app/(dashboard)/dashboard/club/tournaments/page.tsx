@@ -537,7 +537,7 @@ export default function ClubTournamentsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-end gap-6">
         <button
           onClick={() => setIsCreateModalOpen(true)}
-          className="flex items-center gap-2 px-5 py-3 bg-[#FF7400] text-white font-bold rounded-xl shadow-lg shadow-[#FF7400]/20 hover:scale-105 active:scale-95 transition-all w-fit border border-[#E56900]"
+          className="flex items-center gap-2 px-5 py-3 bg-brand-orange text-white font-bold rounded-xl shadow-lg shadow-brand-orange/20 hover:scale-105 active:scale-95 transition-all w-fit border border-brand-orange-dark"
         >
           <Plus size={18} />
           Create Tournament
@@ -548,13 +548,13 @@ export default function ClubTournamentsPage() {
       <div className="flex gap-1 bg-slate-100 p-1 rounded-2xl w-fit">
         <button
           onClick={() => setActiveSection("mine")}
-          className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "mine" ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+          className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "mine" ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
         >
           My Tournaments ({tournaments.length})
         </button>
         <button
           onClick={() => setActiveSection("approved")}
-          className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "approved" ? "bg-white text-[#FF7400] shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
+          className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeSection === "approved" ? "bg-white text-brand-orange shadow-sm" : "text-slate-500 hover:text-slate-700"}`}
         >
           <Globe size={13} className="inline mr-1.5" />
           Approved Tournaments ({approvedTournaments.length})
@@ -571,14 +571,14 @@ export default function ClubTournamentsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search my tournaments..."
-          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
         />
       </div>
 
       {/* Tournament List */}
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+          <Loader2 size={40} className="animate-spin text-brand-orange" />
         </div>
       ) : filteredTournaments.length === 0 ? (
         <div className="text-center py-20 bg-white border border-slate-200 rounded-3xl">
@@ -629,11 +629,11 @@ export default function ClubTournamentsPage() {
                       )}
                     </div>
                     <div className="flex flex-wrap gap-4 mt-2 text-sm text-slate-500">
-                      <span className="flex items-center gap-1.5"><Clock size={14} className="text-[#FF7400]" />{new Date(tournament.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
-                      <span className="flex items-center gap-1.5"><MapPin size={14} className="text-[#FF7400]" />{tournament.location}</span>
+                      <span className="flex items-center gap-1.5"><Clock size={14} className="text-brand-orange" />{new Date(tournament.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+                      <span className="flex items-center gap-1.5"><MapPin size={14} className="text-brand-orange" />{tournament.location}</span>
                       <MapLink href={tournament.mapLink} />
-                      <span className="flex items-center gap-1.5"><IndianRupee size={14} className="text-[#FF7400]" />Entry: ₹{tournament.entryFee}</span>
-                      <span className="flex items-center gap-1.5"><Users size={14} className="text-[#FF7400]" />{tournament.registrationCount ?? 0} Registered</span>
+                      <span className="flex items-center gap-1.5"><IndianRupee size={14} className="text-brand-orange" />Entry: ₹{tournament.entryFee}</span>
+                      <span className="flex items-center gap-1.5"><Users size={14} className="text-brand-orange" />{tournament.registrationCount ?? 0} Registered</span>
                     </div>
                     {/* Rejection remark / Admin reply */}
                     {tournament.status === "REJECTED" && tournament.rejectionRemark && (
@@ -696,7 +696,7 @@ export default function ClubTournamentsPage() {
                   {tournament.status === "APPROVED" && !tournament.hasPendingPlayers && (
                     <Link
                       href={`/dashboard/admin/tournaments/${tournament.id}`}
-                      className="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-gradient-to-r from-[#FF7400] to-orange-500 text-white font-bold rounded-xl text-sm shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all"
+                      className="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-gradient-to-r from-brand-orange to-orange-500 text-white font-bold rounded-xl text-sm shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all"
                     >
                       <Trophy size={14} /> Manage Tournament <ChevronRight size={13} />
                     </Link>
@@ -715,7 +715,7 @@ export default function ClubTournamentsPage() {
               {/* Tournament Chat Section */}
               <div className="bg-slate-50/50 border-t border-slate-100 p-6 space-y-4">
                 <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                  <MessageSquare size={14} className="text-[#FF7400]" />
+                  <MessageSquare size={14} className="text-brand-orange" />
                   Admin Communication & Comments
                 </h4>
 
@@ -725,7 +725,7 @@ export default function ClubTournamentsPage() {
                     {tMessages[tournament.id].map((msg) => (
                       <div key={msg.id} className="flex items-start gap-2.5">
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-black ${
-                          msg.senderRole === "CLUB" ? "bg-blue-100 text-blue-700" : "bg-orange-100 text-[#FF7400]"
+                          msg.senderRole === "CLUB" ? "bg-blue-100 text-blue-700" : "bg-orange-100 text-brand-orange"
                         }`}>
                           {msg.senderName.charAt(0)}
                         </div>
@@ -767,10 +767,10 @@ export default function ClubTournamentsPage() {
                             value={regSearch[tournament.id] || ""}
                             onChange={(e) => setRegSearch((prev) => ({ ...prev, [tournament.id]: e.target.value }))}
                             placeholder="Search Tournaments"
-                            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 text-sm font-medium text-slate-700 shadow-sm"
+                            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/30 text-sm font-medium text-slate-700 shadow-sm"
                           />
                         </div>
-                        <button className="flex items-center gap-2 px-4 py-2.5 bg-white border border-[#FF7400] text-[#FF7400] font-bold rounded-xl text-sm shadow-sm hover:bg-orange-50 transition-all">
+                        <button className="flex items-center gap-2 px-4 py-2.5 bg-white border border-brand-orange text-brand-orange font-bold rounded-xl text-sm shadow-sm hover:bg-orange-50 transition-all">
                           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
                           Filter
                         </button>
@@ -821,7 +821,7 @@ export default function ClubTournamentsPage() {
                                       { label: "Tournament Fees", value: tournament.entryFee === 0 ? "Free" : String(tournament.entryFee) },
                                     ].map(({ label, value }) => (
                                       <div key={label}>
-                                        <p className="text-[11px] font-bold text-[#FF7400] mb-0.5">{label}</p>
+                                        <p className="text-[11px] font-bold text-brand-orange mb-0.5">{label}</p>
                                         <div className="flex items-center gap-2">
                                           <p className="text-sm font-semibold text-slate-700 leading-tight">{value}</p>
                                           {label === "Weight" && tournament.status !== "COMPLETED" && (
@@ -830,7 +830,7 @@ export default function ClubTournamentsPage() {
                                                 setEditingMetrics({ ...reg, tournamentId: tournament.id });
                                                 setMetricsForm({ weight: String(reg.weight || ""), height: reg.height || "" });
                                               }}
-                                              className="text-slate-300 hover:text-[#FF7400] transition-colors"
+                                              className="text-slate-300 hover:text-brand-orange transition-colors"
                                               title="Edit Metrics"
                                             >
                                               <Pencil size={12} />
@@ -848,8 +848,8 @@ export default function ClubTournamentsPage() {
                                 <div className="px-4 py-3 border-t border-slate-100 space-y-2 max-h-36 overflow-y-auto bg-slate-50/50">
                                   {messages[reg.id].map((msg) => (
                                     <div key={msg.id} className="flex items-start gap-2">
-                                      <div className="w-6 h-6 rounded-full bg-[#FF7400]/10 flex items-center justify-center shrink-0 mt-0.5">
-                                        <span className="text-[10px] font-black text-[#FF7400]">C</span>
+                                      <div className="w-6 h-6 rounded-full bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5">
+                                        <span className="text-[10px] font-black text-brand-orange">C</span>
                                       </div>
                                       <div className="flex-grow">
                                         <p className="text-xs font-bold text-slate-700 leading-snug">{msg.message}</p>
@@ -865,8 +865,8 @@ export default function ClubTournamentsPage() {
                               {/* Bottom row */}
                               <div className="flex items-center px-4 py-3 border-t border-slate-100">
                                 {/* Send Reply — fixed width, orange border */}
-                                <div className="w-72 rounded-[2px] p-[1.5px]" style={{ background: "linear-gradient(to right, #552700 0%, #FF0E00 25%, #FFDA00 75%, #FF7400 100%)" }}>
-                                  <div className="flex items-center gap-2 bg-white rounded-[2px] px-3 py-2">
+                                <div className="w-72 rounded-full bg-slate-200 p-px">
+                                  <div className="flex items-center gap-2 bg-white rounded-2xl px-3 py-2">
                                     <input
                                       type="text"
                                       placeholder="Send Reply"
@@ -878,7 +878,7 @@ export default function ClubTournamentsPage() {
                                     <button
                                       onClick={() => handleSendReply(tournament.id, reg.id)}
                                       disabled={!replyTexts[reg.id]?.trim() || replyLoading[reg.id]}
-                                      className="text-slate-400 hover:text-[#FF7400] disabled:opacity-30 transition-colors shrink-0"
+                                      className="text-slate-400 hover:text-brand-orange disabled:opacity-30 transition-colors shrink-0"
                                     >
                                       {replyLoading[reg.id] ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                                     </button>
@@ -920,7 +920,7 @@ export default function ClubTournamentsPage() {
               value={approvedSearch}
               onChange={(e) => setApprovedSearch(e.target.value)}
               placeholder="Search approved tournaments..."
-              className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+              className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
             />
           </div>
 
@@ -965,18 +965,18 @@ export default function ClubTournamentsPage() {
                       <h3 className="text-base font-bold text-slate-800 leading-snug">{t.title}</h3>
                       <div className="space-y-1.5 text-xs text-slate-500">
                         <div className="flex items-center gap-1.5">
-                          <Calendar size={12} className="text-[#FF7400]" />
+                          <Calendar size={12} className="text-brand-orange" />
                           {new Date(t.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <MapPin size={12} className="text-[#FF7400]" />{t.location}
+                          <MapPin size={12} className="text-brand-orange" />{t.location}
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <Users size={12} className="text-[#FF7400]" />
+                          <Users size={12} className="text-brand-orange" />
                           Category: {t.category || "N/A"} · {t.gender}
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <IndianRupee size={12} className="text-[#FF7400]" />
+                          <IndianRupee size={12} className="text-brand-orange" />
                           {t.entryFee === 0 ? "Free Entry" : `₹${t.entryFee}`}
                         </div>
                       </div>
@@ -987,7 +987,7 @@ export default function ClubTournamentsPage() {
                       )}
                       <Link
                         href={`/dashboard/admin/tournaments/${t.id}`}
-                        className="mt-auto flex items-center justify-center gap-2 w-full py-2.5 bg-gradient-to-r from-[#FF7400] to-orange-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all"
+                        className="mt-auto flex items-center justify-center gap-2 w-full py-2.5 bg-gradient-to-r from-brand-orange to-orange-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all"
                       >
                         <Trophy size={12} /> Manage Tournament <ChevronRight size={12} />
                       </Link>
@@ -1007,7 +1007,7 @@ export default function ClubTournamentsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-8">
                 <div>
@@ -1027,7 +1027,7 @@ export default function ClubTournamentsPage() {
                   <div className="md:col-span-2">
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Tournament Title</label>
                     <input type="text" required value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      placeholder="e.g. Club Championship 2026" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      placeholder="e.g. Club Championship 2026" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div className="md:col-span-2 mt-2">
                     <EventBannerField value={formData.bannerImage} onChange={(url) => setFormData(prev => ({ ...prev, bannerImage: url }))} />
@@ -1035,7 +1035,7 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Level</label>
                     <select value={formData.level} onChange={(e) => setFormData({ ...formData, level: e.target.value, zoneId: "", districtId: "", clubId: "" })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                       <option value="CLUB">Club</option><option value="DISTRICT">District</option><option value="ZONE">Zonal</option><option value="STATE">State</option><option value="OTHER">Other</option>
                     </select>
                   </div>
@@ -1047,7 +1047,7 @@ export default function ClubTournamentsPage() {
                         required type="text" maxLength={60} value={formData.levelOther}
                         onChange={e => setFormData((prev: any) => ({ ...prev, levelOther: e.target.value }))}
                         placeholder="e.g. Inter-School, University, Open"
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       />
                     </div>
                   )}
@@ -1056,7 +1056,7 @@ export default function ClubTournamentsPage() {
                     <div>
                       <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Zone *</label>
                       <select required value={formData.zoneId} onChange={(e) => setFormData({ ...formData, zoneId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                         <option value="">Select a Zone</option>
                         {zones.map((z) => (
                           <option key={z} value={z}>{z}</option>
@@ -1069,7 +1069,7 @@ export default function ClubTournamentsPage() {
                     <div>
                       <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">District *</label>
                       <select required value={formData.districtId} onChange={(e) => setFormData({ ...formData, districtId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                         <option value="">Select a District</option>
                         {districts.map((d) => (
                           <option key={d.id} value={d.id}>{d.name}</option>
@@ -1083,7 +1083,7 @@ export default function ClubTournamentsPage() {
                       <div>
                         <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">District</label>
                         <select value={formData.districtId} onChange={(e) => setFormData({ ...formData, districtId: e.target.value, clubId: "" })}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                           <option value="">Select a District</option>
                           {districts.map((d) => (
                             <option key={d.id} value={d.id}>{d.name}</option>
@@ -1093,7 +1093,7 @@ export default function ClubTournamentsPage() {
                       <div>
                         <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Club *</label>
                         <select required value={formData.clubId} onChange={(e) => setFormData({ ...formData, clubId: e.target.value })}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                           <option value="">Select a Club</option>
                           {clubs
                             .filter(c => !formData.districtId || c.districtId === formData.districtId || (c as any).district?.id === formData.districtId)
@@ -1107,7 +1107,7 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Gender</label>
                     <select value={formData.gender} onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                       <option value="BOTH">Both</option><option value="MALE">Male Only</option><option value="FEMALE">Female Only</option>
                     </select>
                   </div>
@@ -1116,12 +1116,12 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">From Date *</label>
                     <input type="date" lang="en-GB" required min={new Date().toISOString().split('T')[0]} value={formData.dateFrom} onChange={(e) => setFormData({ ...formData, dateFrom: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">To Date (optional)</label>
                     <input type="date" lang="en-GB" min={formData.dateFrom || new Date().toISOString().split('T')[0]} value={formData.dateTo} onChange={(e) => setFormData({ ...formData, dateTo: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Number of Days</label>
@@ -1142,32 +1142,32 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Venue / Location</label>
                     <input type="text" required value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value.replace(/[^a-zA-Z0-9\s,.'-]/g, '') })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
-                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
+                    <MapLinkField value={formData.mapLink} onChange={(url) => setFormData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Belt Eligibility</label>
                     <BeltEligibilityField value={formData.beltEligibility} onChange={(beltEligibility) => setFormData((prev: any) => ({ ...prev, beltEligibility }))}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <EntryFeeField
                     value={formData.entryFee}
                     onChange={(entryFee) => setFormData((prev: any) => ({ ...prev, entryFee, allowBPL: entryFee === "0" ? false : prev.allowBPL }))}
-                    inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                    inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                   />
 
 
                   {formData.entryFee !== "0" && (
                   <div className="md:col-span-2 flex items-center gap-3 mt-4">
                     <input type="checkbox" id="allowBpl_create" checked={formData.allowBPL} onChange={(e) => setFormData({ ...formData, allowBPL: e.target.checked })}
-                      className="w-5 h-5 accent-[#FF7400]" />
+                      className="w-5 h-5 accent-brand-orange" />
                     <label htmlFor="allowBpl_create" className="text-sm font-bold text-slate-700">Allow BPL Students to Register for Free</label>
                   </div>
                   )}
                   <div className="md:col-span-2">
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Description</label>
                     <textarea required value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full h-28 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all resize-none" />
+                      className="w-full h-28 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all resize-none" />
                   </div>
                 </div>
                 <div className="flex gap-4 pt-2">
@@ -1181,7 +1181,7 @@ export default function ClubTournamentsPage() {
                   <button
                     type="submit"
                     disabled={submitLoading}
-                    className="flex-1 py-5 bg-[#FF7400] text-white font-bold rounded-2xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
+                    className="flex-1 py-5 bg-brand-orange text-white font-bold rounded-2xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                   >
                     {submitLoading ? <Loader2 size={20} className="animate-spin" /> : <><Calendar size={18} /> Create Tournament</>}
                   </button>
@@ -1200,7 +1200,7 @@ export default function ClubTournamentsPage() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-[2px] p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
+              className="w-full max-w-2xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <div className="flex justify-between items-start mb-8">
                 <div>
@@ -1220,12 +1220,12 @@ export default function ClubTournamentsPage() {
                   <div className="md:col-span-2">
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Tournament Title</label>
                     <input type="text" required value={editData.title} onChange={(e) => setEditData({ ...editData, title: e.target.value })}
-                      placeholder="e.g. Club Championship 2026" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      placeholder="e.g. Club Championship 2026" className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Level</label>
                     <select value={editData.level} onChange={(e) => setEditData({ ...editData, level: e.target.value, zoneId: "", districtId: "", clubId: "" })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                       <option value="CLUB">Club</option><option value="DISTRICT">District</option><option value="ZONE">Zonal</option><option value="STATE">State</option><option value="OTHER">Other</option>
                     </select>
                   </div>
@@ -1237,7 +1237,7 @@ export default function ClubTournamentsPage() {
                         required type="text" maxLength={60} value={editData.levelOther}
                         onChange={e => setEditData((prev: any) => ({ ...prev, levelOther: e.target.value }))}
                         placeholder="e.g. Inter-School, University, Open"
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold"
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold"
                       />
                     </div>
                   )}
@@ -1246,7 +1246,7 @@ export default function ClubTournamentsPage() {
                     <div>
                       <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Zone *</label>
                       <select required value={editData.zoneId} onChange={(e) => setEditData({ ...editData, zoneId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                         <option value="">Select a Zone</option>
                         {zones.map((z) => (
                           <option key={z} value={z}>{z}</option>
@@ -1259,7 +1259,7 @@ export default function ClubTournamentsPage() {
                     <div>
                       <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">District *</label>
                       <select required value={editData.districtId} onChange={(e) => setEditData({ ...editData, districtId: e.target.value })}
-                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                        className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                         <option value="">Select a District</option>
                         {districts.map((d) => (
                           <option key={d.id} value={d.id}>{d.name}</option>
@@ -1273,7 +1273,7 @@ export default function ClubTournamentsPage() {
                       <div>
                         <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">District</label>
                         <select value={editData.districtId} onChange={(e) => setEditData({ ...editData, districtId: e.target.value, clubId: "" })}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                           <option value="">Select a District</option>
                           {districts.map((d) => (
                             <option key={d.id} value={d.id}>{d.name}</option>
@@ -1283,7 +1283,7 @@ export default function ClubTournamentsPage() {
                       <div>
                         <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Club *</label>
                         <select required value={editData.clubId} onChange={(e) => setEditData({ ...editData, clubId: e.target.value })}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                           <option value="">Select a Club</option>
                           {clubs
                             .filter(c => !editData.districtId || c.districtId === editData.districtId || (c as any).district?.id === editData.districtId)
@@ -1297,7 +1297,7 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Gender</label>
                     <select value={editData.gender} onChange={(e) => setEditData({ ...editData, gender: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all font-semibold">
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all font-semibold">
                       <option value="BOTH">Both</option><option value="MALE">Male Only</option><option value="FEMALE">Female Only</option>
                     </select>
                   </div>
@@ -1306,12 +1306,12 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">From Date *</label>
                     <input type="date" lang="en-GB" required min={new Date().toISOString().split('T')[0]} value={editData.dateFrom} onChange={(e) => setEditData({ ...editData, dateFrom: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">To Date (optional)</label>
                     <input type="date" lang="en-GB" min={editData.dateFrom || new Date().toISOString().split('T')[0]} value={editData.dateTo} onChange={(e) => setEditData({ ...editData, dateTo: e.target.value })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Number of Days</label>
@@ -1332,24 +1332,24 @@ export default function ClubTournamentsPage() {
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Venue / Location</label>
                     <input type="text" required value={editData.location} onChange={(e) => setEditData({ ...editData, location: e.target.value.replace(/[^a-zA-Z0-9\s,.'-]/g, '') })}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
-                    <MapLinkField value={editData.mapLink} onChange={(url) => setEditData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
+                    <MapLinkField value={editData.mapLink} onChange={(url) => setEditData(prev => ({ ...prev, mapLink: url }))} inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Belt Eligibility</label>
                     <BeltEligibilityField value={editData.beltEligibility} onChange={(beltEligibility) => setEditData((prev: any) => ({ ...prev, beltEligibility }))}
-                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all" />
+                      className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all" />
                   </div>
                   <EntryFeeField
                     value={editData.entryFee}
                     onChange={(entryFee) => setEditData((prev: any) => ({ ...prev, entryFee, allowBPL: entryFee === "0" ? false : prev.allowBPL }))}
-                    inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                    inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                   />
 
                   {editData.entryFee !== "0" && (
                   <div className="md:col-span-2 flex items-center gap-3 mt-4">
                     <input type="checkbox" id="allowBpl_edit" checked={editData.allowBPL} onChange={(e) => setEditData({ ...editData, allowBPL: e.target.checked })}
-                      className="w-5 h-5 accent-[#FF7400]" />
+                      className="w-5 h-5 accent-brand-orange" />
                     <label htmlFor="allowBpl_edit" className="text-sm font-bold text-slate-700">Allow BPL Students to Register for Free</label>
                   </div>
                   )}
@@ -1359,7 +1359,7 @@ export default function ClubTournamentsPage() {
                   <div className="md:col-span-2">
                     <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Description</label>
                     <textarea required value={editData.description} onChange={(e) => setEditData({ ...editData, description: e.target.value })}
-                      className="w-full h-28 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all resize-none" />
+                      className="w-full h-28 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all resize-none" />
                   </div>
                 </div>
                 <div className="flex gap-4 pt-2">
@@ -1373,7 +1373,7 @@ export default function ClubTournamentsPage() {
                   <button
                     type="submit"
                     disabled={submitLoading}
-                    className="flex-1 py-5 bg-[#FF7400] text-white font-bold rounded-2xl shadow-xl shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
+                    className="flex-1 py-5 bg-brand-orange text-white font-bold rounded-2xl shadow-xl shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                   >
                     {submitLoading ? <Loader2 size={20} className="animate-spin" /> : <><Pencil size={18} /> Update Tournament</>}
                   </button>
@@ -1412,7 +1412,7 @@ export default function ClubTournamentsPage() {
                     required
                     value={metricsForm.weight}
                     onChange={(e) => setMetricsForm({ ...metricsForm, weight: e.target.value })}
-                    className="w-full px-4 py-2 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-[#FF7400] transition-colors font-bold text-slate-800"
+                    className="w-full px-4 py-2 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-brand-orange transition-colors font-bold text-slate-800"
                     placeholder="e.g. 48.5"
                   />
                 </div>
@@ -1422,7 +1422,7 @@ export default function ClubTournamentsPage() {
                     type="text"
                     value={metricsForm.height}
                     onChange={(e) => setMetricsForm({ ...metricsForm, height: e.target.value })}
-                    className="w-full px-4 py-2 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-[#FF7400] transition-colors font-bold text-slate-800"
+                    className="w-full px-4 py-2 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-brand-orange transition-colors font-bold text-slate-800"
                     placeholder="e.g. 165 cm"
                   />
                 </div>
@@ -1438,7 +1438,7 @@ export default function ClubTournamentsPage() {
                   <button
                     type="submit"
                     disabled={savingMetrics}
-                    className="px-6 py-2 rounded-xl font-bold text-white bg-gradient-to-r from-orange-500 to-[#FFDA00] hover:shadow-lg transition-all disabled:opacity-50"
+                    className="px-6 py-2 rounded-xl font-bold text-white bg-brand-orange hover:bg-brand-orange-dark hover:shadow-lg transition-all disabled:opacity-50"
                   >
                     {savingMetrics ? "Saving..." : "Save Metrics"}
                   </button>

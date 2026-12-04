@@ -221,7 +221,7 @@ export default function GrievancePage() {
   if (fetching) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
       </div>
     );
   }
@@ -235,7 +235,7 @@ export default function GrievancePage() {
         <h2 className="text-xl font-bold text-slate-800">Access Restricted</h2>
         <p className="text-slate-500 text-sm">
           Admin roles cannot submit grievances. You can view and respond to grievances from the
-          <a href="/dashboard/admin/grievances" className="text-[#FF7400] font-bold ml-1 underline">Admin Grievances panel</a>.
+          <a href="/dashboard/admin/grievances" className="text-brand-orange font-bold ml-1 underline">Admin Grievances panel</a>.
         </p>
       </div>
     );
@@ -248,7 +248,7 @@ export default function GrievancePage() {
         <button
           onClick={() => setActiveTab("new")}
           className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold transition-all ${
-            activeTab === "new" ? "bg-[#FF7400] text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
+            activeTab === "new" ? "bg-brand-orange text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
           }`}
         >
           <Send size={18} />
@@ -257,7 +257,7 @@ export default function GrievancePage() {
         <button
           onClick={() => setActiveTab("history")}
           className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold transition-all ${
-            activeTab === "history" ? "bg-[#FF7400] text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
+            activeTab === "history" ? "bg-brand-orange text-white shadow-lg shadow-orange-500/20" : "text-slate-500 hover:bg-slate-50"
           }`}
         >
           <History size={18} />
@@ -281,7 +281,7 @@ export default function GrievancePage() {
                   {CATEGORIES.map((c) => (
                     <label
                       key={c.id}
-                      className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${category === c.id ? "border-[#FF7400] bg-orange-50" : "border-slate-200 hover:border-[#FF7400]/40"}`}
+                      className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${category === c.id ? "border-brand-orange bg-orange-50" : "border-slate-200 hover:border-brand-orange/40"}`}
                     >
                       <input
                         type="radio"
@@ -289,7 +289,7 @@ export default function GrievancePage() {
                         value={c.id}
                         checked={category === c.id}
                         onChange={() => setCategory(c.id)}
-                        className="mt-1 accent-[#FF7400]"
+                        className="mt-1 accent-brand-orange"
                       />
                       <span>
                         <span className="block font-bold text-slate-800">{c.label}</span>
@@ -306,7 +306,7 @@ export default function GrievancePage() {
                   {IDENTITY_OPTIONS.map((o) => (
                     <label
                       key={o.id}
-                      className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${identity === o.id ? "border-[#FF7400] bg-orange-50" : "border-slate-200 hover:border-[#FF7400]/40"}`}
+                      className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${identity === o.id ? "border-brand-orange bg-orange-50" : "border-slate-200 hover:border-brand-orange/40"}`}
                     >
                       <input
                         type="radio"
@@ -314,7 +314,7 @@ export default function GrievancePage() {
                         value={o.id}
                         checked={identity === o.id}
                         onChange={() => setIdentity(o.id)}
-                        className="mt-1 accent-[#FF7400]"
+                        className="mt-1 accent-brand-orange"
                       />
                       <span>
                         <span className="flex items-center gap-1.5 font-bold text-slate-800">
@@ -370,7 +370,7 @@ export default function GrievancePage() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="What is this regarding?"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#FF7400]/20 focus:border-[#FF7400] transition-all outline-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange transition-all outline-none"
                 />
               </div>
 
@@ -382,7 +382,7 @@ export default function GrievancePage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Please describe your grievance in detail..."
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#FF7400]/20 focus:border-[#FF7400] transition-all outline-none resize-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange transition-all outline-none resize-none"
                 />
               </div>
 
@@ -395,9 +395,9 @@ export default function GrievancePage() {
                 {ATTACHMENT_KINDS.map(({ kind, label, hint, accept, maxMB, maxCount, icon: Icon, chip }) => (
                   <div key={kind} className="space-y-2">
                     <label className="text-sm font-bold text-slate-700 flex items-center gap-2">
-                      <Icon size={16} className="text-[#FF7400]" /> {label}
+                      <Icon size={16} className="text-brand-orange" /> {label}
                     </label>
-                    <label className="flex items-center gap-3 px-4 py-3 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer hover:border-[#FF7400]/50 hover:bg-orange-50/30 transition-all">
+                    <label className="flex items-center gap-3 px-4 py-3 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange/50 hover:bg-orange-50/30 transition-all">
                       <Paperclip size={18} className="text-slate-400 shrink-0" />
                       <span className="text-sm text-slate-500 font-medium">
                         {hint}
@@ -451,7 +451,7 @@ export default function GrievancePage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 bg-[#FF7400] text-white rounded-xl font-bold text-lg hover:bg-[#E56900] transition-all flex items-center justify-center gap-3 disabled:opacity-70 shadow-lg shadow-orange-500/20"
+                className="w-full py-4 bg-brand-orange text-white rounded-xl font-bold text-lg hover:bg-brand-orange-dark transition-all flex items-center justify-center gap-3 disabled:opacity-70 shadow-lg shadow-orange-500/20"
               >
                 {loading ? (
                   <>
@@ -518,7 +518,7 @@ export default function GrievancePage() {
                   </p>
 
                   <p className="flex items-center gap-2 text-sm text-slate-600">
-                    <Reply size={16} className="text-[#FF7400]" />
+                    <Reply size={16} className="text-brand-orange" />
                     {g.assignedToName ? (
                       <span>Handled by <strong>{g.assignedToName}</strong>{g.assignedToRole && g.assignedToRole !== g.assignedToName ? ` (${g.assignedToRole})` : ""}</span>
                     ) : (
@@ -602,7 +602,7 @@ export default function GrievancePage() {
                     type="button"
                     onClick={() => setOpenChatId(chatOpen ? null : g.id)}
                     aria-expanded={chatOpen}
-                    className="flex items-center gap-2 text-sm font-bold text-[#FF7400] hover:text-[#E56900] cursor-pointer"
+                    className="flex items-center gap-2 text-sm font-bold text-brand-orange hover:text-brand-orange-dark cursor-pointer"
                   >
                     <MessageSquare size={16} />
                     {chatOpen ? "Hide conversation" : g.status === "CLOSED" ? "View conversation" : "Open chat with responder"}

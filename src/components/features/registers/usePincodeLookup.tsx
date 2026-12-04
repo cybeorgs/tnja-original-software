@@ -72,7 +72,7 @@ export function usePincodeLookup(
 export function PincodeHint({ hint }: { hint: Hint | null }) {
   if (!hint) return null;
   return (
-    <p className={`text-xs ${hint.tone === 'error' ? 'text-red-500' : 'text-[#FF7400] font-medium'}`}>
+    <p className={`text-xs ${hint.tone === 'error' ? 'text-red-500' : 'text-brand-orange font-medium'}`}>
       {hint.text}
     </p>
   );

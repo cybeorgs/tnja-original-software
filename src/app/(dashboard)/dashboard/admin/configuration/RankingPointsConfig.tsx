@@ -97,7 +97,7 @@ export function RankingPointsConfig() {
 
   if (!rules || !settings) {
     return message ? <Banner {...message} /> : (
-      <div className="py-16 flex justify-center"><Loader2 className="w-8 h-8 text-[#FF7400] animate-spin" /></div>
+      <div className="py-16 flex justify-center"><Loader2 className="w-8 h-8 text-brand-orange animate-spin" /></div>
     );
   }
 
@@ -112,7 +112,7 @@ export function RankingPointsConfig() {
         <label key={f.key} className="block">
           <span className="text-xs font-bold text-slate-600">{f.label}</span>
           <input type="number" min={0} step={f.step ?? 1} value={settings[f.key]} onChange={(e) => setSetting(f.key, e.target.value)}
-            className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-[#FF7400]" />
+            className="mt-1 w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-brand-orange" />
           <span className="block mt-1 text-[11px] text-slate-400 leading-snug">{f.hint}</span>
         </label>
       ))}
@@ -141,7 +141,7 @@ export function RankingPointsConfig() {
                     <td key={p.id} className="py-2 px-2">
                       <input type="number" min={0} value={rules[level][p.id]} onChange={(e) => setRule(level, p.id, e.target.value)}
                         aria-label={`${level} ${p.label}`}
-                        className="w-20 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-[#FF7400]" />
+                        className="w-20 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-800 focus:outline-none focus:border-brand-orange" />
                     </td>
                   ))}
                 </tr>
@@ -169,12 +169,12 @@ export function RankingPointsConfig() {
             className="px-2 py-1 border border-slate-200 rounded-lg font-bold text-slate-700">
             {[0, 1, 2].map((i) => new Date().getFullYear() - i).map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
-          <button onClick={recalculate} disabled={recalculating} className="font-bold text-[#FF7400] hover:underline disabled:opacity-50">
+          <button onClick={recalculate} disabled={recalculating} className="font-bold text-brand-orange hover:underline disabled:opacity-50">
             {recalculating ? "Recalculating…" : "recalculate"}
           </button>
         </div>
         <button onClick={save} disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-xl font-bold disabled:opacity-60">
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl font-bold disabled:opacity-60">
           {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />} Save Ranking Points
         </button>
       </div>
@@ -185,7 +185,7 @@ export function RankingPointsConfig() {
 function Heading({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
   return (
     <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-      <div className="p-2 bg-[#FF7400]/10 text-[#FF7400] rounded-lg">{icon}</div>
+      <div className="p-2 bg-brand-orange/10 text-brand-orange rounded-lg">{icon}</div>
       <div>
         <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">{title}</h2>
         <p className="text-slate-500 text-sm">{text}</p>

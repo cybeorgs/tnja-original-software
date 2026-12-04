@@ -107,13 +107,13 @@ const authHeaders = (): Record<string, string> => ({ Authorization: `Bearer ${lo
 
 const STATUS_PILL: Record<ActivityStatus, { label: string; className: string }> = {
   APPROVED: { label: "Approved", className: "bg-emerald-50 text-emerald-600" },
-  PENDING: { label: "Pending", className: "bg-orange-50 text-[#FF7400]" },
+  PENDING: { label: "Pending", className: "bg-orange-50 text-brand-orange" },
   REJECTED: { label: "Rejected", className: "bg-red-50 text-red-600" },
 };
 
 const STATUS_ICON: Record<ActivityStatus, React.ReactNode> = {
   APPROVED: <CheckCircle2 size={18} className="text-emerald-500" />,
-  PENDING: <Clock size={18} className="text-[#FF7400]" />,
+  PENDING: <Clock size={18} className="text-brand-orange" />,
   REJECTED: <XCircle size={18} className="text-red-500" />,
 };
 
@@ -252,7 +252,7 @@ export default function PlayerDashboard() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
         <p className="text-slate-500 font-medium">Loading your dashboard...</p>
       </div>
     );
@@ -264,7 +264,7 @@ export default function PlayerDashboard() {
         <div className="p-4 bg-red-50 text-red-600 rounded-full"><AlertCircle size={32} /></div>
         <h2 className="text-xl font-bold text-slate-800">Unable to load dashboard</h2>
         <p className="text-slate-500">{error}</p>
-        <button onClick={() => window.location.reload()} className="px-6 py-2 bg-[#FF7400] text-white rounded-lg font-bold">Try Again</button>
+        <button onClick={() => window.location.reload()} className="px-6 py-2 bg-brand-orange text-white rounded-lg font-bold">Try Again</button>
       </div>
     );
   }
@@ -298,7 +298,7 @@ export default function PlayerDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Player card */}
         <Card className="lg:col-span-7 flex flex-col sm:flex-row gap-6">
-          <div className="w-28 h-28 shrink-0 rounded-2xl bg-orange-50 text-[#FF7400] flex items-center justify-center text-5xl font-black overflow-hidden">
+          <div className="w-28 h-28 shrink-0 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center text-5xl font-black overflow-hidden">
             {player.profilePhoto
               // eslint-disable-next-line @next/next/no-img-element
               ? <img src={player.profilePhoto} alt="" className="w-full h-full object-cover" />
@@ -307,7 +307,7 @@ export default function PlayerDashboard() {
           <div className="flex-1 min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-xl font-black text-slate-900 truncate">{player.fullName}</h2>
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${player.status === "APPROVED" ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-[#FF7400]"}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${player.status === "APPROVED" ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-brand-orange"}`}>
                 {player.status.replace(/_/g, " ")}
               </span>
             </div>
@@ -318,11 +318,11 @@ export default function PlayerDashboard() {
             </p>
             {player.validUntil && <p className="text-slate-600">TNJA Membership Valid Till: {fmtDate(player.validUntil)}</p>}
             <div className="flex flex-wrap items-center gap-2 pt-2">
-              <Link href="/dashboard/profile" className="px-4 py-2 rounded-lg border border-orange-200 text-[#FF7400] text-sm font-bold hover:bg-orange-50 transition-colors">
+              <Link href="/dashboard/profile" className="px-4 py-2 rounded-lg border border-orange-200 text-brand-orange text-sm font-bold hover:bg-orange-50 transition-colors">
                 View Profile
               </Link>
               {editRequest?.status === "APPROVED" ? (
-                <button onClick={openEditor} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FF7400] text-white text-sm font-bold hover:bg-[#E56900]">
+                <button onClick={openEditor} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-orange text-white text-sm font-bold hover:bg-brand-orange-dark">
                   <Pencil size={14} /> Edit Profile
                 </button>
               ) : editRequest?.status === "PENDING" ? (
@@ -363,7 +363,7 @@ export default function PlayerDashboard() {
               <MembershipLine icon={<Clock size={24} />} tone="orange" title="Verification Pending"
                 text="Complete your payment to activate your permanent membership." />
               <button onClick={handlePayment} disabled={paying}
-                className="mt-auto w-full py-3.5 bg-[#FF7400] hover:bg-[#E56900] text-white rounded-xl font-bold shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 disabled:opacity-70 transition-colors">
+                className="mt-auto w-full py-3.5 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl font-bold shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 disabled:opacity-70 transition-colors">
                 {paying ? <><Loader2 size={20} className="animate-spin" /> Processing…</> : <><CreditCard size={20} /> Pay Membership Fee · ₹{membership.fee}</>}
               </button>
             </>
@@ -391,12 +391,12 @@ export default function PlayerDashboard() {
       {/* Ranking points */}
       <Card className="flex flex-col md:flex-row md:items-center gap-6">
         <div className="flex items-center gap-4 md:pr-6 md:border-r border-slate-100">
-          <span className="w-14 h-14 rounded-2xl bg-orange-50 text-[#FF7400] flex items-center justify-center"><Medal size={28} /></span>
+          <span className="w-14 h-14 rounded-2xl bg-orange-50 text-brand-orange flex items-center justify-center"><Medal size={28} /></span>
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Ranking Points · {points.season}</p>
             <p className="text-3xl font-black text-slate-900">{points.points}</p>
             <p className="text-sm font-semibold text-slate-500">
-              {points.rank ? <>Rank <span className="text-[#FF7400]">#{points.rank}</span> of {points.rankedPlayers}</> : "Not ranked yet"}
+              {points.rank ? <>Rank <span className="text-brand-orange">#{points.rank}</span> of {points.rankedPlayers}</> : "Not ranked yet"}
             </p>
           </div>
         </div>
@@ -409,7 +409,7 @@ export default function PlayerDashboard() {
           ))}
         </div>
         <div className="flex md:flex-col gap-2 shrink-0">
-          <button onClick={openHistory} className="px-4 py-2 rounded-lg border border-orange-200 text-[#FF7400] text-sm font-bold hover:bg-orange-50">Points History</button>
+          <button onClick={openHistory} className="px-4 py-2 rounded-lg border border-orange-200 text-brand-orange text-sm font-bold hover:bg-orange-50">Points History</button>
           <Link href="/dashboard/rankings" className="px-4 py-2 rounded-lg text-center text-slate-600 text-sm font-bold hover:bg-slate-50">Rankings</Link>
         </div>
       </Card>
@@ -445,14 +445,14 @@ export default function PlayerDashboard() {
               <p className="text-slate-600">{upcoming.category}</p>
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays size={16} className="text-[#FF7400]" />
+                  <CalendarDays size={16} className="text-brand-orange" />
                   {fmtDate(upcoming.date)}{upcoming.dateTo && upcoming.dateTo !== upcoming.date ? ` – ${fmtDate(upcoming.dateTo)}` : ""}
                 </span>
-                <span className="inline-flex items-center gap-1.5"><MapPin size={16} className="text-[#FF7400]" />{upcoming.location}</span>
+                <span className="inline-flex items-center gap-1.5"><MapPin size={16} className="text-brand-orange" />{upcoming.location}</span>
               </div>
               {upcoming.nextMatch && (
                 <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 bg-slate-50 rounded-lg px-3 py-2 w-fit">
-                  <Swords size={15} className="text-[#FF7400]" />
+                  <Swords size={15} className="text-brand-orange" />
                   Round {upcoming.nextMatch.round}
                   {upcoming.nextMatch.matNumber ? ` · Mat ${upcoming.nextMatch.matNumber}` : ""}
                   {upcoming.nextMatch.matchNumber ? ` · Match ${upcoming.nextMatch.matchNumber}` : ""}
@@ -463,7 +463,7 @@ export default function PlayerDashboard() {
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold ${STATUS_PILL[upcoming.status].className}`}>
                   {STATUS_ICON[upcoming.status]} {STATUS_PILL[upcoming.status].label}
                 </span>
-                <Link href="/dashboard/player/tournaments" className="px-4 py-2 rounded-lg border border-orange-200 text-[#FF7400] text-sm font-bold hover:bg-orange-50">
+                <Link href="/dashboard/player/tournaments" className="px-4 py-2 rounded-lg border border-orange-200 text-brand-orange text-sm font-bold hover:bg-orange-50">
                   View Details
                 </Link>
               </div>
@@ -472,7 +472,7 @@ export default function PlayerDashboard() {
             <div className="flex flex-col items-center justify-center flex-1 text-center gap-3 py-6">
               <CalendarDays size={32} className="text-slate-300" />
               <p className="text-sm text-slate-500">You are not registered for any upcoming tournament.</p>
-              <Link href="/dashboard/player/tournaments" className="px-4 py-2 rounded-lg border border-orange-200 text-[#FF7400] text-sm font-bold hover:bg-orange-50">
+              <Link href="/dashboard/player/tournaments" className="px-4 py-2 rounded-lg border border-orange-200 text-brand-orange text-sm font-bold hover:bg-orange-50">
                 Browse Tournaments
               </Link>
             </div>
@@ -493,7 +493,7 @@ export default function PlayerDashboard() {
               </div>
               <div className="overflow-y-auto">
                 {!history ? (
-                  <div className="py-12 flex justify-center"><Loader2 className="w-7 h-7 text-[#FF7400] animate-spin" /></div>
+                  <div className="py-12 flex justify-center"><Loader2 className="w-7 h-7 text-brand-orange animate-spin" /></div>
                 ) : history.length === 0 ? (
                   <p className="py-12 text-center text-sm text-slate-400">No points yet this season.</p>
                 ) : (
@@ -510,7 +510,7 @@ export default function PlayerDashboard() {
                           </p>
                           {e.source !== "PLACEMENT" && e.reason && <p className="text-xs text-amber-600 mt-0.5">{e.reason}</p>}
                         </div>
-                        <span className="font-black text-[#FF7400] tabular-nums">+{e.points}</span>
+                        <span className="font-black text-brand-orange tabular-nums">+{e.points}</span>
                       </li>
                     ))}
                   </ul>
@@ -538,13 +538,13 @@ export default function PlayerDashboard() {
                     <span className="text-xs font-semibold text-slate-500">{f.label}</span>
                     <input type={f.type || "text"} value={form[f.key] ?? ""} readOnly={f.readOnly}
                       onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
-                      className={`mt-1 w-full px-3 py-2.5 border rounded-lg text-sm font-medium focus:outline-none ${f.readOnly ? "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed" : "bg-white border-slate-200 text-slate-700 focus:border-[#FF7400]"}`} />
+                      className={`mt-1 w-full px-3 py-2.5 border rounded-lg text-sm font-medium focus:outline-none ${f.readOnly ? "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed" : "bg-white border-slate-200 text-slate-700 focus:border-brand-orange"}`} />
                   </label>
                 ))}
               </div>
               <div className="flex justify-end gap-3 p-5 border-t border-slate-100">
                 <button onClick={() => setEditOpen(false)} disabled={saving} className="px-5 py-2.5 border border-slate-200 rounded-lg font-bold text-slate-600 hover:bg-slate-50">Cancel</button>
-                <button onClick={saveProfile} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF7400] text-white rounded-lg font-bold hover:bg-[#E56900] disabled:opacity-60">
+                <button onClick={saveProfile} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-orange text-white rounded-lg font-bold hover:bg-brand-orange-dark disabled:opacity-60">
                   {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save Changes
                 </button>
               </div>
@@ -558,7 +558,7 @@ export default function PlayerDashboard() {
 
 const TONES = {
   emerald: "bg-emerald-50 text-emerald-600",
-  orange: "bg-orange-50 text-[#FF7400]",
+  orange: "bg-orange-50 text-brand-orange",
   red: "bg-red-50 text-red-600",
 };
 

@@ -27,7 +27,7 @@ const MemberCard: React.FC<MemberCardProps> = ({
     <div className="group flex flex-col h-full  rounded-[2rem] overflow-hidden shadow-lg border border-orange-100/50">
       {/* Image Section - Back to full width tall aspect */}
       <div className="relative aspect-[4/5] w-full p-1.5 overflow-hidden">
-        <div className="relative w-full h-full rounded-[1.8rem] overflow-hidden border border-[#FF7400]">
+        <div className="relative w-full h-full rounded-[1.8rem] overflow-hidden border border-brand-orange">
           <Image 
             src={image} 
             alt={name}
@@ -39,7 +39,7 @@ const MemberCard: React.FC<MemberCardProps> = ({
 
       {/* Content Section - With vibrant gradient background */}
       <div className="p-6 pt-8 flex flex-col items-center text-center bg-gradient-to-b from-[#FFD8B1] via-[#FFF5EC] flex-grow">
-        <h3 className="text-[20px] font-black text-[#FF7400] leading-tight mb-1 uppercase tracking-tight">
+        <h3 className="text-[20px] font-black text-brand-orange leading-tight mb-1 uppercase tracking-tight">
           {name}
         </h3>
         <p className="text-[12px] font-bold text-slate-800 uppercase tracking-[0.2em] mb-6">

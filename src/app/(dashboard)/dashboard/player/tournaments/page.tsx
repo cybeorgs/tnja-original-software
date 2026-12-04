@@ -406,8 +406,8 @@ export default function PlayerTournamentsPage() {
             onClick={() => { setActiveTab(tab.key); setSearchQuery(""); }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
               activeTab === tab.key
-                ? "bg-[#FF7400] text-white shadow-md shadow-[#FF7400]/30"
-                : "bg-white border border-slate-200 text-slate-600 hover:border-[#FF7400]/40 hover:text-[#FF7400]"
+                ? "bg-brand-orange text-white shadow-md shadow-brand-orange/30"
+                : "bg-white border border-slate-200 text-slate-600 hover:border-brand-orange/40 hover:text-brand-orange"
             }`}
           >
             {tab.icon}
@@ -429,14 +429,14 @@ export default function PlayerTournamentsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search tournaments..."
-          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
         />
       </div>
 
       {/* Tournament Cards */}
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+          <Loader2 size={40} className="animate-spin text-brand-orange" />
         </div>
       ) : currentList.length === 0 ? (
         <div className="text-center py-20 bg-white border border-slate-200 rounded-3xl">
@@ -468,7 +468,7 @@ export default function PlayerTournamentsPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   whileHover={{ y: -4 }}
-                  className="bg-white rounded-[2px] border border-slate-200 shadow-sm overflow-hidden flex flex-col group"
+                  className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col group"
                 >
                   {/* Card Top Banner */}
                   <div
@@ -479,7 +479,7 @@ export default function PlayerTournamentsPage() {
                         ? "bg-gradient-to-br from-emerald-400/20 to-emerald-100"
                         : tournament.level === "DISTRICT"
                         ? "bg-gradient-to-br from-blue-400/20 to-blue-100"
-                        : "bg-gradient-to-br from-[#FF7400]/15 to-amber-100"
+                        : "bg-gradient-to-br from-brand-orange/15 to-amber-100"
                     }`}
                   >
                     <Trophy size={40} className="text-current opacity-20" />
@@ -515,24 +515,24 @@ export default function PlayerTournamentsPage() {
 
                     <div className="space-y-2 mb-4 text-sm text-slate-500">
                       <div className="flex items-center gap-2">
-                        <Clock size={14} className="text-[#FF7400]" />
+                        <Clock size={14} className="text-brand-orange" />
                         {new Date(tournament.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                         {tournament.dateTo &&
                           ` – ${new Date(tournament.dateTo).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`}
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin size={14} className="text-[#FF7400]" />
+                        <MapPin size={14} className="text-brand-orange" />
                         {tournament.location}
                         <MapLink href={tournament.mapLink} className="ml-1" />
                       </div>
                       {!isClubTab && tournament.club?.district?.name && (
                         <div className="flex items-center gap-2">
-                          <Flag size={14} className="text-[#FF7400]" />
+                          <Flag size={14} className="text-brand-orange" />
                           {tournament.club.district.name} District
                         </div>
                       )}
                       <div className="flex items-center gap-2">
-                        <IndianRupee size={14} className="text-[#FF7400]" />
+                        <IndianRupee size={14} className="text-brand-orange" />
                         Entry Fee:{" "}
                         <span className="font-bold text-slate-700">
                           {tournament.entryFee === 0 ? "Free" : `₹${tournament.entryFee}`}
@@ -542,7 +542,7 @@ export default function PlayerTournamentsPage() {
                         )}
                       </div>
                       <div className="flex items-center gap-2">
-                        <Users size={14} className="text-[#FF7400]" />
+                        <Users size={14} className="text-brand-orange" />
                         Registration {tournament.registrationClosed ? "Closed" : "Open"} ({tournament.registrationCount ?? 0} Players)
                       </div>
                       <div className="flex gap-2 flex-wrap mt-1">
@@ -651,7 +651,7 @@ export default function PlayerTournamentsPage() {
                                 });
                               }}
                               disabled={isPayingThis}
-                              className="w-full py-3 bg-[#FF7400] text-white text-sm font-bold rounded-xl shadow-md shadow-[#FF7400]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
+                              className="w-full py-3 bg-brand-orange text-white text-sm font-bold rounded-xl shadow-md shadow-brand-orange/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 flex items-center justify-center gap-2"
                             >
                               {isPayingThis ? (
                                 <><Loader2 size={16} className="animate-spin" /> Processing...</>
@@ -744,7 +744,7 @@ export default function PlayerTournamentsPage() {
                     value={physicalDetails.height}
                     onChange={(e) => setPhysicalDetails({ ...physicalDetails, height: e.target.value.replace(/\D/g, '') })}
                     placeholder="e.g. 175"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                   />
                 </div>
                 <div>
@@ -758,7 +758,7 @@ export default function PlayerTournamentsPage() {
                     value={physicalDetails.weight}
                     onChange={(e) => setPhysicalDetails({ ...physicalDetails, weight: e.target.value.replace(/[^0-9.]/g, '') })}
                     placeholder="e.g. 68"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7400]/50 transition-all"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                   />
                 </div>
               </div>
@@ -776,7 +776,7 @@ export default function PlayerTournamentsPage() {
                 <button
                   onClick={() => handleRegister(registerModal)}
                   disabled={paying === registerModal.id || !physicalDetails.height || !physicalDetails.weight || !physicalDetails.category}
-                  className="flex-1 py-3 bg-[#FF7400] hover:bg-[#e66a00] text-white font-bold rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1 py-3 bg-brand-orange hover:bg-brand-orange-dark text-white font-bold rounded-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {paying === registerModal.id ? <Loader2 size={16} className="animate-spin" /> : "Proceed"}
                 </button>
@@ -808,7 +808,7 @@ export default function PlayerTournamentsPage() {
 
               {bracketModal.loading ? (
                 <div className="py-20 flex justify-center">
-                  <Loader2 size={40} className="animate-spin text-[#FF7400]" />
+                  <Loader2 size={40} className="animate-spin text-brand-orange" />
                 </div>
               ) : bracketModal.rounds.length === 0 ? (
                 <div className="py-20 text-center text-slate-400 font-semibold bg-slate-50 rounded-2xl border border-slate-100">

@@ -212,7 +212,7 @@ export default function MatchHistoryPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <Loader2 className="w-10 h-10 text-[#FF7400] animate-spin" />
+        <Loader2 className="w-10 h-10 text-brand-orange animate-spin" />
         <p className="text-slate-500 font-medium">Loading match history...</p>
       </div>
     );
@@ -226,7 +226,7 @@ export default function MatchHistoryPage() {
         </div>
         <h2 className="text-xl font-bold text-slate-800">Unable to load history</h2>
         <p className="text-slate-500">{error}</p>
-        <button onClick={() => window.location.reload()} className="mt-2 px-6 py-2 bg-[#FF7400] text-white rounded-full font-bold">
+        <button onClick={() => window.location.reload()} className="mt-2 px-6 py-2 bg-brand-orange text-white rounded-full font-bold">
           Try Again
         </button>
       </div>
@@ -277,7 +277,7 @@ export default function MatchHistoryPage() {
             placeholder="Search tournament or opponent..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange/30 transition-all"
           />
         </div>
 
@@ -285,7 +285,7 @@ export default function MatchHistoryPage() {
           <select 
             value={filterLevel} 
             onChange={(e) => setFilterLevel(e.target.value)}
-            className="flex-1 md:flex-none px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30"
+            className="flex-1 md:flex-none px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-orange/30"
           >
             <option value="ALL">All Levels</option>
             <option value="CLUB">Club</option>
@@ -298,7 +298,7 @@ export default function MatchHistoryPage() {
           <select 
             value={filterResult} 
             onChange={(e) => setFilterResult(e.target.value)}
-            className="flex-1 md:flex-none px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30"
+            className="flex-1 md:flex-none px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-orange/30"
           >
             <option value="ALL">All Results</option>
             <option value="WIN">Wins</option>
@@ -310,7 +310,7 @@ export default function MatchHistoryPage() {
             <select 
               value={filterYear} 
               onChange={(e) => setFilterYear(e.target.value)}
-              className="flex-1 md:flex-none px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#FF7400]/30"
+              className="flex-1 md:flex-none px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-orange/30"
             >
               <option value="ALL">All Years</option>
               {availableYears.map(year => <option key={year} value={year}>{year}</option>)}
@@ -358,8 +358,8 @@ export default function MatchHistoryPage() {
                     <h4 className="font-bold text-slate-800 text-lg leading-tight">{match.tournamentName}</h4>
                     
                     <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500">
-                      <span className="flex items-center gap-1.5"><Calendar size={14} className="text-[#FF7400]"/> {new Date(match.tournamentDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
-                      <span className="flex items-center gap-1.5"><MapPin size={14} className="text-[#FF7400]" /> {match.tournamentLocation}</span>
+                      <span className="flex items-center gap-1.5"><Calendar size={14} className="text-brand-orange"/> {new Date(match.tournamentDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+                      <span className="flex items-center gap-1.5"><MapPin size={14} className="text-brand-orange" /> {match.tournamentLocation}</span>
                       <span className="flex items-center gap-1.5 text-blue-600 bg-blue-50 px-2 py-0.5 rounded-sm border border-blue-100 font-bold"><Hash size={14} /> Round {match.roundNum}</span>
                     </div>
                   </div>
@@ -384,7 +384,7 @@ export default function MatchHistoryPage() {
                           match.nextMatchInfo
                         );
                       }}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-50 border border-slate-200 hover:bg-[#FF7400] hover:border-[#FF7400] text-slate-600 hover:text-white rounded-xl text-xs font-bold transition-all w-full lg:w-fit"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-50 border border-slate-200 hover:bg-brand-orange hover:border-brand-orange text-slate-600 hover:text-white rounded-xl text-xs font-bold transition-all w-full lg:w-fit"
                     >
                       <Download size={15} /> Download Match Report
                     </button>

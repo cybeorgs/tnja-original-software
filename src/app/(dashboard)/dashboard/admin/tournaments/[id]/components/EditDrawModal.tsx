@@ -78,11 +78,11 @@ export function EditDrawModal({
   };
 
   return createPortal(
-    <div className="tnja-dashboard fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="edit-draw-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-3xl bg-white rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2.5 bg-orange-100 text-[#FF7400] rounded-xl"><Pencil size={18} /></div>
+            <div className="p-2.5 bg-orange-100 text-brand-orange rounded-xl"><Pencil size={18} /></div>
             <div className="min-w-0">
               <h3 id="edit-draw-title" className="text-lg font-black text-slate-800">Edit draw</h3>
               <p className="text-xs font-semibold text-slate-500 truncate">{title} · {players.length} players · {slots.length / 2} first-round matches{byes ? ` · ${byes} BYE${byes === 1 ? "" : "s"}` : ""}</p>
@@ -117,7 +117,7 @@ export function EditDrawModal({
                         value={id ?? ""}
                         onChange={(e) => place(m * 2 + side, e.target.value || null)}
                         aria-label={`Match ${m + 1} player ${side === 0 ? "A" : "B"}`}
-                        className={`w-full px-2.5 py-1.5 rounded-lg border text-sm font-semibold focus:outline-none focus:border-[#FF7400] ${id === null ? "border-dashed border-slate-300 text-slate-400 bg-slate-50" : "border-slate-200 text-slate-800 bg-white"}`}
+                        className={`w-full px-2.5 py-1.5 rounded-lg border text-sm font-semibold focus:outline-none focus:border-brand-orange ${id === null ? "border-dashed border-slate-300 text-slate-400 bg-slate-50" : "border-slate-200 text-slate-800 bg-white"}`}
                       >
                         {byes > 0 && <option value="">BYE</option>}
                         {players.map((p) => (
@@ -137,7 +137,7 @@ export function EditDrawModal({
 
         <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
           <button onClick={onClose} disabled={saving} className="px-5 py-2.5 rounded-xl font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100">Cancel</button>
-          <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-white bg-[#FF7400] hover:bg-orange-600 disabled:opacity-50">
+          <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-white bg-brand-orange hover:bg-orange-600 disabled:opacity-50">
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Save draw
           </button>
         </div>

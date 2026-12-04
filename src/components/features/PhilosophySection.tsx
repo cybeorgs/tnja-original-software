@@ -23,7 +23,7 @@ const PhilosophySection = () => {
   ];
 
   return (
-    <section className="w-full bg-[#fafafa] pt-16 md:pt-0 pb-16 overflow-hidden">
+    <section className="w-full bg-slate-50 pt-16 md:pt-0 pb-16 overflow-hidden">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -39,15 +39,15 @@ const PhilosophySection = () => {
         >
           <div className="flex-1 flex flex-col items-center gap-3">
             <span className="text-center w-full leading-normal">The Legacy of<br />Tamil Valor!</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF7400] shrink-0" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
           </div>
           <div className="flex-1 flex flex-col items-center gap-3">
             <span className="text-center w-full leading-normal">The Way of<br />Discipline!</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF7400] shrink-0" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
           </div>
           <div className="flex-1 flex flex-col items-center gap-3">
             <span className="text-center w-full leading-normal">The Philosophy<br />of Judo!</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF7400] shrink-0" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
           </div>
         </motion.div>
 

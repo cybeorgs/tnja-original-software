@@ -6,21 +6,16 @@ import Button from '@/components/common/Button';
 import { Search, Upload, Check, Asterisk } from 'lucide-react';
 import { ClubRegistrationData } from '@/types/registration';
 import FileUpload from '@/components/common/FileUpload';
+import FormSectionHeader from './FormSectionHeader';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
-
-const SectionHeader = ({ title }: { title: string }) => (
-  <div className="bg-[#F8F9FA] border border-[#E9ECEF] py-4 px-6 mb-8 rounded-sm">
-    <h2 className="text-lg font-bold text-[#2B1300] tracking-tight">{title}</h2>
-  </div>
-);
 
 const InputField = ({ label, name, placeholder, required = false, type = "text", icon: Icon, value, onChange, maxLength, listOptions }: any) => {
   const listId = listOptions ? `${name}-list` : undefined;
   return (
     <div className="flex flex-col gap-2 w-full">
-      <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+      <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
         {label} {required && <RequiredSymbol />}
       </label>
       <div className="relative">
@@ -34,10 +29,10 @@ const InputField = ({ label, name, placeholder, required = false, type = "text",
           onBlur={onChange}
           maxLength={maxLength}
           list={listId}
-          className={`w-full ${Icon ? 'pl-10' : 'px-4'} py-3 bg-white border border-[#DEE2E6] rounded text-sm text-gray-900 focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all placeholder:text-gray-400`}
+          className={`w-full ${Icon ? 'pl-10' : 'px-4'} py-3 bg-white border border-slate-300 rounded text-[20px] text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all placeholder:text-gray-400`}
         />
         {Icon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-orange">
             <Icon size={18} />
           </div>
         )}
@@ -57,14 +52,14 @@ const InputField = ({ label, name, placeholder, required = false, type = "text",
 
 const SelectField = ({ label, name, options, required = false, value, onChange }: any) => (
   <div className="flex flex-col gap-2 w-full">
-    <label className="text-xs font-bold text-gray-800 flex items-center gap-1">
+    <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
       {label} {required && <RequiredSymbol />}
     </label>
     <select
       name={name}
       value={value}
       onChange={onChange}
-      className="w-full px-4 py-3 bg-white border border-[#DEE2E6] rounded text-sm focus:outline-none focus:border-[#FF7400] focus:ring-1 focus:ring-[#FF7400]/20 transition-all text-gray-700"
+      className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all text-gray-700"
     >
       <option value="">Select</option>
       {options.map((opt: any) => (
@@ -303,20 +298,20 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
 
   if (success) {
     return (
-      <div className="max-w-[800px] mx-auto p-12 text-center bg-white border border-[#DEE2E6] rounded-sm shadow-xl">
+      <div className="max-w-[800px] mx-auto p-12 text-center bg-white border border-slate-200 rounded-2xl shadow-xl">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <Check className="text-green-600" size={40} />
         </div>
         <h2 className="text-3xl font-bold text-gray-900 mb-4">{isResubmit ? "Resubmission Successful!" : "Registration Submitted!"}</h2>
         <p className="text-gray-600 mb-8">Your club application has been submitted and is currently <strong>awaiting admin approval</strong>.</p>
         
-        <div className="bg-[#F8F9FA] p-6 rounded-lg mb-8 border border-[#E9ECEF]">
+        <div className="bg-slate-50 p-6 rounded-lg mb-8 border border-slate-200">
           <p className="text-sm text-gray-500 uppercase font-bold tracking-wider mb-2">Your Temporary Club ID</p>
-          <p className="text-4xl font-mono font-bold text-[#FF7400]">{success.tempId || 'PENDING'}</p>
+          <p className="text-4xl font-mono font-bold text-brand-orange">{success.tempId || 'PENDING'}</p>
         </div>
 
         <div className="text-left space-y-4 bg-orange-50/50 p-6 rounded-lg border border-orange-100 mb-8">
-          <h4 className="font-bold text-[#FF7400]">Next Steps:</h4>
+          <h4 className="font-bold text-brand-orange">Next Steps:</h4>
           <ul className="text-sm text-gray-700 space-y-2 list-disc pl-5">
             <li><strong>Admin Review:</strong> Our team will review your club application details.</li>
             <li><strong>Payment Email:</strong> Once approved, a **payment link/method** will be sent to your registered email address.</li>
@@ -347,17 +342,17 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto py-6 px-6">
+    <div className="max-w-[1000px] mx-auto px-4">
       <form onSubmit={handleSubmit}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="space-y-12"
+          className="space-y-8 [counter-reset:step]"
         >
           {/* Residing Location  */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Residing Location " />
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Residing Location " />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8 pt-2">
               <SelectField 
                 label="Select Your District" 
@@ -379,8 +374,8 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </section>
 
           {/* Club Information Details */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Club Information Details" />
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Club Information Details" />
             <div className="flex flex-col lg:flex-row gap-10 p-8 pt-2">
               <div className="flex-grow space-y-8">
                 <InputField 
@@ -436,9 +431,9 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </section>
 
           {/* Address Information */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Permanent Address Information" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Permanent Address Information" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <InputField 
                   label="Address Line 1" 
@@ -475,9 +470,9 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </section>
 
           {/* Club President Information Details */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Club President Information Details" />
-            <div className="p-8 pt-2 max-w-lg">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Club President Information Details" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 max-w-lg">
               <InputField 
                 label="Select Your Club President" 
                 name="president" 
@@ -495,9 +490,9 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </section>
 
           {/* Club Secretary Information Details */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Club Secretary Information Details" />
-            <div className="p-8 pt-2 max-w-lg">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Club Secretary Information Details" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 max-w-lg">
               <InputField 
                 label="Select Your Club Secretary" 
                 name="secretary" 
@@ -515,9 +510,9 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </section>
 
           {/* Club Coach Information Details */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Club Coach Information Details" />
-            <div className="p-8 pt-2 max-w-lg">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Club Coach Information Details" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 max-w-lg">
               <InputField 
                 label="Select Your Coach" 
                 name="coach" 
@@ -532,9 +527,9 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </section>
 
           {/* Player Information */}
-          <section className="bg-white border border-[#DEE2E6] rounded-sm overflow-hidden shadow-sm">
-            <SectionHeader title="Player Information" />
-            <div className="p-8 pt-2 space-y-8">
+          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+            <FormSectionHeader title="Player Information" />
+            <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <InputField 
                 label="No Of Players" 
                 name="noOfStudents" 
@@ -631,7 +626,7 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
           </AnimatePresence>
 
           {/* Footer Actions */}
-          <div className="p-4 space-y-8">
+          <div className="bg-white border border-orange-200 rounded-2xl shadow-sm p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div className="flex items-center gap-3">
               <div className="relative flex items-center cursor-pointer">
                 <input 
@@ -640,14 +635,14 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
                   name="agreedToTerms"
                   checked={formData.agreedToTerms}
                   onChange={handleInputChange}
-                  className="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#DEE2E6] bg-white transition-all checked:bg-[#FF7400] checked:border-[#FF7400]"
+                  className="peer h-5 w-5 cursor-pointer appearance-none rounded border border-slate-400 bg-white transition-all checked:bg-brand-orange checked:border-brand-orange"
                 />
                 <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
                   <Check size={14} strokeWidth={4} />
                 </span>
               </div>
-              <label htmlFor="agreedToTerms" className="text-[13px] text-gray-700 font-medium">
-                I agree to the <span className="text-[#FF7400] hover:underline cursor-pointer">Terms and Privacy policy</span>
+              <label htmlFor="agreedToTerms" className="text-sm text-slate-700 font-medium">
+                I agree to the <span className="text-brand-orange hover:underline cursor-pointer">Terms and Privacy policy</span>
               </label>
             </div>
             
@@ -655,10 +650,10 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
               type="submit"
               variant="primary"
               size="lg"
-              className="w-44 shadow-lg"
+              className="w-full sm:w-60"
               disabled={loading}
             >
-              {loading ? (isResubmit ? "Submitting..." : "Submitting...") : (isResubmit ? "Resubmit Application" : "Submit")}
+              {loading ? (isResubmit ? "Submitting..." : "Submitting...") : (isResubmit ? "Resubmit Application" : "Submit registration")}
             </Button>
           </div>
         </motion.div>

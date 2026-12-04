@@ -25,7 +25,7 @@ export default function OnboardingShell({ step, showSteps = true, children }: {
           <Image src={TNJA_LOGO} alt="TNJA" width={TNJA_LOGO_WIDTH} height={TNJA_LOGO_HEIGHT} className="h-10 w-auto shrink-0" priority />
           <div className="leading-tight min-w-0">
             <p className="text-xs sm:text-sm font-black text-slate-900 truncate">TAMIL NADU JUDO</p>
-            <p className="text-[10px] sm:text-xs font-bold text-[#FF7400] truncate">ASSOCIATION 329/2017</p>
+            <p className="text-[10px] sm:text-xs font-bold text-brand-orange truncate">ASSOCIATION 329/2017</p>
           </div>
         </div>
         <button onClick={logoutToLogin}
@@ -41,8 +41,8 @@ export default function OnboardingShell({ step, showSteps = true, children }: {
             const current = i === step;
             return (
               <li key={label} className="flex items-center gap-2 sm:gap-3" aria-current={current ? "step" : undefined}>
-                {i > 0 && <span className={`h-px w-6 sm:w-12 ${done || current ? "bg-[#FF7400]" : "bg-slate-300"}`} />}
-                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${done ? "bg-emerald-500 text-white" : current ? "bg-[#FF7400] text-white" : "bg-slate-200 text-slate-500"}`}>
+                {i > 0 && <span className={`h-px w-6 sm:w-12 ${done || current ? "bg-brand-orange" : "bg-slate-300"}`} />}
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${done ? "bg-emerald-500 text-white" : current ? "bg-brand-orange text-white" : "bg-slate-200 text-slate-500"}`}>
                   {done ? <Check size={14} strokeWidth={3} /> : i + 1}
                 </span>
                 <span className={`hidden sm:inline text-sm font-bold ${current ? "text-slate-900" : "text-slate-400"}`}>{label}</span>

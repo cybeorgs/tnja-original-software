@@ -75,7 +75,7 @@ export default function VisionMission() {
               />
             </div>
             <div className="mb-12 text-center md:text-left">
-              <p className="text-[#FF7400] font-extrabold text-2xl md:text-3xl leading-tight">
+              <p className="text-brand-orange font-extrabold text-2xl md:text-3xl leading-tight">
                 Parth Jindal
               </p>
               <p className="text-black font-bold text-sm md:text-lg">
@@ -92,7 +92,7 @@ export default function VisionMission() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative z-20 bg-gradient-to-br from-[#FFFAF5] to-[#FFF0E5] border border-[#FFD0A8] rounded-2xl p-6 md:p-10 shadow-[0_8px_30px_rgba(255,116,0,0.1)] w-full max-w-[95%]"
           >
-            <h2 className="text-[#FF7400] text-lg md:text-xl font-bold mb-4">
+            <h2 className="text-brand-orange text-lg md:text-xl font-bold mb-4">
               President's Message
             </h2>
             <div className="text-gray-700 text-xs md:text-sm leading-relaxed whitespace-pre-line font-medium text-justify">
@@ -135,7 +135,7 @@ export default function VisionMission() {
             className="flex flex-col-reverse md:flex-row items-start md:items-end gap-6 relative z-10 mb-[-3rem] md:mr-4"
           >
             <div className="mb-12 text-left md:text-right">
-              <p className="text-[#FF7400] font-extrabold text-2xl md:text-3xl leading-tight">
+              <p className="text-brand-orange font-extrabold text-2xl md:text-3xl leading-tight">
                 R. Vijaya Mohana Murali
               </p>
               <p className="text-black font-bold text-sm md:text-lg">
@@ -160,7 +160,7 @@ export default function VisionMission() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative z-20 bg-gradient-to-br from-[#FFFAF5] to-[#FFF0E5] border border-[#FFD0A8] rounded-2xl p-6 md:p-10 shadow-[0_8px_30px_rgba(255,116,0,0.1)] w-full max-w-[95%]"
           >
-            <h2 className="text-[#FF7400] text-lg md:text-xl font-bold mb-4">
+            <h2 className="text-brand-orange text-lg md:text-xl font-bold mb-4">
               CEO's Message
             </h2>
             <div className="text-gray-700 text-xs md:text-sm leading-relaxed whitespace-pre-line font-medium text-justify">

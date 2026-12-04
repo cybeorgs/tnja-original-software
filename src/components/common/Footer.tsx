@@ -36,7 +36,7 @@ const Footer = () => {
 
   return (
     <footer className="w-full bg-[#030712] border-t border-neutral-900 text-neutral-300">
-      <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-[#FF7400] to-transparent opacity-70" />
+      <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-brand-orange to-transparent opacity-70" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -61,7 +61,7 @@ const Footer = () => {
             </div>
             <div>
               <h2 className="font-bold text-lg md:text-xl tracking-wide text-white leading-tight">Tamil Nadu Judo</h2>
-              <p className="text-[#FF7400] font-semibold text-sm tracking-wider mt-1">Association · Reg. 329/2017</p>
+              <p className="text-brand-orange font-semibold text-sm tracking-wider mt-1">Association · Reg. 329/2017</p>
             </div>
           </div>
 
@@ -75,7 +75,7 @@ const Footer = () => {
                 key={label}
                 href="#"
                 aria-label={label}
-                className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:bg-[#FF7400] hover:border-[#FF7400] hover:text-white transition-colors duration-300"
+                className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:bg-brand-orange hover:border-brand-orange hover:text-white transition-colors duration-300"
               >
                 <Icon size={14} />
               </a>
@@ -89,7 +89,7 @@ const Footer = () => {
           <ul className="flex flex-col gap-3">
             {QUICK_LINKS.map(({ label, href }) => (
               <li key={label}>
-                <Link href={href} className="text-sm text-neutral-400 hover:text-[#FF7400] transition-colors">
+                <Link href={href} className="text-sm text-neutral-400 hover:text-brand-orange transition-colors">
                   {label}
                 </Link>
               </li>
@@ -110,18 +110,18 @@ const Footer = () => {
           <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-5">Contact</h3>
           <ul className="flex flex-col gap-4 text-sm">
             <li className="flex items-start gap-3">
-              <MapPin className="w-4 h-4 text-[#FF7400] mt-0.5 shrink-0" />
+              <MapPin className="w-4 h-4 text-brand-orange mt-0.5 shrink-0" />
               <span className="text-neutral-400 leading-relaxed">
                 12/1, Ground floor, 1st Cross St, Jeth Nagar, RA Puram, Chennai - 600028
               </span>
             </li>
             <li className="flex items-center gap-3">
-              <Phone className="w-4 h-4 text-[#FF7400] shrink-0" />
-              <a href="tel:9003713500" className="text-neutral-400 hover:text-[#FF7400] transition-colors">9003713500</a>
+              <Phone className="w-4 h-4 text-brand-orange shrink-0" />
+              <a href="tel:9003713500" className="text-neutral-400 hover:text-brand-orange transition-colors">9003713500</a>
             </li>
             <li className="flex items-center gap-3">
-              <Mail className="w-4 h-4 text-[#FF7400] shrink-0" />
-              <a href="mailto:tnja.adoffice@gmail.com" className="text-neutral-400 hover:text-[#FF7400] transition-colors break-all">
+              <Mail className="w-4 h-4 text-brand-orange shrink-0" />
+              <a href="mailto:tnja.adoffice@gmail.com" className="text-neutral-400 hover:text-brand-orange transition-colors break-all">
                 tnja.adoffice@gmail.com
               </a>
             </li>
@@ -135,8 +135,8 @@ const Footer = () => {
           <p>© {new Date().getFullYear()} Tamil Nadu Judo Association. All rights reserved.</p>
 
           <div className="flex items-center gap-5">
-            <Link href="#" className="hover:text-[#FF7400] transition-colors">Terms of Service</Link>
-            <Link href="#" className="hover:text-[#FF7400] transition-colors">Privacy Policy</Link>
+            <Link href="#" className="hover:text-brand-orange transition-colors">Terms of Service</Link>
+            <Link href="#" className="hover:text-brand-orange transition-colors">Privacy Policy</Link>
           </div>
 
           <div className="flex items-center gap-3">
