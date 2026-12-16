@@ -15,6 +15,7 @@ import { PLAYER_PRACTICE, PLAYER_ACHIEVEMENTS, PLAYER_EMERGENCY, ROOT_COACH_CONT
 import SearchSelect from './SearchSelect';
 import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
+import { ResidentialAddressSection, RepresentingField, followHomeDistrict, representingProblem, useResidence } from './AddressAndRepresenting';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
 
@@ -266,12 +267,7 @@ const PlayerRegistrationForm = () => {
   const [extras, setExtras] = useState<Extras>({});
   const setExtra = (key: string, value: ExtraValue) => setExtras(prev => ({ ...prev, [key]: value }));
   const [declared, setDeclared] = useState(false);
-  const [livesAtPermanentAddress, setLivesAtPermanentAddress] = useState(true);
-  const [residence, setResidence] = useState({ address: "", city: "", state: "Tamil Nadu", pincode: "" });
-  const setResidenceField = (key: keyof typeof residence) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = key === "pincode" ? e.target.value.replace(/\D/g, "").slice(0, 6) : e.target.value;
-    setResidence(prev => ({ ...prev, [key]: value }));
-  };
+  const residence = useResidence();
   // District of the permanent (Aadhaar) pincode, to spot players representing another district
   const [nativeDistrict, setNativeDistrict] = useState<{ pincode: string, id: string, name: string } | null>(null);
 
@@ -343,7 +339,7 @@ const PlayerRegistrationForm = () => {
       talukId: preselectTaluk?.id ?? '',
       taluk: preselectTaluk?.name ?? '',
       // Representing district starts as the residing district until the player picks another
-      representingDistrictId: !prev.representingDistrictId || prev.representingDistrictId === prev.districtId ? districtId : prev.representingDistrictId,
+      representingDistrictId: followHomeDistrict(prev, districtId),
     }));
     setTaluks([]);
 
@@ -533,24 +529,10 @@ const PlayerRegistrationForm = () => {
       setError("Please select your current coach.");
       return;
     }
-    if (formData.representing === "DISTRICT" && !formData.representingDistrictId) {
-      setError("Please select the district you represent.");
+    const addressProblem = representingProblem(formData) || residence.problem();
+    if (addressProblem) {
+      setError(addressProblem);
       return;
-    }
-    if (formData.representing === "UNIT" && formData.representingUnit.trim().length < 2) {
-      setError("Please enter the unit you represent.");
-      return;
-    }
-
-    if (!livesAtPermanentAddress) {
-      if (!residence.address.trim() || !residence.city.trim() || !residence.state.trim()) {
-        setError("Please enter your full residential address, city and state.");
-        return;
-      }
-      if (!/^[1-9][0-9]{5}$/.test(residence.pincode)) {
-        setError("Please enter a valid 6-digit residential pincode.");
-        return;
-      }
     }
     const shownFields = [...ROOT_COACH_CONTACT, ...(selectedClub ? [] : CLUB_DETAILS), ...(isMinor ? GUARDIAN : [])];
     const wrongMobile = shownFields.find(f => f.type === "tel" && extras[f.key] && !/^[6-9][0-9]{9}$/.test(String(extras[f.key])));
@@ -594,7 +576,7 @@ const PlayerRegistrationForm = () => {
         body: JSON.stringify({
           ...formData,
           belt,
-          residentialAddress: livesAtPermanentAddress ? '' : `${[residence.address, residence.city, residence.state].map(part => part.trim()).join(', ')} - ${residence.pincode}`,
+          residentialAddress: residence.line(),
           extraDetails,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
@@ -890,65 +872,7 @@ const PlayerRegistrationForm = () => {
           </section>
 
           {/* Residential address: confirmed separately from the permanent (Aadhaar) address */}
-          <FormSection title="Residential Address">
-            <fieldset>
-              <legend className="text-[19px] font-semibold text-slate-800 mb-3">Do you live at your permanent address?</legend>
-              <div className="flex gap-6">
-                {[true, false].map(same => (
-                  <label key={String(same)} className="flex items-center gap-2 cursor-pointer text-slate-700">
-                    <input type="radio" name="livesAtPermanentAddress" checked={livesAtPermanentAddress === same}
-                      onChange={() => setLivesAtPermanentAddress(same)} className="accent-brand-orange" /> {same ? "Yes" : "No"}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            {!livesAtPermanentAddress && (
-              <>
-                <InputField
-                  label="Address"
-                  name="residentialAddress"
-                  placeholder="Door No, Street Name"
-                  required
-                  icon={MapPin}
-                  maxLength={180}
-                  value={residence.address}
-                  onChange={setResidenceField("address")}
-                />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <InputField
-                    label="City"
-                    name="residentialCity"
-                    placeholder="Enter City"
-                    required
-                    maxLength={50}
-                    value={residence.city}
-                    onChange={setResidenceField("city")}
-                  />
-                  <InputField
-                    label="State"
-                    name="residentialState"
-                    placeholder="Enter State"
-                    required
-                    maxLength={40}
-                    value={residence.state}
-                    onChange={setResidenceField("state")}
-                  />
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <InputField
-                    label="Pincode"
-                    name="residentialPincode"
-                    placeholder="6 Digit Pincode"
-                    required
-                    maxLength={6}
-                    autoComplete="off"
-                    value={residence.pincode}
-                    onChange={setResidenceField("pincode")}
-                  />
-                </div>
-              </>
-            )}
-          </FormSection>
+          <ResidentialAddressSection residence={residence} />
 
           {/* Financial Info */}
           <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
@@ -1095,43 +1019,12 @@ const PlayerRegistrationForm = () => {
             <FormSectionHeader title="Coach & Representation" />
             <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               {/* Representing: a district or a unit */}
-              <div className="flex flex-col gap-4">
-                <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
-                  Representing <RequiredSymbol />
-                </label>
-                <div className="flex gap-6">
-                  <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
-                    <input type="radio" name="representing" value="DISTRICT" checked={formData.representing === "DISTRICT"}
-                      onChange={() => setFormData(prev => ({ ...prev, representing: "DISTRICT" }))} className="accent-brand-orange" /> District
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
-                    <input type="radio" name="representing" value="UNIT" checked={formData.representing === "UNIT"}
-                      onChange={() => setFormData(prev => ({ ...prev, representing: "UNIT" }))} className="accent-brand-orange" /> Unit
-                  </label>
-                </div>
-                <div className="md:w-1/2">
-                  {formData.representing === "DISTRICT" ? (
-                    <SelectField
-                      label="Representing District"
-                      name="representingDistrictId"
-                      required
-                      options={districts.map(d => ({ label: d.name, value: d.id }))}
-                      value={formData.representingDistrictId}
-                      onChange={handleInputChange}
-                    />
-                  ) : (
-                    <InputField
-                      label="Representing Unit"
-                      name="representingUnit"
-                      required
-                      placeholder="e.g. Police, Railways, a college or department team"
-                      value={formData.representingUnit}
-                      onChange={handleInputChange}
-                    />
-                  )}
-                </div>
-                <p className="text-xs text-gray-500">Who you play for in tournaments. It can differ from the district you live in.</p>
-              </div>
+              <RepresentingField
+                value={formData}
+                onChange={(change) => setFormData(prev => ({ ...prev, ...change }))}
+                districts={districts}
+                hint="Who you play for in tournaments. It can differ from the district you live in."
+              />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Root coach: the first coach, by name (may not be registered) */}

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { eventsHref } from "@/lib/dashboardHref";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Home } from "lucide-react";
@@ -85,6 +86,12 @@ export default function LoginPage() {
       }
       if (data.user.status === "REJECTED" || data.user.status === "REPLAY") {
         router.push("/dashboard/resubmit");
+        return;
+      }
+
+      // Came from an event on the home page
+      if (new URLSearchParams(window.location.search).get("to") === "events") {
+        router.push(eventsHref(data.role));
         return;
       }
 

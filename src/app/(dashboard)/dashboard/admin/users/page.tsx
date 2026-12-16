@@ -42,7 +42,7 @@ interface TNJAUser {
   districtName?: string;
   district?: { name: string };
   assignedDistrict?: { name: string };
-  /** Students: district they represent in tournaments, when not their home district */
+  /** District they represent, when not their home district */
   representingDistrict?: { name: string } | null;
   tempId: string;
   permanentId: string | null;
@@ -1523,7 +1523,7 @@ function ViewDetailsModal({
                 )}
                 {Object.entries(user)
                   .filter(([key]) => ![
-                    "id", "password", "resetPasswordToken", "resetPasswordExpires", "extraDetails",
+                    "id", "password", "resetPasswordToken", "resetPasswordExpires", "representingDistrictId", "extraDetails",
                   ].includes(key))
                   .map(([key, val]) => {
                     if (val === null || val === undefined || val === "") return null;

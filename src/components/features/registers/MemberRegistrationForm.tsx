@@ -10,8 +10,10 @@ import FormSectionHeader from './FormSectionHeader';
 import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
+import { FormSection } from './ExtraFields';
 import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
+import { ResidentialAddressSection, RepresentingField, followHomeDistrict, representingProblem, useResidence } from './AddressAndRepresenting';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
 
@@ -276,6 +278,7 @@ const MemberRegistrationForm = () => {
   const emailOtp = useOtpVerification('email');
   const mobileOtp = useOtpVerification('mobile');
   const mobileOtpRequired = useMobileOtpRequired();
+  const residence = useResidence();
   
   const [districts, setDistricts] = useState<{id: string, name: string}[]>([]);
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
@@ -294,6 +297,10 @@ const MemberRegistrationForm = () => {
     addressLine2: '',
     addressPincode: '',
     city: '',
+    state: 'Tamil Nadu',
+    representing: 'DISTRICT',
+    representingDistrictId: '',
+    representingUnit: '',
     mobileNumber: '',
     alternateMobileNumber: '',
     emergencyMobileNumber: '',
@@ -326,7 +333,13 @@ const MemberRegistrationForm = () => {
 
 
   const selectDistrict = async (districtId: string, preselectTaluk?: { id: string, name: string }) => {
-    setFormData(prev => ({ ...prev, districtId, talukId: preselectTaluk?.id ?? '', taluk: preselectTaluk?.name ?? '' }));
+    setFormData(prev => ({
+      ...prev,
+      districtId,
+      talukId: preselectTaluk?.id ?? '',
+      taluk: preselectTaluk?.name ?? '',
+      representingDistrictId: followHomeDistrict(prev, districtId),
+    }));
     setTaluks([]);
     
     if (districtId) {
@@ -450,6 +463,19 @@ const MemberRegistrationForm = () => {
       setError("The emergency number must be different from your own mobile number.");
       return;
     }
+    if (!formData.addressLine1.trim() || !formData.city.trim() || !formData.state.trim()) {
+      setError("Please enter your full permanent address, city and state.");
+      return;
+    }
+    if (!/^[1-9][0-9]{5}$/.test(formData.addressPincode)) {
+      setError("Please enter a valid 6-digit pincode for your permanent address.");
+      return;
+    }
+    const addressProblem = residence.problem() || representingProblem(formData);
+    if (addressProblem) {
+      setError(addressProblem);
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -466,6 +492,7 @@ const MemberRegistrationForm = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          residentialAddress: residence.line(),
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
           emailVerificationToken: emailOtp.verificationToken,
@@ -478,7 +505,9 @@ const MemberRegistrationForm = () => {
       if (response.ok) {
         setSuccess(result);
       } else {
-        setError(result.error || "Something went wrong");
+        setError(Array.isArray(result.errors)
+          ? result.errors.map((err: any) => `${err.path.join('.')}: ${err.message}`).join(', ')
+          : result.error || "Something went wrong");
       }
     } catch (err) {
       setError("Failed to connect to server");
@@ -728,9 +757,17 @@ const MemberRegistrationForm = () => {
                 <InputField 
                   label="City" 
                   name="city" 
-                  placeholder="Search City" 
+                  placeholder="Enter City" 
                   required 
                   value={formData.city}
+                  onChange={handleInputChange}
+                />
+                <InputField
+                  label="State"
+                  name="state"
+                  placeholder="Enter State"
+                  required
+                  value={formData.state}
                   onChange={handleInputChange}
                 />
                 <InputField 
@@ -746,6 +783,17 @@ const MemberRegistrationForm = () => {
               </div>
             </div>
           </section>
+
+          <ResidentialAddressSection residence={residence} />
+
+          <FormSection title="Representing District / Unit">
+            <RepresentingField
+              value={formData}
+              onChange={(change) => setFormData(prev => ({ ...prev, ...change }))}
+              districts={districts}
+              hint="It can differ from the district you live in."
+            />
+          </FormSection>
 
           {/* Professional Information */}
           <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">

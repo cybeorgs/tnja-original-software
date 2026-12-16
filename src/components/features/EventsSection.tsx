@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Calendar, ChevronRight, MapPin } from 'lucide-react';
+import { dashboardHref, eventsHref } from '@/lib/dashboardHref';
 
 interface UpcomingEvent {
   id: string;
   title: string;
-  description: string;
   date: string;
   endDate: string | null;
   location: string;
-  mapLink: string | null;
   level: string;
   zoneId: string | null;
   isPaid: boolean;
@@ -34,16 +35,20 @@ const eventLevel = ({ level, district, zoneId }: UpcomingEvent) => {
   return level === "NATIONAL" ? "National level" : "State level";
 };
 
+/** An event is joined from the dashboard, so it opens the login page first, or the dashboard for someone logged in. */
 const EventItem = ({ event }: { event: UpcomingEvent }) => {
-  const [open, setOpen] = useState(false);
-  const detailsId = `event-${event.id}`;
+  const router = useRouter();
   return (
     <li>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={detailsId}
-        onClick={() => setOpen(!open)}
+      <Link
+        href="/login?to=events"
+        onClick={(e) => {
+          if (!localStorage.getItem("token")) return;
+          e.preventDefault();
+          const role = localStorage.getItem("userRole");
+          const status = localStorage.getItem("userStatus");
+          router.push(status === "REJECTED" ? dashboardHref(role, status) : eventsHref(role));
+        }}
         className="flex items-center gap-5 w-full px-4 md:px-6 py-4 hover:bg-gray-50 rounded-2xl text-left transition-colors group"
       >
         <span className="w-[60px] h-[60px] rounded-full bg-orange-50 flex items-center justify-center shrink-0">
@@ -52,26 +57,16 @@ const EventItem = ({ event }: { event: UpcomingEvent }) => {
         <span className="flex flex-col flex-1 min-w-0 gap-1">
           <span className="text-gray-500 text-[11px] font-bold uppercase tracking-widest">{eventDates(event)}</span>
           <span className="text-[17px] md:text-[19px] font-bold text-slate-900 break-words">{event.title}</span>
-        </span>
-        <ChevronRight className={`w-5 h-5 shrink-0 text-brand-orange transition-transform ${open ? "rotate-90" : "group-hover:translate-x-1"}`} />
-      </button>
-      {open && (
-        <div id={detailsId} className="px-4 md:px-6 pb-5 md:pl-[104px] space-y-3 text-base text-slate-700">
-          <p className="flex items-start gap-2">
-            <MapPin size={18} className="mt-1 shrink-0 text-brand-orange" />
-            <span className="min-w-0 break-words">
-              {event.location}
-              {event.mapLink && (
-                <> · <a href={event.mapLink} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-orange underline">Map</a></>
-              )}
-            </span>
-          </p>
-          <p className="whitespace-pre-line break-words">{event.description}</p>
-          <p className="text-sm font-semibold text-slate-500">
+          <span className="flex items-start gap-1.5 text-sm text-slate-600">
+            <MapPin size={15} className="mt-0.5 shrink-0 text-brand-orange" />
+            <span className="min-w-0 break-words">{event.location}</span>
+          </span>
+          <span className="text-sm font-semibold text-slate-500">
             {eventLevel(event)} · {event.isPaid && event.entryFee > 0 ? `Entry fee ₹${event.entryFee.toLocaleString("en-IN")}` : "Free entry"}
-          </p>
-        </div>
-      )}
+          </span>
+        </span>
+        <ChevronRight className="w-5 h-5 shrink-0 text-brand-orange transition-transform group-hover:translate-x-1" />
+      </Link>
     </li>
   );
 };

@@ -274,8 +274,10 @@ export default function ProfilePage() {
           </Card>
 
           <Card title="Address" icon={<MapPin size={16} />}>
-            <Field label="Address" value={address} wide />
+            <Field label={isClub ? "Address" : "Permanent address"} value={address} wide />
             <Field label="Pincode" value={pincode} />
+            {!isClub && <Field label="Residential address" value={profile.residentialAddress} emptyText="Same as permanent address" wide />}
+            {!isClub && <Field label="Representing" value={profile.representingUnit || profile.representingDistrict?.name || district} />}
             <Field label="Residential district" value={district} />
             <Field label="Taluk" value={profile.taluk?.name} />
           </Card>

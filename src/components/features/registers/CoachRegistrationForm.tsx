@@ -14,6 +14,7 @@ import { FormSection, ExtraFieldGrid, ExtraTableFields, ExtraDocuments, ConsentC
 import { COACH_APPLICATION, COACH_CERTIFICATION, COACH_EDUCATION, COACH_EXPERIENCE, COACH_ACHIEVEMENTS, COACH_REFERENCES, COACH_ADDITIONAL, COACH_DOCUMENTS, type Extras, type ExtraValue } from './registrationExtras';
 import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
+import { ResidentialAddressSection, RepresentingField, followHomeDistrict, representingProblem, useResidence } from './AddressAndRepresenting';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
 
@@ -252,6 +253,7 @@ const CoachRegistrationForm = () => {
   const emailOtp = useOtpVerification('email');
   const mobileOtp = useOtpVerification('mobile');
   const mobileOtpRequired = useMobileOtpRequired();
+  const residence = useResidence();
   
   const [districts, setDistricts] = useState<{id: string, name: string}[]>([]);
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
@@ -282,7 +284,6 @@ const CoachRegistrationForm = () => {
     historyInOtherMartial: '',
     presentGradeInJudo: '',
     coachName: '',
-    refereeName: '',
     deptName: '',
     contactPersonDept: '',
     addressDept: '',
@@ -294,7 +295,10 @@ const CoachRegistrationForm = () => {
     addressLine1: '',
     addressLine2: '',
     city: '',
-    state: '',
+    state: 'Tamil Nadu',
+    representing: 'DISTRICT',
+    representingDistrictId: '',
+    representingUnit: '',
     addressPincode: '',
     nationality: '',
     agreedToTerms: false
@@ -321,7 +325,13 @@ const CoachRegistrationForm = () => {
 
 
   const selectDistrict = async (districtId: string, preselectTaluk?: { id: string, name: string }) => {
-    setFormData(prev => ({ ...prev, districtId, talukId: preselectTaluk?.id ?? '', taluk: preselectTaluk?.name ?? '' }));
+    setFormData(prev => ({
+      ...prev,
+      districtId,
+      talukId: preselectTaluk?.id ?? '',
+      taluk: preselectTaluk?.name ?? '',
+      representingDistrictId: followHomeDistrict(prev, districtId),
+    }));
     setTaluks([]);
     
     if (districtId) {
@@ -473,6 +483,19 @@ const CoachRegistrationForm = () => {
       setError("The emergency number must be different from your own mobile number.");
       return;
     }
+    if (!formData.addressLine1.trim() || !formData.city.trim() || !formData.state.trim()) {
+      setError("Please enter your full permanent address, city and state.");
+      return;
+    }
+    if (!/^[1-9][0-9]{5}$/.test(formData.addressPincode)) {
+      setError("Please enter a valid 6-digit pincode for your permanent address.");
+      return;
+    }
+    const addressProblem = residence.problem() || representingProblem(formData);
+    if (addressProblem) {
+      setError(addressProblem);
+      return;
+    }
 
     if (!declared) {
       setError("Please confirm the declaration.");
@@ -494,6 +517,7 @@ const CoachRegistrationForm = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          residentialAddress: residence.line(),
           extraDetails: extras,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
@@ -771,9 +795,17 @@ const CoachRegistrationForm = () => {
                 <InputField 
                   label="City" 
                   name="city" 
-                  placeholder="Search City" 
+                  placeholder="Enter City" 
                   required 
                   value={formData.city}
+                  onChange={handleInputChange}
+                />
+                <InputField
+                  label="State"
+                  name="state"
+                  placeholder="Enter State"
+                  required
+                  value={formData.state}
                   onChange={handleInputChange}
                 />
                 <InputField 
@@ -786,16 +818,20 @@ const CoachRegistrationForm = () => {
                   onChange={handleInputChange}
                   autoComplete="off"
                 />
-                <InputField
-                  label="State"
-                  name="state"
-                  placeholder="Enter State"
-                  value={formData.state}
-                  onChange={handleInputChange}
-                />
               </div>
             </div>
           </section>
+
+          <ResidentialAddressSection residence={residence} />
+
+          <FormSection title="Representing District / Unit">
+            <RepresentingField
+              value={formData}
+              onChange={(change) => setFormData(prev => ({ ...prev, ...change }))}
+              districts={districts}
+              hint="It can differ from the district you live in."
+            />
+          </FormSection>
 
           {/* History Section */}
           <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
@@ -834,22 +870,13 @@ const CoachRegistrationForm = () => {
                 value={formData.presentGradeInJudo}
                 onChange={handleInputChange}
               />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <InputField 
-                  label="Coach Grading " 
-                  name="coachName" 
-                  placeholder="Coach Name" 
-                  value={formData.coachName}
-                  onChange={handleInputChange}
-                />
-                <InputField 
-                  label="Coach Grading" 
-                  name="refereeName" 
-                  placeholder="Coach Grading" 
-                  value={formData.refereeName}
-                  onChange={handleInputChange}
-                />
-              </div>
+              <InputField
+                label="Coach Grading"
+                name="coachName"
+                placeholder="Coach Grading"
+                value={formData.coachName}
+                onChange={handleInputChange}
+              />
 
             </div>
           </section>

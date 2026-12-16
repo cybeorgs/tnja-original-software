@@ -71,6 +71,9 @@ export interface ClubRegistrationData {
 }
 
 export interface CoachRegistrationData {
+  representing: "DISTRICT" | "UNIT";
+  representingDistrictId: string;
+  representingUnit: string;
   districtId: string;
   talukId: string;
   taluk: string;
@@ -90,7 +93,6 @@ export interface CoachRegistrationData {
   historyInOtherMartial: string;
   presentGradeInJudo: string;
   coachName?: string;
-  refereeName?: string;
   deptName?: string;
   contactPersonDept?: string;
   addressDept?: string;
@@ -109,6 +111,10 @@ export interface CoachRegistrationData {
 }
 
 export interface MemberRegistrationData {
+  state: string;
+  representing: "DISTRICT" | "UNIT";
+  representingDistrictId: string;
+  representingUnit: string;
   districtId: string;
   talukId: string;
   taluk: string;
