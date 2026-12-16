@@ -24,6 +24,7 @@ import {
   Award,
   Calendar
 } from "lucide-react";
+import ExtraDetailsView from "@/components/features/registers/ExtraDetailsView";
 
 type ApprovalType = "CLUB" | "STUDENT" | "COACH" | "MEMBER" | "EVENT";
 
@@ -690,7 +691,7 @@ function ApprovalsContent() {
               <table className="w-full text-sm">
                 <tbody>
                   {Object.entries(selectedItem.rawData)
-                    .filter(([k]) => !["password", "id", "districtId", "talukId", "zoneId", "clubId", "coachId", "userId", "eventId"].includes(k))
+                    .filter(([k]) => !["password", "id", "districtId", "talukId", "zoneId", "clubId", "coachId", "userId", "eventId", "extraDetails"].includes(k))
                     .map(([key, val]: any) => {
                       const isUploadUrl =
                         typeof val === "string" &&
@@ -734,6 +735,12 @@ function ApprovalsContent() {
                     })}
                 </tbody>
               </table>
+              {selectedItem.rawData.extraDetails && (
+                <div className="mt-6 pt-6 border-t border-slate-200">
+                  <h3 className="text-lg font-bold text-slate-800 mb-3">More details</h3>
+                  <ExtraDetailsView details={selectedItem.rawData.extraDetails} />
+                </div>
+              )}
             </motion.div>
           </div>
         )}

@@ -101,6 +101,7 @@ export interface CoachRegistrationData {
   addressLine1: string;
   addressLine2?: string;
   city: string;
+  state: string;
   addressPincode: string;
   nationality: string;
   agreedToTerms: boolean;

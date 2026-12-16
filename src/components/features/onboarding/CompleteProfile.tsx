@@ -420,7 +420,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
           )}
         </Section>
 
-        <Section title="School / college">
+        <Section title="School / college / work">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               {Label({ children: "Studying in" })}
@@ -429,10 +429,12 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
                 <option value="SCHOOL">School</option>
                 <option value="COLLEGE">College</option>
                 <option value="DIPLOMA">Diploma</option>
+                <option value="WORKING_PROFESSIONAL">Working professional</option>
               </select>
             </div>
-            {Text({ f: "schoolName", label: form.institutionType === "SCHOOL" ? "School name" : "College / institution name" })}
-            {Select({
+            {Text({ f: "schoolName", label: form.institutionType === "SCHOOL" ? "School name" : form.institutionType === "WORKING_PROFESSIONAL" ? "Company / organisation name" : "College / institution name" })}
+            {/* A working professional's designation is stored in grade */}
+            {form.institutionType === "WORKING_PROFESSIONAL" ? Text({ f: "grade", label: "Designation" }) : Select({
               f: "grade",
               label: form.institutionType === "SCHOOL" ? "Standard" : "Year",
               options: (form.institutionType === "SCHOOL" ? STANDARDS : YEARS).concat(
@@ -440,7 +442,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
                 form.grade && !(form.institutionType === "SCHOOL" ? STANDARDS : YEARS).includes(form.grade) ? [form.grade] : [],
               ).map((g) => ({ value: g, label: g })),
             })}
-            {form.institutionType !== "SCHOOL" && Text({ f: "degreeDepartment", label: "Degree / department", optional: true })}
+            {form.institutionType !== "SCHOOL" && form.institutionType !== "WORKING_PROFESSIONAL" && Text({ f: "degreeDepartment", label: "Degree / department", optional: true })}
           </div>
         </Section>
 

@@ -10,6 +10,8 @@ import FormSectionHeader from './FormSectionHeader';
 import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
+import { FormSection, ExtraFieldGrid, ExtraTableFields, ExtraDocuments, ConsentCheckbox } from './ExtraFields';
+import { PLAYER_PRACTICE, PLAYER_ACHIEVEMENTS, PLAYER_EMERGENCY, ROOT_COACH_CONTACT, CLUB_DETAILS, GUARDIAN, STUDENT_DOCUMENTS, WORKING_DOCUMENTS, type Extras, type ExtraValue } from './registrationExtras';
 import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
@@ -263,9 +265,18 @@ const PlayerRegistrationForm = () => {
   const [districts, setDistricts] = useState<{ id: string, name: string }[]>([]);
   const [taluks, setTaluks] = useState<{ id: string, name: string }[]>([]);
   // All approved clubs and coaches: a player's coach or club may be in another district.
-  const [clubs, setClubs] = useState<{ id: string, name: string, tempId?: string, permanentId?: string, district?: { name: string } }[]>([]);
+  const [clubs, setClubs] = useState<{ id: string, name: string, tempId?: string, permanentId?: string, district?: { name: string }, president?: string, secretary?: string, email?: string, mobileNumber?: string }[]>([]);
   const [coaches, setCoaches] = useState<{ id: string, fullName: string, mobileNumber: string, tempId?: string, permanentId?: string, district?: { name: string } }[]>([]);
   const [coachSearch, setCoachSearch] = useState("");
+
+  // Everything asked for beyond the main fields; sent together as extraDetails.
+  const [extras, setExtras] = useState<Extras>({});
+  const setExtra = (key: string, value: ExtraValue) => setExtras(prev => ({ ...prev, [key]: value }));
+  const [declared, setDeclared] = useState(false);
+  const [livesAtPermanentAddress, setLivesAtPermanentAddress] = useState(true);
+  const [residentialAddress, setResidentialAddress] = useState("");
+  // District of the permanent (Aadhaar) pincode, to spot players representing another district
+  const [nativeDistrict, setNativeDistrict] = useState<{ pincode: string, id: string, name: string } | null>(null);
 
   const [formData, setFormData] = useState<PlayerRegistrationData>({
     districtId: '',
@@ -359,6 +370,16 @@ const PlayerRegistrationForm = () => {
     (match, onlyTaluk) => selectDistrict(match.district.id, onlyTaluk)
   );
 
+  usePincodeLookup(
+    formData.addressPincode,
+    (match) => setNativeDistrict({ pincode: formData.addressPincode, id: match.district.id, name: match.district.name })
+  );
+  const native = nativeDistrict?.pincode === formData.addressPincode ? nativeDistrict : null;
+  const fromOtherState = !!formData.state.trim() && !/^tamil\s*nadu$/i.test(formData.state.trim());
+  const representsOtherDistrict = formData.representing === "DISTRICT" && !!native && !!formData.representingDistrictId && native.id !== formData.representingDistrictId;
+  const isMinor = formData.dob.length === 10 && Number(formData.age) < 18;
+  const selectedClub = clubs.find(c => c.id === formData.clubId);
+
   const handleTalukChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const talukId = e.target.value;
     const selectedTaluk = taluks.find(t => t.id === talukId);
@@ -391,6 +412,8 @@ const PlayerRegistrationForm = () => {
           setFormData(prev => ({ ...prev, [name]: numVal }));
         }
       }
+    } else if (name === 'institutionType') {
+      setFormData(prev => ({ ...prev, institutionType: value, grade: '', degreeDepartment: value === 'SCHOOL' || value === 'WORKING_PROFESSIONAL' ? '' : prev.degreeDepartment }));
     } else if (name === 'isBPL') {
       setFormData(prev => ({ ...prev, [name]: value === 'true' }));
     } else if (name === 'dob') {
@@ -514,6 +537,25 @@ const PlayerRegistrationForm = () => {
       return;
     }
 
+    if (!livesAtPermanentAddress && residentialAddress.trim().length < 5) {
+      setError("Please enter your residential address.");
+      return;
+    }
+    const shownFields = [...ROOT_COACH_CONTACT, ...(selectedClub ? [] : CLUB_DETAILS), ...(isMinor ? GUARDIAN : [])];
+    const wrongMobile = shownFields.find(f => f.type === "tel" && extras[f.key] && !/^[6-9][0-9]{9}$/.test(String(extras[f.key])));
+    if (wrongMobile) {
+      setError(`Please enter a valid 10-digit ${wrongMobile.label}.`);
+      return;
+    }
+    if (isMinor && (!String(extras.guardianName ?? "").trim() || !extras.guardianMobile || extras.guardianConsent !== true)) {
+      setError("Players below 18 need a parent or guardian's name, mobile number and consent.");
+      return;
+    }
+    if (!declared) {
+      setError("Please confirm the declaration.");
+      return;
+    }
+
     if (formData.isBPL && !formData.bplProof) {
       setError("Please upload proof for BPL Beneficiary.");
       return;
@@ -521,6 +563,12 @@ const PlayerRegistrationForm = () => {
 
     setLoading(true);
     setError(null);
+
+    const { belt, ...extraDetails } = extras;
+    extraDetails.nativeDistrict = native?.name;
+    // A registered club's details come from the club itself, and consent is only for players below 18
+    if (selectedClub) CLUB_DETAILS.forEach(f => delete extraDetails[f.key]);
+    if (!isMinor) [...GUARDIAN.map(f => f.key), "guardianConsent"].forEach(key => delete extraDetails[key]);
 
     // Format dob from DD/MM/YYYY to YYYY-MM-DD for backend compatibility
     const apiDob = formData.dob && formData.dob.includes('/')
@@ -534,6 +582,9 @@ const PlayerRegistrationForm = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          belt,
+          residentialAddress: livesAtPermanentAddress ? '' : residentialAddress,
+          extraDetails,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
           emailVerificationToken: emailOtp.verificationToken,
@@ -823,6 +874,37 @@ const PlayerRegistrationForm = () => {
             </div>
           </section>
 
+          {/* Residential address: confirmed separately from the permanent (Aadhaar) address */}
+          <FormSection title="Residential Address">
+            <fieldset>
+              <legend className="text-[19px] font-semibold text-slate-800 mb-3">Do you live at your permanent address?</legend>
+              <div className="flex gap-6">
+                {[true, false].map(same => (
+                  <label key={String(same)} className="flex items-center gap-2 cursor-pointer text-slate-700">
+                    <input type="radio" name="livesAtPermanentAddress" checked={livesAtPermanentAddress === same}
+                      onChange={() => setLivesAtPermanentAddress(same)} className="accent-brand-orange" /> {same ? "Yes" : "No"}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {!livesAtPermanentAddress && (
+              <InputField
+                label="Residential Address"
+                name="residentialAddress"
+                placeholder="Door No, Street, City, Pincode"
+                required
+                icon={MapPin}
+                maxLength={300}
+                value={residentialAddress}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setResidentialAddress(e.target.value)}
+              />
+            )}
+          </FormSection>
+
+          <FormSection title="Emergency Contact & Health" hint="The person who answers the emergency mobile number above.">
+            <ExtraFieldGrid fields={PLAYER_EMERGENCY} values={extras} onChange={setExtra} />
+          </FormSection>
+
           {/* Financial Info */}
           <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
             <FormSectionHeader title="Financial Information" />
@@ -875,7 +957,7 @@ const PlayerRegistrationForm = () => {
 
           {/* Educational Information */}
           <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
-            <FormSectionHeader title="Educational Information" />
+            <FormSectionHeader title="Education / Work Information" />
             <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <SelectField
@@ -885,15 +967,16 @@ const PlayerRegistrationForm = () => {
                   options={[
                     { label: "School", value: "SCHOOL" },
                     { label: "College", value: "COLLEGE" },
-                    { label: "Diploma", value: "DIPLOMA" }
+                    { label: "Diploma", value: "DIPLOMA" },
+                    { label: "Working Professional", value: "WORKING_PROFESSIONAL" }
                   ]}
                   value={formData.institutionType}
                   onChange={handleInputChange}
                 />
                 <InputField
-                  label={formData.institutionType === "COLLEGE" ? "College Name" : formData.institutionType === "DIPLOMA" ? "Diploma Institution Name" : "School Name"}
+                  label={formData.institutionType === "COLLEGE" ? "College Name" : formData.institutionType === "DIPLOMA" ? "Diploma Institution Name" : formData.institutionType === "WORKING_PROFESSIONAL" ? "Company / Organisation Name" : "School Name"}
                   name="schoolName"
-                  placeholder={formData.institutionType === "COLLEGE" ? "Enter College Name" : formData.institutionType === "DIPLOMA" ? "Enter Diploma Institution Name" : "Enter School Name"}
+                  placeholder={formData.institutionType === "COLLEGE" ? "Enter College Name" : formData.institutionType === "DIPLOMA" ? "Enter Diploma Institution Name" : formData.institutionType === "WORKING_PROFESSIONAL" ? "Where you work" : "Enter School Name"}
                   required
                   icon={GraduationCap}
                   value={formData.schoolName}
@@ -901,7 +984,17 @@ const PlayerRegistrationForm = () => {
                 />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {formData.institutionType === "SCHOOL" ? (
+                {formData.institutionType === "WORKING_PROFESSIONAL" ? (
+                  // A working professional's designation is stored in grade
+                  <InputField
+                    label="Designation"
+                    name="grade"
+                    placeholder="e.g., Engineer, Teacher, Police Constable"
+                    required
+                    value={formData.grade}
+                    onChange={handleInputChange}
+                  />
+                ) : formData.institutionType === "SCHOOL" ? (
                   <SelectField
                     label="Standard"
                     name="grade"
@@ -992,6 +1085,25 @@ const PlayerRegistrationForm = () => {
                   </select>
                 </div>
               </div>
+
+              <ExtraFieldGrid fields={ROOT_COACH_CONTACT} values={extras} onChange={setExtra} />
+
+              {/* Club details: shown for a registered club, typed in for any other */}
+              {selectedClub ? (
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-orange-50 border border-orange-100 rounded-xl text-base">
+                  {[["President", selectedClub.president], ["Secretary", selectedClub.secretary], ["Email", selectedClub.email], ["Contact", selectedClub.mobileNumber]].map(([label, value]) => (
+                    <div key={label} className="min-w-0">
+                      <dt className="text-slate-600">{label}</dt>
+                      <dd className="font-semibold text-slate-900 break-words">{value || "Not given"}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <div className="space-y-6">
+                  <p className="text-base text-slate-600">If your club is not in the list above, enter its details here.</p>
+                  <ExtraFieldGrid fields={CLUB_DETAILS} values={extras} onChange={setExtra} />
+                </div>
+              )}
 
               {/* Current coach: a registered coach, searchable by name, Coach ID or mobile */}
               <div className="flex flex-col gap-2 w-full">
@@ -1090,6 +1202,40 @@ const PlayerRegistrationForm = () => {
               </div>
             </div>
           </section>
+
+          <FormSection title="Judo Experience & Achievements">
+            <ExtraFieldGrid fields={PLAYER_PRACTICE} values={extras} onChange={setExtra} />
+            <ExtraTableFields table={PLAYER_ACHIEVEMENTS} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Supporting Documents">
+            {fromOtherState || representsOtherDistrict ? (
+              <p className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-base text-amber-900">
+                {fromOtherState
+                  ? "Your permanent address is outside Tamil Nadu."
+                  : `Your permanent address is in ${native?.name} district, but you are representing another district.`}{" "}
+                Please upload an NOC and {formData.institutionType === "WORKING_PROFESSIONAL" ? "your employment proof" : "a Bonafide Certificate"} so TNJA can verify this.
+              </p>
+            ) : (
+              <p className="text-base text-slate-600">Needed only if you represent a district other than your native district, or come from another state.</p>
+            )}
+            <ExtraDocuments types={formData.institutionType === "WORKING_PROFESSIONAL" ? WORKING_DOCUMENTS : STUDENT_DOCUMENTS} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          {isMinor && (
+            <FormSection title="Parent / Guardian Consent" hint="Required because the player is below 18.">
+              <ExtraFieldGrid fields={GUARDIAN} values={extras} onChange={setExtra} required />
+              <ConsentCheckbox checked={extras.guardianConsent === true} onChange={(checked) => setExtra("guardianConsent", checked)}>
+                I am the parent or legal guardian. I permit this player to take part, and I have told the organisers about any relevant medical or safety information.
+              </ConsentCheckbox>
+            </FormSection>
+          )}
+
+          <FormSection title="Declaration">
+            <ConsentCheckbox checked={declared} onChange={setDeclared}>
+              I declare that the details given above are true and correct. I agree to follow the organisers&apos; instructions, maintain discipline and comply with all safety requirements.
+            </ConsentCheckbox>
+          </FormSection>
 
           {/* Error Message */}
           <AnimatePresence>

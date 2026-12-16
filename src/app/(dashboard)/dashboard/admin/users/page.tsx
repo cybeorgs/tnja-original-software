@@ -29,6 +29,7 @@ import {
   Upload,
   Ban,
 } from "lucide-react";
+import ExtraDetailsView from "@/components/features/registers/ExtraDetailsView";
 import { EditUserModal } from "./EditUserModal";
 
 type UserRole = "STUDENT" | "COACH" | "MEMBER" | "CLUB" | "DISTRICT_PRESIDENT" | "DISTRICT_SECRETARY" | "ZONE_PRESIDENT" | "ZONE_SECRETARY" | "STATE_PRESIDENT" | "STATE_SECRETARY" | "CEO";
@@ -1514,9 +1515,15 @@ function ViewDetailsModal({
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {user.extraDetails && (
+                  <div className="md:col-span-2 order-last bg-slate-50 rounded-2xl p-5 border border-slate-100">
+                    <h3 className="text-base font-bold text-slate-800 mb-3">More details</h3>
+                    <ExtraDetailsView details={user.extraDetails} />
+                  </div>
+                )}
                 {Object.entries(user)
                   .filter(([key]) => ![
-                    "id", "password", "resetPasswordToken", "resetPasswordExpires",
+                    "id", "password", "resetPasswordToken", "resetPasswordExpires", "extraDetails",
                   ].includes(key))
                   .map(([key, val]) => {
                     if (val === null || val === undefined || val === "") return null;

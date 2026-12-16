@@ -10,6 +10,8 @@ import FormSectionHeader from './FormSectionHeader';
 import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
+import { FormSection, ExtraFieldGrid, ExtraTableFields, ExtraDocuments, ConsentCheckbox } from './ExtraFields';
+import { COACH_APPLICATION, COACH_CERTIFICATION, COACH_EDUCATION, COACH_EXPERIENCE, COACH_ACHIEVEMENTS, COACH_REFERENCES, COACH_ADDITIONAL, COACH_DOCUMENTS, type Extras, type ExtraValue } from './registrationExtras';
 import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
@@ -253,6 +255,11 @@ const CoachRegistrationForm = () => {
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
   const [clubs, setClubs] = useState<{id: string, name: string}[]>([]);
 
+  // Everything asked for beyond the main fields; sent together as extraDetails.
+  const [extras, setExtras] = useState<Extras>({});
+  const setExtra = (key: string, value: ExtraValue) => setExtras(prev => ({ ...prev, [key]: value }));
+  const [declared, setDeclared] = useState(false);
+
   const [formData, setFormData] = useState<CoachRegistrationData>({
     districtId: '',
     talukId: '',
@@ -284,6 +291,7 @@ const CoachRegistrationForm = () => {
     addressLine1: '',
     addressLine2: '',
     city: '',
+    state: '',
     addressPincode: '',
     nationality: '',
     agreedToTerms: false
@@ -399,7 +407,7 @@ const CoachRegistrationForm = () => {
         setFormData(prev => ({ ...prev, [name]: value.replace(/\D/g, '') }));
       } else if (name === 'email') {
         setFormData(prev => ({ ...prev, [name]: value.replace(/[^a-zA-Z0-9@._-]/g, '') }));
-      } else if (['fullName', 'fatherName', 'city', 'nationality'].includes(name)) {
+      } else if (['fullName', 'fatherName', 'city', 'state', 'nationality'].includes(name)) {
         setFormData(prev => ({ ...prev, [name]: value.replace(/[^a-zA-Z\s.'-]/g, '') }));
       } else if (['address', 'addressLine1', 'addressLine2'].includes(name)) {
         setFormData(prev => ({ ...prev, [name]: value.replace(/[^a-zA-Z0-9\s,.'\/-]/g, '') }));
@@ -451,6 +459,11 @@ const CoachRegistrationForm = () => {
       return;
     }
 
+    if (!declared) {
+      setError("Please confirm the declaration.");
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
@@ -466,6 +479,7 @@ const CoachRegistrationForm = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          extraDetails: extras,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
           emailVerificationToken: emailOtp.verificationToken
@@ -748,6 +762,13 @@ const CoachRegistrationForm = () => {
                   onChange={handleInputChange}
                   autoComplete="off"
                 />
+                <InputField
+                  label="State"
+                  name="state"
+                  placeholder="Enter State"
+                  value={formData.state}
+                  onChange={handleInputChange}
+                />
               </div>
             </div>
           </section>
@@ -883,6 +904,44 @@ const CoachRegistrationForm = () => {
               )}
             </div>
           </section>
+
+          <FormSection title="Application Details (Optional)">
+            <ExtraFieldGrid fields={COACH_APPLICATION} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Coaching Certification (Optional)">
+            <ExtraFieldGrid fields={COACH_CERTIFICATION} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Educational Qualification (Optional)">
+            <ExtraTableFields table={COACH_EDUCATION} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Coaching Experience (Optional)">
+            <ExtraFieldGrid fields={COACH_EXPERIENCE} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Playing / Coaching / Referee Achievements (Optional)">
+            <ExtraTableFields table={COACH_ACHIEVEMENTS} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Professional References (Optional)">
+            <ExtraTableFields table={COACH_REFERENCES} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Additional Information (Optional)">
+            <ExtraFieldGrid fields={COACH_ADDITIONAL} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Documents (Optional)" hint="Choose what the document is, then upload it. You can add several.">
+            <ExtraDocuments types={COACH_DOCUMENTS} values={extras} onChange={setExtra} />
+          </FormSection>
+
+          <FormSection title="Declaration">
+            <ConsentCheckbox checked={declared} onChange={setDeclared}>
+              I declare that the details and documents given here are true, complete and correct. I understand that false information or forged documents may lead to rejection. I authorise the Association to verify my qualifications, certificates, experience and references, and I agree to follow its rules, discipline and safeguarding requirements.
+            </ConsentCheckbox>
+          </FormSection>
 
           {/* Error Message */}
           <AnimatePresence>
