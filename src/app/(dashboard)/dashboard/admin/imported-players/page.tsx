@@ -96,7 +96,7 @@ export default function ImportedPlayersPage() {
     { label: "Imported players", value: summary.total, icon: <Users size={18} />, tone: "text-slate-600 bg-slate-100" },
     { label: "Login emailed", value: summary.sent, icon: <Mail size={18} />, tone: "text-blue-600 bg-blue-50" },
     { label: "Profile completed", value: summary.profileCompleted, icon: <UserCheck size={18} />, tone: "text-violet-600 bg-violet-50" },
-    { label: "Membership paid", value: summary.paid, icon: <CreditCard size={18} />, tone: "text-emerald-600 bg-emerald-50" },
+    { label: "Membership active", value: summary.paid, icon: <CreditCard size={18} />, tone: "text-emerald-600 bg-emerald-50" },
   ];
 
   return (
@@ -105,7 +105,7 @@ export default function ImportedPlayersPage() {
         <h1 className="text-3xl font-black text-slate-900">Imported Players</h1>
         <p className="text-slate-500 mt-1 max-w-3xl">
           Players added by an import get their own username and password by email. After logging in they check their
-          details, verify their mobile number by OTP and Aadhaar through DigiLocker, and pay the membership fee before their dashboard opens.
+          details, verify their mobile number by OTP and Aadhaar through DigiLocker, and pay the membership fee (unless fees are on hold) before their dashboard opens.
         </p>
       </header>
 

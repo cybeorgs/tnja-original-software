@@ -90,7 +90,7 @@ const statusConfig: Record<
     bg: "bg-orange-50",
     border: "border-orange-200",
     icon: <AlertTriangle size={22} className="text-orange-500" />,
-    desc: "Your application is approved, but your BPL proof was not accepted. Upload new proof, or continue without BPL and pay the registration fee.",
+    desc: "Your application is approved, but your BPL proof was not accepted. Upload new proof, or continue without BPL.",
   },
 };
 
@@ -141,7 +141,9 @@ function TrackPageContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const [fee, setFee] = useState<number | null>(null);
+  // Registration fees can be on hold; nothing about paying is shown until the settings say they are on.
+  const [settings, setSettings] = useState<Record<string, unknown> | null>(null);
+  const feesOn = settings?.registrationFeesEnabled === true;
   const [actionLoading, setActionLoading] = useState<"pay" | "decline" | "resubmit" | null>(null);
   const [actionError, setActionError] = useState("");
   const [notice, setNotice] = useState("");
@@ -150,16 +152,15 @@ function TrackPageContent() {
   const role = result?.role || "";
   const idLabel = ID_LABEL[role] || "Administrative Member ID";
   const bplExempt = role === "PLAYER" && !!result?.isBPL && !!result?.bplProof;
-  const needsPayment = !!result && result.status === "APPROVED" && !result.permanentId && !bplExempt;
+  const needsPayment = feesOn && !!result && result.status === "APPROVED" && !result.permanentId && !bplExempt;
+  const fee = settings ? Number(settings[FEE_KEY[role] || "memberFee"]) || null : null;
 
-  // Load the registration fee only when the applicant has something to pay.
   useEffect(() => {
-    if (!needsPayment) return;
     fetch(`${API_BASE}/settings/global`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((settings) => setFee(settings ? Number(settings[FEE_KEY[role] || "memberFee"]) || null : null))
-      .catch(() => setFee(null));
-  }, [needsPayment, role]);
+      .then(setSettings)
+      .catch(() => setSettings(null));
+  }, []);
 
   const fetchStatus = async (id: string, pwd: string) => {
     const res = await fetch(`${API_BASE}/auth/track-status`, {
@@ -237,7 +238,7 @@ function TrackPageContent() {
   };
 
   const handleContinueWithoutBpl = async () => {
-    if (!confirm("Continue without BPL? You will need to pay the registration fee to get your Player ID.")) return;
+    if (!confirm(feesOn ? "Continue without BPL? You will need to pay the registration fee to get your Player ID." : "Continue without BPL? Your Player ID will be issued now.")) return;
     setActionLoading("decline");
     setActionError("");
     try {
@@ -639,7 +640,7 @@ function TrackPageContent() {
                         <p className="text-sm font-black text-slate-800 flex items-center gap-2">
                           <CreditCard size={16} className="text-brand-orange" /> Option 2: Continue without BPL
                         </p>
-                        <p className="text-sm text-slate-500">Pay the registration fee and receive your Player ID straight away.</p>
+                        <p className="text-sm text-slate-500">{feesOn ? "Pay the registration fee and receive your Player ID straight away." : "Receive your Player ID straight away."}</p>
                         <button
                           onClick={handleContinueWithoutBpl}
                           disabled={!!actionLoading}

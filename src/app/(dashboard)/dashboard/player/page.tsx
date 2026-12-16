@@ -352,10 +352,10 @@ export default function PlayerDashboard() {
           )}
           {membership.state === "UNDER_REVIEW" && (
             <MembershipLine icon={<Clock size={24} />} tone="orange" title="Application Under Review"
-              text="Your application is being reviewed. You can pay the membership fee once it is approved." />
+              text="Your application is being reviewed. You will be emailed once it is approved." />
           )}
           {membership.state === "AWAITING_ID" && (
-            <MembershipLine icon={<Clock size={24} />} tone="orange" title={membership.isBPL ? "Fee Exempt (BPL)" : "Payment Received"}
+            <MembershipLine icon={<Clock size={24} />} tone="orange" title={membership.isBPL ? "Fee Exempt (BPL)" : "Application Approved"}
               text="Your Player ID is being issued and will be emailed to you." />
           )}
           {membership.state === "PAYMENT_DUE" && (

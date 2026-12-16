@@ -232,7 +232,7 @@ function MemberDashboardContent() {
     );
   }
 
-  const needsPayment = !memberData.isPaid;
+  const needsPayment = !memberData.isPaid && !!settings?.registrationFeesEnabled;
 
   const infoGroups = [
     {

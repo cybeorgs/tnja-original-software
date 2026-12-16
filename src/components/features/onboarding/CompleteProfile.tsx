@@ -54,7 +54,7 @@ const inputClass = (missing: boolean) =>
  * Imported players: review the details the import stored, fill in what's missing, verify mobile (SMS OTP)
  * and Aadhaar (DigiLocker). Saving moves them on to the membership fee.
  */
-export default function CompleteProfile({ onDone }: { onDone: () => void }) {
+export default function CompleteProfile({ onDone, feesOn }: { onDone: () => void; feesOn: boolean }) {
   const [data, setData] = useState<Onboarding | null>(null);
   const [form, setForm] = useState<Profile | null>(null);
   const [sameAsAadhaar, setSameAsAadhaar] = useState(false);
@@ -132,7 +132,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
 
   if (loadError) {
     return (
-      <OnboardingShell step={0}>
+      <OnboardingShell step={0} showSteps={feesOn}>
         <div className="max-w-md text-center space-y-4 self-center">
           <div className="mx-auto w-fit p-4 bg-red-50 text-red-600 rounded-full"><AlertCircle size={32} /></div>
           <p className="text-slate-600">{loadError}</p>
@@ -143,7 +143,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
   }
   if (!data || !form) {
     return (
-      <OnboardingShell step={0}>
+      <OnboardingShell step={0} showSteps={feesOn}>
         <Loader2 className="w-10 h-10 text-brand-orange animate-spin self-center" />
       </OnboardingShell>
     );
@@ -235,7 +235,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
   );
 
   return (
-    <OnboardingShell step={0}>
+    <OnboardingShell step={0} showSteps={feesOn}>
       <form ref={formRef} onSubmit={submit} className="w-full max-w-3xl space-y-8">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900">Check your details</h1>
@@ -461,7 +461,7 @@ export default function CompleteProfile({ onDone }: { onDone: () => void }) {
           )}
           <button type="submit" disabled={saving}
             className="w-full py-4 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-70">
-            {saving ? <><Loader2 size={20} className="animate-spin" /> Saving…</> : "Save and continue to payment"}
+            {saving ? <><Loader2 size={20} className="animate-spin" /> Saving…</> : feesOn ? "Save and continue to payment" : "Save and continue"}
           </button>
         </div>
       </form>

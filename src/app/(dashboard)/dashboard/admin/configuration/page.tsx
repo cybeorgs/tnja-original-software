@@ -37,7 +37,8 @@ export default function ConfigurationPage() {
     playerFee: 0,
     coachFee: 0,
     memberFee: 0,
-    clubFee: 0
+    clubFee: 0,
+    registrationFeesEnabled: false
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -82,7 +83,7 @@ export default function ConfigurationPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update settings");
 
-      setSuccess("Fees updated successfully!");
+      setSuccess(settings.registrationFeesEnabled ? "Saved. Registration fees are on." : "Saved. Registration fees are on hold.");
       setTimeout(() => setSuccess(""), 3000);
     } catch (err: any) {
       setError(err.message);
@@ -159,6 +160,22 @@ export default function ConfigurationPage() {
         )}
 
         <form onSubmit={handleUpdate} className="space-y-8">
+          <label className="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer">
+            <input
+              type="checkbox"
+              checked={settings.registrationFeesEnabled}
+              onChange={(e) => setSettings({ ...settings, registrationFeesEnabled: e.target.checked })}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-brand-orange"
+            />
+            <span>
+              <span className="block font-bold text-slate-800">Collect registration fees</span>
+              <span className="block text-sm text-slate-600">
+                {settings.registrationFeesEnabled
+                  ? "On: after approval, people pay the fee below and then receive their permanent ID."
+                  : "On hold: nobody pays. The permanent ID is created as soon as an application is approved."}
+              </span>
+            </span>
+          </label>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {feeItems.map((item) => (
               <div key={item.key} className="space-y-2">
@@ -227,28 +244,11 @@ interface District {
   id: string;
   name: string;
   code: string | null;
-  /** IDs issued so far under the current code, per type code. */
-  idSeq?: Partial<Record<IdType, number>>;
+  /** IDs issued this year under the current code, and the next one (null when the year's range is used up). */
+  idsIssued?: number;
+  nextId?: string | null;
   zoneName: string | null;
 }
-
-type IdType = "STU" | "MEM" | "CLB" | "COH";
-
-const ID_TYPES: { type: IdType; label: string }[] = [
-  { type: "STU", label: "Players" },
-  { type: "MEM", label: "Members" },
-  { type: "CLB", label: "Clubs" },
-  { type: "COH", label: "Coaches" },
-];
-
-/** Next ID a district will issue for a type: CBE-STU-A001 … CBE-STU-A999, then CBE-STU-B001. */
-function nextPermanentId(code: string, type: IdType, issued: number) {
-  const seq = issued + 1;
-  const series = String.fromCharCode(65 + Math.floor((seq - 1) / 999));
-  return `${code || "???"}-${type}-${series}${String(((seq - 1) % 999) + 1).padStart(3, "0")}`;
-}
-
-const totalIssued = (d: District) => ID_TYPES.reduce((sum, { type }) => sum + (d.idSeq?.[type] ?? 0), 0);
 
 function DistrictCodes() {
   const [districts, setDistricts] = useState<District[]>([]);
@@ -301,7 +301,7 @@ function DistrictCodes() {
           </div>
           <div>
             <h2 className="text-xl font-bold text-slate-800">District Codes</h2>
-            <p className="text-slate-500 text-sm">Prefix for permanent IDs: CBE-STU-A001 (player), CBE-MEM-A001 (member), CBE-CLB-A001 (club), CBE-COH-A001 (coach). Only Super Admin and CEO can change codes.</p>
+            <p className="text-slate-500 text-sm">First part of every permanent ID, e.g. CBE-JUDO26-A-001. Players, coaches, members and clubs share one number series per district, which starts again each year. Only Super Admin and CEO can change codes.</p>
           </div>
         </div>
         <input
@@ -335,16 +335,9 @@ function DistrictCodes() {
               <div key={d.id} className="py-3 flex flex-wrap items-center gap-3">
                 <div className="flex-1 min-w-[140px]">
                   <p className="font-bold text-slate-800">{d.name}</p>
-                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-400">
-                    {ID_TYPES.map(({ type, label }) => {
-                      const issued = d.idSeq?.[type] ?? 0;
-                      return (
-                        <span key={type} title={`${issued} ${label} IDs issued`}>
-                          next <span className="font-mono text-slate-500">{nextPermanentId(d.code || "", type, issued)}</span>
-                        </span>
-                      );
-                    })}
-                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {d.nextId ? <>Next ID <span className="font-mono">{d.nextId}</span></> : "No IDs left this year"} · {d.idsIssued ?? 0} issued this year
+                  </p>
                 </div>
                 <input
                   value={draft}
@@ -355,7 +348,7 @@ function DistrictCodes() {
                 />
                 <button
                   onClick={() => {
-                    if (totalIssued(d) > 0 && !confirm(`${d.name} has already issued ${totalIssued(d)} IDs with code ${d.code}. Those IDs stay as they are; new IDs will use ${draft}. Continue?`)) return;
+                    if ((d.idsIssued ?? 0) > 0 && !confirm(`${d.name} has already issued ${d.idsIssued} IDs this year with code ${d.code}. Those IDs stay as they are; new IDs will use ${draft}. Continue?`)) return;
                     saveCode(d);
                   }}
                   disabled={!changed || draft.length < 2 || savingId === d.id}

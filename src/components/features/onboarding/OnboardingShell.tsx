@@ -14,7 +14,7 @@ const STEPS = ["Your details", "Membership fee", "Dashboard"];
 export default function OnboardingShell({ step, showSteps = true, children }: {
   /** 0 = details, 1 = payment */
   step: number;
-  /** Players who registered themselves only have the payment step, so the stepper is hidden for them */
+  /** Hidden when there is only one step: self-registered players (payment only), or fees on hold (details only) */
   showSteps?: boolean;
   children: React.ReactNode;
 }) {

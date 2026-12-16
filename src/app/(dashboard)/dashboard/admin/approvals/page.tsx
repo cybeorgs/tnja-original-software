@@ -108,8 +108,8 @@ function resolveApplication(raw: any, type: ApprovalType): Application {
 
 type PaymentStage = "PAYMENT_PENDING" | "AWAITING_ID" | "PAID" | "BPL_ACTIVE";
 
-// Same rule as the /track page: approval issues a temp ID, payment issues the permanent ID.
-// BPL players with proof skip the fee.
+// Same rule as the /track page: the permanent ID comes at approval while fees are on hold, otherwise after payment.
+// BPL players with proof always skip the fee.
 function getPaymentStage(item: Application, type: ApprovalType): PaymentStage {
   const raw = item.rawData || {};
   const bplExempt = type === "STUDENT" && !!raw.isBPL && !!raw.bplProof;
@@ -118,9 +118,9 @@ function getPaymentStage(item: Application, type: ApprovalType): PaymentStage {
 }
 
 const paymentStageConfig: Record<PaymentStage, { label: string; dot: string; text: string }> = {
-  PAYMENT_PENDING: { label: "PAYMENT PENDING", dot: "bg-amber-500", text: "text-amber-600" },
+  PAYMENT_PENDING: { label: "ID PENDING", dot: "bg-amber-500", text: "text-amber-600" },
   AWAITING_ID: { label: "AWAITING ID", dot: "bg-sky-500", text: "text-sky-600" },
-  PAID: { label: "PAID", dot: "bg-emerald-500", text: "text-emerald-600" },
+  PAID: { label: "ID ISSUED", dot: "bg-emerald-500", text: "text-emerald-600" },
   BPL_ACTIVE: { label: "BPL · ACTIVE", dot: "bg-emerald-500", text: "text-emerald-600" },
 };
 
@@ -230,7 +230,7 @@ function ApprovalsContent() {
       })
     : applications;
 
-  // Approved people still go through payment; split them by whether the permanent ID exists yet.
+  // Split approved people by whether the permanent ID exists yet.
   const showPaymentFilter = activeStatus === "APPROVED" || activeStatus === "BPL_APPROVED";
   const paidCount = districtApplications.filter((a) => !!a.rawData?.permanentId).length;
   const unpaidCount = districtApplications.length - paidCount;
@@ -454,7 +454,7 @@ function ApprovalsContent() {
 
           {showPaymentFilter && (
             <div className="flex flex-wrap items-center gap-2 mb-5">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Payment</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Permanent ID</span>
               {([
                 { id: "ALL", label: "All", count: districtApplications.length },
                 { id: "UNPAID", label: "Pending (Temp ID)", count: unpaidCount },

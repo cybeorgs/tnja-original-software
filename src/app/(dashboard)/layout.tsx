@@ -111,7 +111,7 @@ export default function DashboardLayout({
   // imported players complete their profile (with DigiLocker Aadhaar) first; anyone unpaid pays the membership fee.
   const [membershipChecked, setMembershipChecked] = useState(false);
   const [gate, setGate] = useState<
-    | { step: "PROFILE" }
+    | { step: "PROFILE"; feesOn: boolean }
     | { step: "PAYMENT"; name: string; fee: number; playerId?: string; imported: boolean }
     | null
   >(null);
@@ -121,7 +121,7 @@ export default function DashboardLayout({
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         const state = data?.membership?.state;
-        if (state === "PROFILE_INCOMPLETE") setGate({ step: "PROFILE" });
+        if (state === "PROFILE_INCOMPLETE") setGate({ step: "PROFILE", feesOn: !!data.membership.feesOn });
         else if (state === "PAYMENT_DUE") {
           setGate({
             step: "PAYMENT",
@@ -292,7 +292,7 @@ export default function DashboardLayout({
 
   // The forced first-login password change (Player ID holders) stays reachable; everything else waits for the gate.
   if (gate && pathname !== "/dashboard/change-password") {
-    if (gate.step === "PROFILE") return <CompleteProfile onDone={checkMembership} />;
+    if (gate.step === "PROFILE") return <CompleteProfile onDone={checkMembership} feesOn={gate.feesOn} />;
     return <MembershipPaywall name={gate.name} fee={gate.fee} playerId={gate.playerId} imported={gate.imported} onPaid={checkMembership} />;
   }
 
