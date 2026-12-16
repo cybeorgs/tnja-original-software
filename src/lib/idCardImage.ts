@@ -1,0 +1,158 @@
+import { TNJA_LOGO } from "@/constants/brand";
+
+/** What GET /auth/id-card returns for a user whose permanent ID has been issued. */
+export interface IdCard {
+  id: string;
+  name: string;
+  title: string;
+  photo: string | null;
+  validUntil: string | null;
+  rows: { label: string; value: string }[];
+  address: string;
+}
+
+// Standard ID card shape (85.6 × 54 mm) at print quality
+export const ID_CARD_WIDTH = 1012;
+export const ID_CARD_HEIGHT = 638;
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
+
+/** Our own uploads are read from the API's address, so a photo saved under another address or http:// still loads. */
+const photoUrl = (url: string) => {
+  const path = url.match(/\/uploads\/.+$/)?.[0];
+  // ?card: the page shows the same photo without CORS, and a cached copy of that cannot be drawn and saved.
+  return path ? `${new URL(API_BASE, window.location.href).origin}${path}?card` : url;
+};
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+
+/** Draws the card. A photo that is missing or won't load is replaced by the person's initial. */
+export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
+  const styles = getComputedStyle(document.documentElement);
+  const colour = (name: string) => styles.getPropertyValue(name).trim();
+  const orange = colour("--color-brand-orange");
+  const dark = colour("--color-slate-900");
+  const grey = colour("--color-slate-500");
+  const tint = colour("--color-orange-50");
+  const family = getComputedStyle(document.body).fontFamily;
+  const font = (size: number, weight = 700) => `${weight} ${size}px ${family}`;
+
+  const [logo, photo] = await Promise.all([
+    loadImage(TNJA_LOGO),
+    card.photo ? loadImage(photoUrl(card.photo)) : null,
+    document.fonts.load(font(30)).catch(() => null),
+    document.fonts.load(font(30, 400)).catch(() => null),
+  ]);
+
+  canvas.width = ID_CARD_WIDTH;
+  canvas.height = ID_CARD_HEIGHT;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("This browser cannot draw the ID card");
+
+  /** Writes one line, shrinking it and then cutting it short if it would not fit. */
+  const write = (text: string, x: number, y: number, size: number, color: string, maxWidth: number, weight = 700) => {
+    let s = size;
+    ctx.fillStyle = color;
+    ctx.font = font(s, weight);
+    while (ctx.measureText(text).width > maxWidth && s > size * 0.65) ctx.font = font(--s, weight);
+    let shown = text;
+    while (ctx.measureText(shown).width > maxWidth && shown.length > 1) shown = `${shown.replace(/…$/, "").slice(0, -1)}…`;
+    ctx.fillText(shown, x, y);
+  };
+  const panel = (x: number, y: number, w: number, h: number, r: number, fill: string) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, ID_CARD_WIDTH, ID_CARD_HEIGHT);
+
+  // Header
+  ctx.fillStyle = orange;
+  ctx.fillRect(0, 0, ID_CARD_WIDTH, 128);
+  panel(36, 14, 112, 100, 18, "#fff");
+  if (logo) ctx.drawImage(logo, 44, 20, 96, 88);
+  write("TAMIL NADU JUDO ASSOCIATION", 172, 66, 44, "#fff", 800);
+  write("Reg. No. 329/2017", 172, 102, 25, "#fff", 800, 500);
+
+  // Photo, cropped to fill its box and keeping the head (top) in view
+  const box = { x: 36, y: 156, w: 230, h: 280 };
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(box.x, box.y, box.w, box.h, 20);
+  ctx.clip();
+  ctx.fillStyle = tint;
+  ctx.fillRect(box.x, box.y, box.w, box.h);
+  if (photo) {
+    const scale = Math.max(box.w / photo.width, box.h / photo.height);
+    const sw = box.w / scale;
+    const sh = box.h / scale;
+    ctx.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) * 0.2, sw, sh, box.x, box.y, box.w, box.h);
+  } else {
+    ctx.textAlign = "center";
+    write(card.name.charAt(0).toUpperCase(), box.x + box.w / 2, box.y + 180, 120, orange, box.w);
+  }
+  ctx.restore();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = orange;
+  ctx.beginPath();
+  ctx.roundRect(box.x, box.y, box.w, box.h, 20);
+  ctx.stroke();
+
+  // Player / Coach / ... under the photo
+  panel(box.x, 454, box.w, 50, 25, orange);
+  ctx.textAlign = "center";
+  write(card.title, box.x + box.w / 2, 488, 24, "#fff", box.w - 28);
+  ctx.textAlign = "left";
+
+  // Details
+  const left = 304;
+  const width = ID_CARD_WIDTH - left - 36;
+  write(card.name, left, 192, 40, dark, width);
+  write(`ID: ${card.id}`, left, 236, 31, orange, width);
+  card.rows.forEach((row, i) => {
+    const y = 286 + i * 39;
+    write(row.label, left, y, 23, grey, 190, 400);
+    write(`:  ${row.value || "Not given"}`, left + 196, y, 25, dark, width - 196);
+  });
+
+  // Address: up to two lines, in the largest size that fits all of it (the pincode comes last)
+  write("Permanent Address", left, 486, 23, grey, width, 400);
+  const words = (card.address || "Not given").split(/\s+/);
+  const wrap = () =>
+    words.reduce<string[]>((lines, word) => {
+      const next = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+      if (lines.length && ctx.measureText(next).width <= width) return [...lines.slice(0, -1), next];
+      return [...lines, word];
+    }, []);
+  let addressSize = 24;
+  ctx.font = font(addressSize);
+  let lines = wrap();
+  while (lines.length > 2 && addressSize > 14) {
+    ctx.font = font(--addressSize);
+    lines = wrap();
+  }
+  if (lines.length > 2) lines = [lines[0], lines.slice(1).join(" ")];
+  lines.forEach((line, i) => write(line, left, 518 + i * 31, addressSize, dark, width));
+
+  // Footer
+  ctx.fillStyle = dark;
+  ctx.fillRect(0, 572, ID_CARD_WIDTH, 66);
+  if (card.validUntil) {
+    const until = new Date(card.validUntil).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+    write(`Valid till: ${until}`, 36, 614, 25, "#fff", 460);
+  }
+  ctx.textAlign = "right";
+  write("tnja-329-2017.in", ID_CARD_WIDTH - 36, 614, 25, "#fff", 400, 400);
+  ctx.textAlign = "left";
+}

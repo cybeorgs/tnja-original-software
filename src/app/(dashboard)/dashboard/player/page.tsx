@@ -24,6 +24,7 @@ import {
   Medal,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import IdCardPanel from "@/components/features/IdCardPanel";
 import { payMembershipFee } from "@/lib/membershipPayment";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
@@ -370,6 +371,8 @@ export default function PlayerDashboard() {
           )}
         </Card>
       </div>
+
+      <IdCardPanel />
 
       {/* Performance */}
       <Card>

@@ -15,6 +15,7 @@ import {
   CalendarDays,
   Trophy,
 } from "lucide-react";
+import IdCardPanel from "@/components/features/IdCardPanel";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
 
@@ -290,6 +291,8 @@ export default function AdminDashboard() {
           )}
         </Panel>
       </div>
+
+      {role !== "SUPER_ADMIN" && <IdCardPanel />}
     </div>
   );
 }

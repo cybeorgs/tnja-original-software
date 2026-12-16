@@ -11,8 +11,8 @@ const subscribe = (onChange: () => void) => {
   return () => window.removeEventListener("storage", onChange);
 };
 
-const TAB = "flex flex-1 flex-col items-center justify-center gap-1 min-h-[52px] rounded-2xl text-sm font-bold transition-transform active:scale-95";
-const PRIMARY = "bg-gradient-to-b from-brand-orange-light to-brand-orange text-white";
+const TAB = "flex flex-auto items-center justify-center gap-2 h-12 px-3 rounded-full border-2 border-brand-orange text-base font-bold whitespace-nowrap transition-transform active:scale-95";
+const PRIMARY = "bg-brand-orange text-white";
 
 /**
  * Login and Register at the bottom of the screen on phones and tablets, where the header has no room for them.
@@ -28,7 +28,7 @@ const MobileTabBar = () => {
   return (
     <nav
       aria-label="Account"
-      className="lg:hidden sticky bottom-0 z-40 flex gap-2 bg-white border-t border-slate-200 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,0,0,0.08)]"
+      className="lg:hidden sticky bottom-0 z-40 flex gap-3 bg-white border-t border-slate-200 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,0,0,0.08)]"
     >
       {loggedIn ? (
         <Link href={dashboardHref(localStorage.getItem("userRole"), localStorage.getItem("userStatus"))} className={`${TAB} ${PRIMARY}`}>
@@ -36,7 +36,7 @@ const MobileTabBar = () => {
         </Link>
       ) : (
         <>
-          <Link href="/login" className={`${TAB} text-slate-800 hover:bg-slate-50`}>
+          <Link href="/login" className={`${TAB} bg-white text-brand-orange hover:bg-orange-50`}>
             <LogIn size={20} /> Login
           </Link>
           <Link href="/register" className={`${TAB} ${PRIMARY}`}>

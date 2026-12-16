@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import IdCardPanel from "@/components/features/IdCardPanel";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
 
@@ -334,6 +335,8 @@ function MemberDashboardContent() {
             </div>
           </div>
         </motion.div>
+
+        <IdCardPanel />
 
         {/* Payment Required Section */}
         {needsPayment && (
