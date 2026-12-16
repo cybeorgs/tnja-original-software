@@ -10,8 +10,9 @@ import FormSectionHeader from './FormSectionHeader';
 import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
-import { FormSection, ExtraFieldGrid, ExtraTableFields, ExtraDocuments, ConsentCheckbox } from './ExtraFields';
+import { FormSection, ExtraFieldGrid, ExtraListFields, ExtraDocuments, ConsentCheckbox } from './ExtraFields';
 import { PLAYER_PRACTICE, PLAYER_ACHIEVEMENTS, PLAYER_EMERGENCY, ROOT_COACH_CONTACT, CLUB_DETAILS, GUARDIAN, STUDENT_DOCUMENTS, WORKING_DOCUMENTS, type Extras, type ExtraValue } from './registrationExtras';
+import SearchSelect from './SearchSelect';
 import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
@@ -267,14 +268,17 @@ const PlayerRegistrationForm = () => {
   // All approved clubs and coaches: a player's coach or club may be in another district.
   const [clubs, setClubs] = useState<{ id: string, name: string, tempId?: string, permanentId?: string, district?: { name: string }, president?: string, secretary?: string, email?: string, mobileNumber?: string }[]>([]);
   const [coaches, setCoaches] = useState<{ id: string, fullName: string, mobileNumber: string, tempId?: string, permanentId?: string, district?: { name: string } }[]>([]);
-  const [coachSearch, setCoachSearch] = useState("");
 
   // Everything asked for beyond the main fields; sent together as extraDetails.
   const [extras, setExtras] = useState<Extras>({});
   const setExtra = (key: string, value: ExtraValue) => setExtras(prev => ({ ...prev, [key]: value }));
   const [declared, setDeclared] = useState(false);
   const [livesAtPermanentAddress, setLivesAtPermanentAddress] = useState(true);
-  const [residentialAddress, setResidentialAddress] = useState("");
+  const [residence, setResidence] = useState({ address: "", city: "", state: "Tamil Nadu", pincode: "" });
+  const setResidenceField = (key: keyof typeof residence) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = key === "pincode" ? e.target.value.replace(/\D/g, "").slice(0, 6) : e.target.value;
+    setResidence(prev => ({ ...prev, [key]: value }));
+  };
   // District of the permanent (Aadhaar) pincode, to spot players representing another district
   const [nativeDistrict, setNativeDistrict] = useState<{ pincode: string, id: string, name: string } | null>(null);
 
@@ -379,6 +383,14 @@ const PlayerRegistrationForm = () => {
   const representsOtherDistrict = formData.representing === "DISTRICT" && !!native && !!formData.representingDistrictId && native.id !== formData.representingDistrictId;
   const isMinor = formData.dob.length === 10 && Number(formData.age) < 18;
   const selectedClub = clubs.find(c => c.id === formData.clubId);
+  const coachOptions = coaches.map(c => ({
+    value: c.id,
+    label: c.fullName,
+    detail: [c.permanentId || c.tempId, c.district?.name].filter(Boolean).join(" · "),
+    keywords: [c.tempId, c.mobileNumber].filter(Boolean).join(" "),
+  }));
+  // The root coach is saved by name, so each name is listed once
+  const rootCoachOptions = [...new Map(coachOptions.map(o => [o.label, { ...o, value: o.label }])).values()];
 
   const handleTalukChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const talukId = e.target.value;
@@ -537,9 +549,15 @@ const PlayerRegistrationForm = () => {
       return;
     }
 
-    if (!livesAtPermanentAddress && residentialAddress.trim().length < 5) {
-      setError("Please enter your residential address.");
-      return;
+    if (!livesAtPermanentAddress) {
+      if (!residence.address.trim() || !residence.city.trim() || !residence.state.trim()) {
+        setError("Please enter your full residential address, city and state.");
+        return;
+      }
+      if (!/^[1-9][0-9]{5}$/.test(residence.pincode)) {
+        setError("Please enter a valid 6-digit residential pincode.");
+        return;
+      }
     }
     const shownFields = [...ROOT_COACH_CONTACT, ...(selectedClub ? [] : CLUB_DETAILS), ...(isMinor ? GUARDIAN : [])];
     const wrongMobile = shownFields.find(f => f.type === "tel" && extras[f.key] && !/^[6-9][0-9]{9}$/.test(String(extras[f.key])));
@@ -583,7 +601,7 @@ const PlayerRegistrationForm = () => {
         body: JSON.stringify({
           ...formData,
           belt,
-          residentialAddress: livesAtPermanentAddress ? '' : residentialAddress,
+          residentialAddress: livesAtPermanentAddress ? '' : `${[residence.address, residence.city, residence.state].map(part => part.trim()).join(', ')} - ${residence.pincode}`,
           extraDetails,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
@@ -814,6 +832,10 @@ const PlayerRegistrationForm = () => {
                 </div>
 
                 <div className="lg:col-span-12">
+                  <ExtraFieldGrid fields={PLAYER_EMERGENCY} values={extras} onChange={setExtra} />
+                </div>
+
+                <div className="lg:col-span-12">
                   <OtpVerificationField
                     label="Email Address"
                     name="email"
@@ -888,21 +910,51 @@ const PlayerRegistrationForm = () => {
               </div>
             </fieldset>
             {!livesAtPermanentAddress && (
-              <InputField
-                label="Residential Address"
-                name="residentialAddress"
-                placeholder="Door No, Street, City, Pincode"
-                required
-                icon={MapPin}
-                maxLength={300}
-                value={residentialAddress}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setResidentialAddress(e.target.value)}
-              />
+              <>
+                <InputField
+                  label="Address"
+                  name="residentialAddress"
+                  placeholder="Door No, Street Name"
+                  required
+                  icon={MapPin}
+                  maxLength={180}
+                  value={residence.address}
+                  onChange={setResidenceField("address")}
+                />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <InputField
+                    label="City"
+                    name="residentialCity"
+                    placeholder="Enter City"
+                    required
+                    maxLength={50}
+                    value={residence.city}
+                    onChange={setResidenceField("city")}
+                  />
+                  <InputField
+                    label="State"
+                    name="residentialState"
+                    placeholder="Enter State"
+                    required
+                    maxLength={40}
+                    value={residence.state}
+                    onChange={setResidenceField("state")}
+                  />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <InputField
+                    label="Pincode"
+                    name="residentialPincode"
+                    placeholder="6 Digit Pincode"
+                    required
+                    maxLength={6}
+                    autoComplete="off"
+                    value={residence.pincode}
+                    onChange={setResidenceField("pincode")}
+                  />
+                </div>
+              </>
             )}
-          </FormSection>
-
-          <FormSection title="Emergency Contact & Health" hint="The person who answers the emergency mobile number above.">
-            <ExtraFieldGrid fields={PLAYER_EMERGENCY} values={extras} onChange={setExtra} />
           </FormSection>
 
           {/* Financial Info */}
@@ -1045,123 +1097,10 @@ const PlayerRegistrationForm = () => {
             </div>
           </section>
 
-          {/* Coach & Representation */}
-          <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+          {/* Coach & Representation: not overflow-hidden, so an open list can extend past the card */}
+          <section className="bg-white border border-orange-200 rounded-2xl shadow-sm [&>div:first-child]:rounded-t-2xl">
             <FormSectionHeader title="Coach & Representation" />
             <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Root coach: the first coach, by name (may not be registered) */}
-                <div className="flex flex-col gap-2 w-full">
-                  <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
-                    Root Coach <RequiredSymbol />
-                  </label>
-                  <input
-                    name="rootCoach"
-                    list="root-coach-names"
-                    value={formData.rootCoach}
-                    onChange={handleInputChange}
-                    placeholder="Name of the coach who first taught you"
-                    className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all"
-                  />
-                  <datalist id="root-coach-names">
-                    {coaches.map(c => <option key={c.id} value={c.fullName} />)}
-                  </datalist>
-                  <p className="text-xs text-gray-500">The coach who first taught you judo. Pick from the list or type the name.</p>
-                </div>
-
-                {/* Organization (club): optional */}
-                <div className="flex flex-col gap-2 w-full">
-                  <label className="text-sm font-semibold text-slate-800">Organization (Club) <span className="font-normal text-gray-400">(optional)</span></label>
-                  <select
-                    name="clubId"
-                    value={formData.clubId}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all text-gray-700"
-                  >
-                    <option value="">None</option>
-                    {clubs.map(c => (
-                      <option key={c.id} value={c.id}>{c.name}{c.district?.name ? ` — ${c.district.name}` : ""}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <ExtraFieldGrid fields={ROOT_COACH_CONTACT} values={extras} onChange={setExtra} />
-
-              {/* Club details: shown for a registered club, typed in for any other */}
-              {selectedClub ? (
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-orange-50 border border-orange-100 rounded-xl text-base">
-                  {[["President", selectedClub.president], ["Secretary", selectedClub.secretary], ["Email", selectedClub.email], ["Contact", selectedClub.mobileNumber]].map(([label, value]) => (
-                    <div key={label} className="min-w-0">
-                      <dt className="text-slate-600">{label}</dt>
-                      <dd className="font-semibold text-slate-900 break-words">{value || "Not given"}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
-                <div className="space-y-6">
-                  <p className="text-base text-slate-600">If your club is not in the list above, enter its details here.</p>
-                  <ExtraFieldGrid fields={CLUB_DETAILS} values={extras} onChange={setExtra} />
-                </div>
-              )}
-
-              {/* Current coach: a registered coach, searchable by name, Coach ID or mobile */}
-              <div className="flex flex-col gap-2 w-full">
-                <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
-                  Current Coach <RequiredSymbol />
-                </label>
-                {(() => {
-                  const selected = coaches.find(c => c.id === formData.coachId);
-                  if (selected) {
-                    return (
-                      <div className="flex items-center justify-between gap-4 p-4 bg-orange-50 border border-orange-100 rounded text-sm text-gray-700">
-                        <div>
-                          <p className="font-bold text-gray-900">{selected.fullName}</p>
-                          <p className="text-xs text-gray-500">
-                            {[selected.permanentId || selected.tempId, selected.district?.name].filter(Boolean).join(" · ")}
-                          </p>
-                        </div>
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, coachId: '' }))} className="text-xs font-bold text-brand-orange underline">
-                          Change
-                        </button>
-                      </div>
-                    );
-                  }
-                  const q = coachSearch.trim().toLowerCase();
-                  const matches = q.length < 2 ? [] : coaches.filter(c =>
-                    c.fullName?.toLowerCase().includes(q) ||
-                    c.tempId?.toLowerCase().includes(q) ||
-                    c.permanentId?.toLowerCase().includes(q) ||
-                    c.mobileNumber?.includes(q)
-                  ).slice(0, 8);
-                  return (
-                    <div className="relative">
-                      <input
-                        value={coachSearch}
-                        onChange={(e) => setCoachSearch(e.target.value)}
-                        placeholder="Search your coach by name, Coach ID or mobile number"
-                        className="w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all"
-                      />
-                      {q.length >= 2 && (
-                        <ul className="mt-1 border border-slate-200 rounded bg-white divide-y divide-gray-100 max-h-72 overflow-y-auto">
-                          {matches.map(c => (
-                            <li key={c.id}>
-                              <button type="button" onClick={() => { setFormData(prev => ({ ...prev, coachId: c.id })); setCoachSearch(""); }}
-                                className="w-full text-left px-4 py-2.5 text-sm hover:bg-orange-50">
-                                <span className="font-semibold text-gray-900">{c.fullName}</span>
-                                <span className="text-xs text-gray-500"> · {[c.permanentId || c.tempId, c.district?.name].filter(Boolean).join(" · ")}</span>
-                              </button>
-                            </li>
-                          ))}
-                          {matches.length === 0 && <li className="px-4 py-2.5 text-sm text-gray-500">No registered coach found. Ask your coach for their TNJA Coach ID.</li>}
-                        </ul>
-                      )}
-                    </div>
-                  );
-                })()}
-                <p className="text-xs text-gray-500">The coach who trains you now. They must be registered with TNJA.</p>
-              </div>
-
               {/* Representing: a district or a unit */}
               <div className="flex flex-col gap-4">
                 <label className="text-sm font-semibold text-slate-800 flex items-center gap-1">
@@ -1200,12 +1139,77 @@ const PlayerRegistrationForm = () => {
                 </div>
                 <p className="text-xs text-gray-500">Who you play for in tournaments. It can differ from the district you live in.</p>
               </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Root coach: the first coach, by name (may not be registered) */}
+                <SearchSelect
+                  label="Root Coach"
+                  required
+                  options={rootCoachOptions}
+                  value={formData.rootCoach}
+                  onChange={(rootCoach) => setFormData(prev => ({ ...prev, rootCoach }))}
+                  placeholder="Select your first coach"
+                  searchPlaceholder="Search or type the name"
+                  emptyText="Not in the list? Type the full name and choose it."
+                  allowTyped
+                  hint="The coach who first taught you judo. Pick from the list or type the name."
+                />
+
+                <SearchSelect
+                  label="Organization (Club)"
+                  optional
+                  options={clubs.map(c => ({
+                    value: c.id,
+                    label: c.name,
+                    detail: [c.permanentId || c.tempId, c.district?.name].filter(Boolean).join(" · "),
+                    keywords: c.tempId,
+                  }))}
+                  value={formData.clubId ?? ""}
+                  onChange={(clubId) => setFormData(prev => ({ ...prev, clubId }))}
+                  placeholder="Select your club"
+                  searchPlaceholder="Search club or district"
+                  emptyText="No club found. Choose None and enter its details below."
+                  noneLabel="None"
+                />
+              </div>
+
+              <ExtraFieldGrid fields={ROOT_COACH_CONTACT} values={extras} onChange={setExtra} />
+
+              {/* Club details: shown for a registered club, typed in for any other */}
+              {selectedClub ? (
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-orange-50 border border-orange-100 rounded-xl text-base">
+                  {[["President", selectedClub.president], ["Secretary", selectedClub.secretary], ["Email", selectedClub.email], ["Contact", selectedClub.mobileNumber]].map(([label, value]) => (
+                    <div key={label} className="min-w-0">
+                      <dt className="text-slate-600">{label}</dt>
+                      <dd className="font-semibold text-slate-900 break-words">{value || "Not given"}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <div className="space-y-6">
+                  <p className="text-base text-slate-600">If your club is not in the list above, enter its details here.</p>
+                  <ExtraFieldGrid fields={CLUB_DETAILS} values={extras} onChange={setExtra} />
+                </div>
+              )}
+
+              {/* Current coach: must be a registered coach */}
+              <SearchSelect
+                label="Current Coach"
+                required
+                options={coachOptions}
+                value={formData.coachId ?? ""}
+                onChange={(coachId) => setFormData(prev => ({ ...prev, coachId }))}
+                placeholder="Select your current coach"
+                searchPlaceholder="Search by name, Coach ID or mobile number"
+                emptyText="No registered coach found. Ask your coach for their TNJA Coach ID."
+                hint="The coach who trains you now. They must be registered with TNJA."
+              />
             </div>
           </section>
 
           <FormSection title="Judo Experience & Achievements">
             <ExtraFieldGrid fields={PLAYER_PRACTICE} values={extras} onChange={setExtra} />
-            <ExtraTableFields table={PLAYER_ACHIEVEMENTS} values={extras} onChange={setExtra} />
+            <ExtraListFields table={PLAYER_ACHIEVEMENTS} values={extras} onChange={setExtra} />
           </FormSection>
 
           <FormSection title="Supporting Documents">

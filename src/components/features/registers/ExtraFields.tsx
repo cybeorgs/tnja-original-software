@@ -1,13 +1,25 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { Asterisk, FileText, X } from "lucide-react";
+import { Asterisk, FileText, Plus, X } from "lucide-react";
 import FileUpload from "@/components/common/FileUpload";
+import { BeltSwatch } from "@/components/features/BeltEligibilityField";
+import { BELTS } from "@/lib/belts";
 import FormSectionHeader from "./FormSectionHeader";
-import type { ExtraDocument, ExtraField, ExtraTable, Extras, ExtraValue } from "./registrationExtras";
+import SearchSelect from "./SearchSelect";
+import type { ExtraDocument, ExtraField, ExtraRow, ExtraTable, Extras, ExtraValue } from "./registrationExtras";
 
 const BOX = "w-full px-4 py-3 bg-white border border-slate-300 rounded text-[20px] text-gray-900 focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15 transition-all placeholder:text-gray-400";
 const LABEL = "text-sm font-semibold text-slate-800 flex items-center gap-1";
+
+const BELT_OPTIONS = BELTS.map((b) => ({
+  value: b.value,
+  label: b.label,
+  // Dan grades are also found by "black belt"
+  keywords: b.group === "Dan grades" ? "black belt" : undefined,
+  icon: <BeltSwatch belt={b} />,
+}));
+const MAX_ENTRIES = 20;
 
 interface ExtrasProps {
   values: Extras;
@@ -17,7 +29,8 @@ interface ExtrasProps {
 /** A registration form card with its numbered heading. */
 export function FormSection({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
+    // Not overflow-hidden, so an open dropdown can extend past the card
+    <section className="bg-white border border-orange-200 rounded-2xl shadow-sm [&>div:first-child]:rounded-t-2xl">
       <FormSectionHeader title={title} />
       <div className="px-5 pb-6 sm:px-8 sm:pb-8 space-y-8">
         {hint && <p className="text-base text-slate-600">{hint}</p>}
@@ -37,6 +50,7 @@ interface FieldProps {
 function Field({ field, value, onChange, required }: FieldProps) {
   const id = useId();
   const text = typeof value === "string" ? value : "";
+  const [other, setOther] = useState(!!field.otherLabel && !!text && !field.options?.includes(text));
 
   if (field.type === "multi") {
     const chosen = Array.isArray(value) ? (value as string[]) : [];
@@ -57,6 +71,61 @@ function Field({ field, value, onChange, required }: FieldProps) {
           ))}
         </div>
       </fieldset>
+    );
+  }
+
+  if (field.type === "belt") {
+    return (
+      <SearchSelect
+        label={field.label}
+        required={required}
+        options={BELT_OPTIONS}
+        value={text}
+        onChange={onChange}
+        placeholder="Select your belt"
+        searchPlaceholder="Search belt or dan"
+        emptyText="No belt found."
+      />
+    );
+  }
+
+  if (field.type === "select" && field.otherLabel) {
+    return (
+      <>
+        <div className="flex flex-col gap-2 w-full">
+          <label htmlFor={id} className={LABEL}>
+            {field.label} {required && <Asterisk size={10} className="text-red-500 stroke-[4px]" />}
+          </label>
+          <select
+            id={id}
+            value={other ? "Other" : text}
+            onChange={(e) => {
+              // "Other" itself is kept until something is typed
+              setOther(e.target.value === "Other");
+              onChange(e.target.value);
+            }}
+            className={BOX}
+          >
+            <option value="">Select</option>
+            {field.options?.map((option) => <option key={option} value={option}>{option}</option>)}
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        {other && (
+          <div className="flex flex-col gap-2 w-full md:col-start-2">
+            <label htmlFor={`${id}-other`} className={LABEL}>{field.otherLabel}</label>
+            <input
+              id={`${id}-other`}
+              type="text"
+              value={text === "Other" ? "" : text}
+              placeholder={field.placeholder}
+              maxLength={50}
+              onChange={(e) => onChange(e.target.value || "Other")}
+              className={BOX}
+            />
+          </div>
+        )}
+      </>
     );
   }
 
@@ -120,6 +189,62 @@ export function ExtraTableFields({ table, values, onChange }: ExtrasProps & { ta
           </div>
         </fieldset>
       ))}
+    </div>
+  );
+}
+
+/** Like ExtraTableFields, but each row can hold several entries, e.g. two State medals. */
+export function ExtraListFields({ table, values, onChange }: ExtrasProps & { table: ExtraTable }) {
+  const data = (values[table.key] ?? {}) as Record<string, ExtraRow[]>;
+  return (
+    <div className="space-y-8">
+      {table.rows.map((row) => {
+        const entries = data[row.key]?.length ? data[row.key] : [{}];
+        const save = (next: ExtraRow[]) => onChange(table.key, { ...data, [row.key]: next });
+        return (
+          <fieldset key={row.key}>
+            <legend className="text-[19px] font-semibold text-slate-800 mb-3">{row.label}</legend>
+            <div className="space-y-4">
+              {entries.map((entry, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  <div className="grid flex-1 min-w-0 grid-cols-1 md:grid-cols-3 gap-4">
+                    {table.columns.map((column) => (
+                      <input
+                        key={column.key}
+                        aria-label={`${row.label} ${i + 1}: ${column.label}`}
+                        placeholder={column.label}
+                        maxLength={100}
+                        value={entry[column.key] ?? ""}
+                        onChange={(e) => save(entries.map((old, n) => (n === i ? { ...old, [column.key]: e.target.value } : old)))}
+                        className={BOX}
+                      />
+                    ))}
+                  </div>
+                  {entries.length > 1 && (
+                    <button
+                      type="button"
+                      aria-label={`Remove ${row.label} ${i + 1}`}
+                      onClick={() => save(entries.filter((_, n) => n !== i))}
+                      className="shrink-0 p-2 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <X size={20} />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+            {entries.length < MAX_ENTRIES && (
+              <button
+                type="button"
+                onClick={() => save([...entries, {}])}
+                className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-orange text-base font-semibold text-brand-orange hover:bg-orange-50 transition-colors"
+              >
+                <Plus size={18} /> Add another {row.label} achievement
+              </button>
+            )}
+          </fieldset>
+        );
+      })}
     </div>
   );
 }

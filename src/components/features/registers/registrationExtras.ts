@@ -4,8 +4,10 @@
 export interface ExtraField {
   key: string;
   label: string;
-  type?: "text" | "textarea" | "tel" | "email" | "date" | "select" | "multi";
+  type?: "text" | "textarea" | "tel" | "email" | "date" | "select" | "multi" | "belt";
   options?: string[];
+  /** Adds "Other" to a select; choosing it opens a text box with this label, and the typed text is saved */
+  otherLabel?: string;
   placeholder?: string;
   /** Takes the full width of the section */
   wide?: boolean;
@@ -18,8 +20,11 @@ export interface ExtraTable {
   columns: { key: string; label: string }[];
 }
 
+/** One filled-in row of a table, by column key */
+export type ExtraRow = Record<string, string>;
+
 export interface ExtraDocument { type: string; url: string }
-export type ExtraValue = string | boolean | string[] | ExtraDocument[] | Record<string, Record<string, string>>;
+export type ExtraValue = string | boolean | string[] | ExtraDocument[] | Record<string, ExtraRow | ExtraRow[]>;
 export type Extras = Record<string, ExtraValue | undefined>;
 
 const LEVELS = [
@@ -31,13 +36,7 @@ const LEVELS = [
 // ── Player ──
 export const PLAYER_PRACTICE: ExtraField[] = [
   // Sent as the player's own belt field, not in extraDetails
-  {
-    key: "belt", label: "Present Judo Grade / Belt", type: "select",
-    options: [
-      "White", "Yellow", "Orange", "Green", "Blue", "Brown",
-      "Black - 1st Dan", "Black - 2nd Dan", "Black - 3rd Dan", "Black - 4th Dan", "Black - 5th Dan", "Black - 6th Dan and above",
-    ],
-  },
+  { key: "belt", label: "Present Judo Grade / Belt", type: "belt" },
   { key: "yearsOfPractice", label: "Years of Judo Practice", placeholder: "e.g., 3" },
 ];
 export const PLAYER_ACHIEVEMENTS: ExtraTable = {
@@ -48,7 +47,10 @@ export const PLAYER_ACHIEVEMENTS: ExtraTable = {
 };
 export const PLAYER_EMERGENCY: ExtraField[] = [
   { key: "emergencyContactName", label: "Emergency Contact Person", placeholder: "Name" },
-  { key: "emergencyContactRelation", label: "Relationship", placeholder: "e.g., Father, Mother, Guardian" },
+  {
+    key: "emergencyContactRelation", label: "Relationship", type: "select", otherLabel: "Please Specify Relationship", placeholder: "e.g., Cousin, Neighbour",
+    options: ["Father", "Mother", "Guardian", "Brother", "Sister", "Husband", "Wife", "Grandfather", "Grandmother", "Uncle", "Aunt", "Friend"],
+  },
   { key: "allergies", label: "Known Allergies / Important Information", type: "textarea", placeholder: "Anything the organisers should know in an emergency", wide: true },
 ];
 export const ROOT_COACH_CONTACT: ExtraField[] = [

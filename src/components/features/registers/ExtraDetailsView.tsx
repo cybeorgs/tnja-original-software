@@ -1,5 +1,5 @@
 import { FileText } from "lucide-react";
-import { ALL_EXTRA_FIELDS, ALL_EXTRA_TABLES, type ExtraDocument, type Extras } from "./registrationExtras";
+import { ALL_EXTRA_FIELDS, ALL_EXTRA_TABLES, type ExtraDocument, type ExtraRow, type Extras } from "./registrationExtras";
 
 interface ExtraDetailsViewProps {
   details: Extras;
@@ -29,17 +29,17 @@ export default function ExtraDetailsView({ details }: ExtraDetailsViewProps) {
         </dl>
       )}
       {tables.map((t) => {
-        const data = details[t.key] as Record<string, Record<string, string>>;
+        const data = details[t.key] as Record<string, ExtraRow | ExtraRow[]>;
         return (
           <div key={t.key}>
             <h4 className="font-bold text-slate-800 mb-2">{t.label}</h4>
             <ul className="space-y-1.5">
-              {t.rows.filter((r) => data[r.key]).map((r) => (
-                <li key={r.key} className="text-slate-800 break-words">
+              {t.rows.filter((r) => data[r.key]).flatMap((r) => [data[r.key]].flat().map((entry, i) => (
+                <li key={`${r.key}-${i}`} className="text-slate-800 break-words">
                   <span className="font-semibold text-slate-500">{r.label}: </span>
-                  {t.columns.map((c) => data[r.key][c.key]).filter(Boolean).join(" · ")}
+                  {t.columns.map((c) => entry[c.key]).filter(Boolean).join(" · ")}
                 </li>
-              ))}
+              )))}
             </ul>
           </div>
         );

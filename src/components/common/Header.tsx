@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Button from "./Button";
+import { dashboardHref } from "@/lib/dashboardHref";
 import { TNJA_LOGO, TNJA_LOGO_WIDTH, TNJA_LOGO_HEIGHT } from "@/constants/brand";
 
 const Header = () => {
@@ -121,8 +122,9 @@ const Header = () => {
                 sizes="(max-width: 768px) 100vw, 100px"
                 className="w-auto h-12 md:h-16 object-contain transition-transform group-hover:scale-105"
               />
-              <span className="block xl:hidden text-[9px] xs:text-[10px] sm:text-sm font-[900] text-brand-orange tracking-wider leading-tight uppercase whitespace-nowrap">
-                TAMIL NADU JUDO ASSOCIATION 329/2017
+              <span className="block xl:hidden text-[clamp(12px,4.3vw,19px)] sm:text-lg font-[900] text-brand-orange leading-tight uppercase whitespace-nowrap">
+                {/* Two lines on phones, so the name can be large */}
+                Tamil Nadu Judo <br className="sm:hidden" />Association 329/2017
               </span>
             </Link>
           </div>
@@ -196,13 +198,7 @@ const Header = () => {
             <div className="hidden lg:flex items-center gap-3">
               {isLoggedIn ? (
                 <Link 
-                  href={
-                    userStatus === "REJECTED" 
-                      ? "/dashboard/resubmit" 
-                      : userRole === "MEMBER"
-                        ? "/dashboard/member"
-                        : "/dashboard/admin"
-                  }
+                  href={dashboardHref(userRole, userStatus)}
                   className="flex items-center gap-2 px-4 py-2 bg-orange-50 text-brand-orange rounded-full border border-orange-100 hover:bg-orange-100 transition-all font-bold text-sm shadow-sm"
                 >
                   <div className="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white text-xs">
@@ -281,13 +277,7 @@ const Header = () => {
             <div className="flex flex-col gap-3 mt-2">
               {isLoggedIn ? (
                 <Link 
-                  href={
-                    userStatus === "REJECTED" 
-                      ? "/dashboard/resubmit" 
-                      : userRole === "MEMBER"
-                        ? "/dashboard/member"
-                        : "/dashboard/admin"
-                  }
+                  href={dashboardHref(userRole, userStatus)}
                   className="flex items-center gap-3 p-4 bg-orange-50 rounded-2xl border border-orange-100"
                   onClick={() => setIsMenuOpen(false)}
                 >
