@@ -146,6 +146,18 @@ export function useOtpVerification(channel: Channel) {
   };
 }
 
+/** Whether the server insists on a verified mobile number. It doesn't while SMS isn't set up, so forms must not either. */
+export function useMobileOtpRequired() {
+  const [required, setRequired] = useState(false);
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:9000/api'}/auth/mobile-otp/status`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setRequired(!!data?.required))
+      .catch(() => {});
+  }, []);
+  return required;
+}
+
 interface OtpVerificationFieldProps {
   label: string;
   name: string;

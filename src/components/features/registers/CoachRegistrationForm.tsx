@@ -12,7 +12,7 @@ import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
 import { FormSection, ExtraFieldGrid, ExtraTableFields, ExtraDocuments, ConsentCheckbox } from './ExtraFields';
 import { COACH_APPLICATION, COACH_CERTIFICATION, COACH_EDUCATION, COACH_EXPERIENCE, COACH_ACHIEVEMENTS, COACH_REFERENCES, COACH_ADDITIONAL, COACH_DOCUMENTS, type Extras, type ExtraValue } from './registrationExtras';
-import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
+import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
@@ -250,6 +250,8 @@ const CoachRegistrationForm = () => {
   const [error, setError] = useState<string | null>(null);
   
   const emailOtp = useOtpVerification('email');
+  const mobileOtp = useOtpVerification('mobile');
+  const mobileOtpRequired = useMobileOtpRequired();
   
   const [districts, setDistricts] = useState<{id: string, name: string}[]>([]);
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
@@ -459,6 +461,10 @@ const CoachRegistrationForm = () => {
       setError("Please enter a valid 10-digit mobile number.");
       return;
     }
+    if (mobileOtpRequired && !mobileOtp.verified) {
+      setError("Please verify your Mobile Number before submitting.");
+      return;
+    }
     if (!/^[6-9][0-9]{9}$/.test(formData.emergencyMobileNumber)) {
       setError("Please enter a valid 10-digit emergency mobile number.");
       return;
@@ -491,7 +497,8 @@ const CoachRegistrationForm = () => {
           extraDetails: extras,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
-          emailVerificationToken: emailOtp.verificationToken
+          emailVerificationToken: emailOtp.verificationToken,
+          mobileVerificationToken: mobileOtp.verificationToken
         }),
       });
 
@@ -699,14 +706,13 @@ const CoachRegistrationForm = () => {
                   />
                 </div>
                 <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <InputField
+                  <OtpVerificationField
                     label="Mobile Number"
                     name="mobileNumber"
                     placeholder="10 Digit Mobile"
                     value={formData.mobileNumber}
                     onChange={handleInputChange}
-                    required
-                    maxLength={10}
+                    otp={mobileOtp}
                   />
                   <InputField 
                     label="Alternate Mobile" 

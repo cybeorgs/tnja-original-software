@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import EventBannerField from "@/components/common/EventBannerField";
-import MapLinkField, { MapLink } from "@/components/common/MapLinkField";
+import MapLinkField from "@/components/common/MapLinkField";
 import ParticipantTypesPicker, { eventParticipantTypes, participantTypesLabel } from "@/components/common/ParticipantTypesPicker";
-import EventScheduleFields, { EVENT_GENDER_OPTIONS, eventDateRangeLabel, eventGenderLabel } from "@/components/common/EventScheduleFields";
+import EventScheduleFields, { EVENT_GENDER_OPTIONS } from "@/components/common/EventScheduleFields";
 import {
   Calendar,
   Plus,
@@ -17,7 +19,7 @@ import {
   Loader2,
   ChevronDown,
   Video,
-  User,
+  Users,
   Pencil
 } from "lucide-react";
 
@@ -39,6 +41,7 @@ const STATUS_STYLE: Record<string, { label: string; text: string; icon: React.Re
 const LEVEL_LABEL: Record<string, string> = { CLUB: "Club", DISTRICT: "District", ZONE: "Zone", STATE: "State", NATIONAL: "National" };
 
 export default function EventsPage() {
+  const router = useRouter();
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [filter, setFilter] = useState("ALL");
   const [zoneFilter, setZoneFilter] = useState("ALL");
@@ -53,7 +56,6 @@ export default function EventsPage() {
   const [eventSections, setEventSections] = useState<string[]>([]);
   const [sectionOpen, setSectionOpen] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [selectedEvent, setSelectedEvent] = useState<any | null>(null);
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState<any | null>(null);
@@ -483,7 +485,7 @@ export default function EventsPage() {
                       layout
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      onClick={() => setSelectedEvent(event)}
+                      onClick={() => router.push(`/dashboard/admin/events/${event.id}`)}
                       className={`group relative bg-white border border-slate-200 rounded-2xl overflow-hidden cursor-pointer hover:border-brand-orange hover:shadow-md transition-all ${isPast ? "opacity-75" : ""}`}
                     >
                       {event.bannerImage ? (
@@ -542,6 +544,15 @@ export default function EventsPage() {
                           {st.icon}
                           {event.status === "APPROVED" && event.approvedBy ? `Approved by ${event.approvedBy}` : st.label}
                         </span>
+                        {event.status !== "PENDING" && (
+                          <Link
+                            href={`/dashboard/admin/events/${event.id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:underline"
+                          >
+                            <Users size={14} /> {event.joined ?? 0} joined · View details
+                          </Link>
+                        )}
                         {event.status === "PENDING" && (
                           <div className="flex items-center gap-1.5">
                             <button
@@ -1069,130 +1080,6 @@ export default function EventsPage() {
                   </button>
                 </div>
               </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* Event Details Modal */}
-      <AnimatePresence>
-        {selectedEvent && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm">
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-2xl p-10 shadow-2xl overflow-y-auto max-h-[90vh]"
-            >
-              <div className="flex justify-between items-start mb-6">
-                <div>
-                  <span className="inline-block px-3 py-1.5 bg-[#FFEEDC] text-black text-[12px] font-bold rounded-md mb-2">
-                    {selectedEvent.eventSection || "Event"}
-                  </span>
-                  <h2 className="text-3xl font-extrabold text-slate-900 leading-tight">{selectedEvent.title}</h2>
-                </div>
-                <button
-                  onClick={() => setSelectedEvent(null)}
-                  className="p-2 bg-slate-100 text-slate-400 hover:text-red-500 rounded-full transition-all cursor-pointer"
-                >
-                  <XCircle size={28} />
-                </button>
-              </div>
-
-              {/* Event Cover / Banner Preview */}
-              <div
-                className="h-40 rounded-3xl mb-8 relative overflow-hidden flex items-end p-6 border-b-[4px] border-[#FFDA00]"
-                style={{ background: selectedEvent.color ? `linear-gradient(135deg, ${selectedEvent.color}dd, ${selectedEvent.color}88, ${selectedEvent.color}44)` : "linear-gradient(135deg, #1e1b4b, #7c3aed, #FF7400)" }}
-              >
-                <div className="absolute inset-0 bg-black/20"></div>
-                <div className="absolute inset-0 backdrop-blur-[1px]"></div>
-                <div className="relative z-10 text-white font-bold text-sm bg-black/30 backdrop-blur-md px-4 py-2 rounded-xl">
-                  {selectedEvent.level} Level Event
-                </div>
-              </div>
-
-              {/* Grid Info */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 bg-slate-50 p-6 rounded-3xl border border-slate-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
-                    <Calendar size={20} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Date</p>
-                    <p className="text-sm font-bold text-slate-700">{eventDateRangeLabel(selectedEvent.date, selectedEvent.endDate)}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
-                    <MapPin size={20} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Venue</p>
-                    <p className="text-sm font-bold text-slate-700">{selectedEvent.location}</p>
-                    <MapLink href={selectedEvent.mapLink} className="mt-0.5" />
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
-                    <User size={20} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Eligible Participants</p>
-                    <p className="text-sm font-bold text-slate-700">{participantTypesLabel(eventParticipantTypes(selectedEvent))}</p>
-                    <p className="text-xs font-semibold text-slate-500 mt-0.5">Gender: {eventGenderLabel(selectedEvent.gender)}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
-                    <span className="font-bold text-md text-brand-orange">₹</span>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Entry Fee</p>
-                    <p className="text-sm font-bold text-slate-700">{selectedEvent.isPaid ? `₹ ${selectedEvent.entryFee}` : 'Free Entry'}</p>
-                  </div>
-                </div>
-
-                {selectedEvent.meetingLink && (
-                  <div className="flex items-center gap-3 md:col-span-2 border-t pt-4 mt-2">
-                    <div className="w-10 h-10 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
-                      <Video size={20} />
-                    </div>
-                    <div className="flex-grow">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Online Meeting Link</p>
-                      <a
-                        href={selectedEvent.meetingLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-bold text-orange-600 hover:text-orange-700 hover:underline break-all"
-                      >
-                        {selectedEvent.meetingLink}
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Description */}
-              <div className="mb-8">
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Event Details & Description</h4>
-                <div className="bg-slate-50 border border-slate-100 rounded-3xl p-6 text-sm text-slate-600 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-wrap">
-                  {selectedEvent.description || "No description provided."}
-                </div>
-              </div>
-
-              {/* Close Button */}
-              <div className="flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setSelectedEvent(null)}
-                  className="w-full py-4 bg-slate-100 text-slate-600 rounded-2xl hover:bg-slate-200 transition-all font-semibold cursor-pointer"
-                >
-                  Close Details
-                </button>
-              </div>
             </motion.div>
           </div>
         )}

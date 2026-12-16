@@ -13,7 +13,7 @@ import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
 import { FormSection, ExtraFieldGrid, ExtraListFields, ExtraDocuments, ConsentCheckbox } from './ExtraFields';
 import { PLAYER_PRACTICE, PLAYER_ACHIEVEMENTS, PLAYER_EMERGENCY, ROOT_COACH_CONTACT, CLUB_DETAILS, GUARDIAN, STUDENT_DOCUMENTS, WORKING_DOCUMENTS, type Extras, type ExtraValue } from './registrationExtras';
 import SearchSelect from './SearchSelect';
-import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
+import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
@@ -254,14 +254,7 @@ const PlayerRegistrationForm = () => {
 
   const emailOtp = useOtpVerification('email');
   const mobileOtp = useOtpVerification('mobile');
-  // The backend skips mobile verification while SMS isn't set up, so the form must not insist on it then.
-  const [mobileOtpRequired, setMobileOtpRequired] = useState(false);
-  useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:9000/api'}/auth/mobile-otp/status`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setMobileOtpRequired(!!data?.required))
-      .catch(() => {});
-  }, []);
+  const mobileOtpRequired = useMobileOtpRequired();
 
   const [districts, setDistricts] = useState<{ id: string, name: string }[]>([]);
   const [taluks, setTaluks] = useState<{ id: string, name: string }[]>([]);

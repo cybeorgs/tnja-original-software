@@ -10,7 +10,7 @@ import FormSectionHeader from './FormSectionHeader';
 import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
-import OtpVerificationField, { useOtpVerification } from './OtpVerificationField';
+import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
@@ -274,6 +274,8 @@ const MemberRegistrationForm = () => {
   const [error, setError] = useState<string | null>(null);
 
   const emailOtp = useOtpVerification('email');
+  const mobileOtp = useOtpVerification('mobile');
+  const mobileOtpRequired = useMobileOtpRequired();
   
   const [districts, setDistricts] = useState<{id: string, name: string}[]>([]);
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
@@ -436,6 +438,10 @@ const MemberRegistrationForm = () => {
       setError("Please enter a valid 10-digit mobile number.");
       return;
     }
+    if (mobileOtpRequired && !mobileOtp.verified) {
+      setError("Please verify your Mobile Number before submitting.");
+      return;
+    }
     if (!/^[6-9][0-9]{9}$/.test(formData.emergencyMobileNumber)) {
       setError("Please enter a valid 10-digit emergency mobile number.");
       return;
@@ -462,7 +468,8 @@ const MemberRegistrationForm = () => {
           ...formData,
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
-          emailVerificationToken: emailOtp.verificationToken
+          emailVerificationToken: emailOtp.verificationToken,
+          mobileVerificationToken: mobileOtp.verificationToken
         }),
       });
 
@@ -646,14 +653,13 @@ const MemberRegistrationForm = () => {
                 </div>
 
                 <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <InputField
+                  <OtpVerificationField
                     label="Mobile Number"
                     name="mobileNumber"
                     placeholder="Enter Your Mobile"
                     value={formData.mobileNumber}
                     onChange={handleInputChange}
-                    required
-                    maxLength={10}
+                    otp={mobileOtp}
                   />
                   <InputField 
                     label="Alternate Mobile" 

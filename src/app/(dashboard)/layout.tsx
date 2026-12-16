@@ -724,7 +724,7 @@ export default function DashboardLayout({
               <Menu size={20} />
             </button>
             <h2 className="text-lg md:text-xl font-semibold text-slate-800 truncate">
-              {pathname === "/dashboard/profile" ? "My Profile" : pathname === "/dashboard/settings" ? "Settings" : currentNavItems.find(i => i.href === pathname)?.name || "Dashboard"}
+              {pathname === "/dashboard/profile" ? "My Profile" : pathname === "/dashboard/settings" ? "Settings" : (currentNavItems.find(i => i.href === pathname) ?? currentNavItems.find(i => i.href.split("/").length > 3 && pathname.startsWith(`${i.href}/`)))?.name || "Dashboard"}
             </h2>
           </div>
           

@@ -8,6 +8,7 @@ import { ClubRegistrationData } from '@/types/registration';
 import FileUpload from '@/components/common/FileUpload';
 import FormSectionHeader from './FormSectionHeader';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
+import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 
 const RequiredSymbol = () => <Asterisk size={10} className="text-red-500 stroke-[4px]" />;
 
@@ -73,6 +74,9 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const mobileOtp = useOtpVerification('mobile');
+  const mobileOtpRequired = useMobileOtpRequired();
 
   const [districts, setDistricts] = useState<{id: string, name: string}[]>([]);
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
@@ -225,6 +229,15 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
       return;
     }
 
+    if (!/^[6-9][0-9]{9}$/.test(formData.mobileNumber)) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (!isResubmit && mobileOtpRequired && !mobileOtp.verified) {
+      setError("Please verify your Mobile Number before submitting.");
+      return;
+    }
+
     // --- Player Count Validation ---
     const totalPlayers = Number(formData.noOfStudents) || 0;
     const totalMale = Number(formData.maleStudents) || 0;
@@ -274,7 +287,7 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
       const response = await fetch(endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ role: "CLUB", ...formData }),
+        body: JSON.stringify({ role: "CLUB", ...formData, mobileVerificationToken: mobileOtp.verificationToken }),
       });
 
       const result = await response.json();
@@ -386,14 +399,13 @@ const ClubRegistrationForm = ({ initialData = null, isResubmit = false }: { init
                   value={formData.clubName}
                   onChange={handleInputChange}
                 />
-                <InputField 
-                  label="Club Mobile Number" 
-                  name="mobileNumber" 
-                  placeholder="Enter Club Mobile Number" 
-                  required 
-                  maxLength={10}
+                <OtpVerificationField
+                  label="Club Mobile Number"
+                  name="mobileNumber"
+                  placeholder="Enter Club Mobile Number"
                   value={formData.mobileNumber}
                   onChange={handleInputChange}
+                  otp={mobileOtp}
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <InputField 
