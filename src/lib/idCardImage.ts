@@ -1,4 +1,6 @@
+import JsBarcode from "jsbarcode";
 import { TNJA_LOGO } from "@/constants/brand";
+import { compactId } from "@/lib/tnjaId";
 
 /** What GET /auth/id-card returns for a user whose permanent ID has been issued. */
 export interface IdCard {
@@ -32,6 +34,13 @@ const loadImage = (src: string) =>
     img.onerror = () => resolve(null);
     img.src = src;
   });
+
+/** Code 128 bars for a text, as a string of 1 (bar) and 0 (gap). */
+const barcodeBars = (text: string) => {
+  const result: { encodings?: { data: string }[] } = {};
+  JsBarcode(result, text, { format: "CODE128" });
+  return (result.encodings ?? []).map((part) => part.data).join("");
+};
 
 /** Draws the card. A photo that is missing or won't load is replaced by the person's initial. */
 export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
@@ -79,14 +88,14 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
 
   // Header
   ctx.fillStyle = orange;
-  ctx.fillRect(0, 0, ID_CARD_WIDTH, 128);
-  panel(36, 14, 112, 100, 18, "#fff");
-  if (logo) ctx.drawImage(logo, 44, 20, 96, 88);
-  write("TAMIL NADU JUDO ASSOCIATION", 172, 66, 44, "#fff", 800);
-  write("Reg. No. 329/2017", 172, 102, 25, "#fff", 800, 500);
+  ctx.fillRect(0, 0, ID_CARD_WIDTH, 112);
+  panel(36, 8, 108, 96, 18, "#fff");
+  if (logo) ctx.drawImage(logo, 43, 13, 94, 86);
+  write("TAMIL NADU JUDO ASSOCIATION", 172, 58, 44, "#fff", 800);
+  write("Reg. No. 329/2017", 172, 93, 25, "#fff", 800, 500);
 
   // Photo, cropped to fill its box and keeping the head (top) in view
-  const box = { x: 36, y: 156, w: 230, h: 280 };
+  const box = { x: 36, y: 130, w: 230, h: 270 };
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(box.x, box.y, box.w, box.h, 20);
@@ -100,7 +109,7 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
     ctx.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) * 0.2, sw, sh, box.x, box.y, box.w, box.h);
   } else {
     ctx.textAlign = "center";
-    write(card.name.charAt(0).toUpperCase(), box.x + box.w / 2, box.y + 180, 120, orange, box.w);
+    write(card.name.charAt(0).toUpperCase(), box.x + box.w / 2, box.y + 175, 120, orange, box.w);
   }
   ctx.restore();
   ctx.lineWidth = 4;
@@ -110,24 +119,24 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
   ctx.stroke();
 
   // Player / Coach / ... under the photo
-  panel(box.x, 454, box.w, 50, 25, orange);
+  panel(box.x, 414, box.w, 48, 24, orange);
   ctx.textAlign = "center";
-  write(card.title, box.x + box.w / 2, 488, 24, "#fff", box.w - 28);
+  write(card.title, box.x + box.w / 2, 446, 24, "#fff", box.w - 28);
   ctx.textAlign = "left";
 
   // Details
   const left = 304;
   const width = ID_CARD_WIDTH - left - 36;
-  write(card.name, left, 192, 40, dark, width);
-  write(`ID: ${card.id}`, left, 236, 31, orange, width);
+  write(card.name, left, 164, 40, dark, width);
+  write(`ID: ${card.id}`, left, 206, 31, orange, width);
   card.rows.forEach((row, i) => {
-    const y = 286 + i * 39;
+    const y = 252 + i * 36;
     write(row.label, left, y, 23, grey, 190, 400);
     write(`:  ${row.value || "Not given"}`, left + 196, y, 25, dark, width - 196);
   });
 
   // Address: up to two lines, in the largest size that fits all of it (the pincode comes last)
-  write("Permanent Address", left, 486, 23, grey, width, 400);
+  write("Permanent Address", left, 434, 23, grey, width, 400);
   const words = (card.address || "Not given").split(/\s+/);
   const wrap = () =>
     words.reduce<string[]>((lines, word) => {
@@ -143,16 +152,28 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
     lines = wrap();
   }
   if (lines.length > 2) lines = [lines[0], lines.slice(1).join(" ")];
-  lines.forEach((line, i) => write(line, left, 518 + i * 31, addressSize, dark, width));
+  lines.forEach((line, i) => write(line, left, 463 + i * 29, addressSize, dark, width));
+
+  // Barcode of the ID, for attendance scanners. Whole pixels per bar keep the edges sharp, and the white space beside it is part of the code.
+  const code = compactId(card.id);
+  const bars = barcodeBars(code);
+  const barWidth = Math.max(2, Math.min(4, Math.floor(560 / bars.length)));
+  const barcodeX = 56;
+  ctx.fillStyle = "#000";
+  [...bars].forEach((bar, i) => bar === "1" && ctx.fillRect(barcodeX + i * barWidth, 504, barWidth, 66));
+  ctx.textAlign = "center";
+  write(code, barcodeX + (bars.length * barWidth) / 2, 592, 21, dark, 400);
+  if (card.validUntil) {
+    const until = new Date(card.validUntil).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+    ctx.textAlign = "right";
+    write("Valid till", ID_CARD_WIDTH - 36, 536, 22, grey, 260, 400);
+    write(until, ID_CARD_WIDTH - 36, 570, 28, dark, 260);
+  }
 
   // Footer
   ctx.fillStyle = dark;
-  ctx.fillRect(0, 572, ID_CARD_WIDTH, 66);
-  if (card.validUntil) {
-    const until = new Date(card.validUntil).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
-    write(`Valid till: ${until}`, 36, 614, 25, "#fff", 460);
-  }
-  ctx.textAlign = "right";
-  write("tnja-329-2017.in", ID_CARD_WIDTH - 36, 614, 25, "#fff", 400, 400);
+  ctx.fillRect(0, 602, ID_CARD_WIDTH, 36);
+  ctx.textAlign = "center";
+  write("tnja-329-2017.in", ID_CARD_WIDTH / 2, 627, 21, "#fff", 400, 400);
   ctx.textAlign = "left";
 }

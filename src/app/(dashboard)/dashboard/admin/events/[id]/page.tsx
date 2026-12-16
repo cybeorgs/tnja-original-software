@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Calendar, IndianRupee, Loader2, MapPin, Search, User, Users, Video } from "lucide-react";
+import { ArrowLeft, Calendar, Check, IndianRupee, Loader2, MapPin, ScanLine, Search, User, Users, Video } from "lucide-react";
 import { MapLink } from "@/components/common/MapLinkField";
 import { eventDateRangeLabel, eventGenderLabel } from "@/components/common/EventScheduleFields";
 import { eventParticipantTypes, participantTypesLabel } from "@/components/common/ParticipantTypesPicker";
+import { compactId } from "@/lib/tnjaId";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
 
@@ -21,6 +22,8 @@ interface Participant {
   mobileNumber: string | null;
   amountPaid: number;
   joinedAt: string;
+  /** When they were marked in at the event; null = not in */
+  checkedInAt: string | null;
 }
 
 interface EventDetails {
@@ -64,6 +67,7 @@ const STATUS: Record<string, { label: string; className: string }> = {
 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const joinedOn = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const timeIn = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const titleCase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 function Info({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
@@ -78,6 +82,19 @@ function Info({ icon, label, children }: { icon: React.ReactNode; label: string;
   );
 }
 
+async function loadEvent(id: string): Promise<EventDetails> {
+  const res = await fetch(`${API_BASE}/events/${id}/participants`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || "Could not load this event");
+  return body;
+}
+
+const NOTICE_STYLE = {
+  ok: "bg-emerald-50 text-emerald-800",
+  warn: "bg-amber-50 text-amber-800",
+  error: "bg-red-50 text-red-700",
+};
+
 /** One event: its details, how many people joined, what was collected, and who they are. */
 export default function EventDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -85,16 +102,61 @@ export default function EventDetailsPage() {
   const [error, setError] = useState("");
   const [type, setType] = useState<PersonType | "ALL">("ALL");
   const [search, setSearch] = useState("");
+  const [attendance, setAttendance] = useState<"ALL" | "IN" | "NOT_IN">("ALL");
+  const [savingIds, setSavingIds] = useState<string[]>([]);
+  const [notice, setNotice] = useState<{ tone: "ok" | "warn" | "error"; text: string } | null>(null);
+  const [scan, setScan] = useState("");
+  const scanRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch(`${API_BASE}/events/${id}/participants`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
-      .then(async (res) => {
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || "Could not load this event");
-        setData(body);
-      })
+    loadEvent(id)
+      .then(setData)
       .catch((err: Error) => setError(err.message || "Could not load this event"));
   }, [id]);
+
+  const markAttendance = async (person: Participant, present: boolean) => {
+    setSavingIds((ids) => [...ids, person.id]);
+    setNotice(null);
+    try {
+      const res = await fetch(`${API_BASE}/events/${id}/participants/${person.id}/attendance`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}` },
+        body: JSON.stringify({ present }),
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error);
+      setData((prev) => prev && {
+        ...prev,
+        participants: prev.participants.map((p) => (p.id === person.id ? { ...p, checkedInAt: body.checkedInAt } : p)),
+      });
+      setNotice({ tone: present ? "ok" : "warn", text: present ? `${person.name} is in` : `${person.name} is marked as not in` });
+    } catch (err) {
+      setNotice({ tone: "error", text: `${person.name} was not saved. ${(err instanceof Error && err.message) || "Please try again."}` });
+    } finally {
+      setSavingIds((ids) => ids.filter((saving) => saving !== person.id));
+    }
+  };
+
+  /** A barcode scanner types the ID and presses Enter. Scanning only ever marks someone in. */
+  const handleScan = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = compactId(scan);
+    setScan("");
+    scanRef.current?.focus();
+    if (!code || !data) return;
+    const find = (people: Participant[]) => people.find((p) => p.tnjaId && compactId(p.tnjaId) === code);
+    let person = find(data.participants);
+    if (!person) {
+      // They may have joined after this page was opened
+      const latest = await loadEvent(id).catch(() => null);
+      if (!latest) return setNotice({ tone: "error", text: `${code} could not be checked. Please scan again.` });
+      setData(latest);
+      person = find(latest.participants);
+    }
+    if (!person) return setNotice({ tone: "error", text: `${code} has not joined this event` });
+    if (person.checkedInAt) return setNotice({ tone: "warn", text: `${person.name} is already in (${timeIn(person.checkedInAt)})` });
+    await markAttendance(person, true);
+  };
 
   const back = (
     <Link href="/dashboard/admin/events" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-brand-orange">
@@ -113,9 +175,11 @@ export default function EventDetailsPage() {
   const status = STATUS[event.status] ?? STATUS.PENDING;
   const where = event.district?.name ?? event.zoneId;
   const count = (t: PersonType) => participants.filter((p) => p.type === t).length;
+  const inCount = participants.filter((p) => p.checkedInAt).length;
   const query = search.trim().toLowerCase();
   const shown = participants.filter((p) =>
     (type === "ALL" || p.type === type) &&
+    (attendance === "ALL" || (attendance === "IN") === !!p.checkedInAt) &&
     (!query || [p.name, p.tnjaId, p.district, p.mobileNumber].some((v) => v?.toLowerCase().includes(query)))
   );
 
@@ -159,9 +223,11 @@ export default function EventDetailsPage() {
       </section>
 
       {/* Numbers */}
-      <section className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: "Total joined", value: participants.length, main: true },
+          { label: "In (present)", value: inCount, main: true },
+          { label: "Not in", value: participants.length - inCount, main: true },
           ...TYPES.map((t) => ({ label: t.plural, value: count(t.id), main: false })),
           { label: "Fees collected", value: rupees(collected), main: false },
         ].map((tile) => (
@@ -172,14 +238,53 @@ export default function EventDetailsPage() {
         ))}
       </section>
 
+      {/* Attendance */}
+      {event.status === "APPROVED" && participants.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 space-y-4">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800">
+            <ScanLine size={20} className="text-brand-orange" /> Attendance
+          </h2>
+          <form onSubmit={handleScan} className="space-y-2">
+            <label htmlFor="scan" className="block text-sm text-slate-600">Click the box, then scan the barcode on the ID card. You can also type the ID.</label>
+            <div className="flex gap-3 max-w-xl">
+              <input
+                id="scan"
+                ref={scanRef}
+                value={scan}
+                onChange={(e) => setScan(e.target.value)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                placeholder="CBE26A001"
+                className="w-full px-5 py-3 bg-white border border-slate-300 text-lg font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/15"
+              />
+              <button type="submit" className="shrink-0 px-6 py-3 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-bold transition-colors">Mark in</button>
+            </div>
+          </form>
+          {/* Always present, so a screen reader announces each scan */}
+          <div role="status">
+            {notice && <p className={`rounded-xl px-4 py-3 text-base font-bold ${NOTICE_STYLE[notice.tone]}`}>{notice.text}</p>}
+          </div>
+        </section>
+      )}
+
       {/* People */}
       <section className="bg-white border border-slate-200 rounded-2xl p-5 md:p-6">
-        <div className="flex flex-col md:flex-row md:items-center gap-3 mb-4">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800 md:mr-auto">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-4">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800 lg:mr-auto">
             <Users size={20} className="text-brand-orange" /> People who joined
           </h2>
           {participants.length > 0 && (
             <>
+              <select
+                value={attendance}
+                onChange={(e) => setAttendance(e.target.value as typeof attendance)}
+                aria-label="Attendance"
+                className="pl-4 py-2.5 bg-white border border-slate-200 text-sm font-bold text-slate-600 focus:outline-none focus:border-brand-orange"
+              >
+                <option value="ALL">In and not in</option>
+                <option value="IN">In</option>
+                <option value="NOT_IN">Not in</option>
+              </select>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as PersonType | "ALL")}
@@ -189,7 +294,7 @@ export default function EventDetailsPage() {
                 <option value="ALL">Everyone</option>
                 {TYPES.map((t) => <option key={t.id} value={t.id}>{t.plural}</option>)}
               </select>
-              <div className="relative md:w-72">
+              <div className="relative lg:w-72">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                 <input
                   type="text"
@@ -205,13 +310,13 @@ export default function EventDetailsPage() {
         </div>
 
         {shown.length === 0 ? (
-          <p className="py-10 text-center text-slate-500">{participants.length === 0 ? "Nobody has joined this event yet." : "No one matches your search."}</p>
+          <p className="py-10 text-center text-slate-500">{participants.length === 0 ? "Nobody has joined this event yet." : "No one matches these filters."}</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-sm text-left">
+            <table className="w-full min-w-[860px] text-sm text-left">
               <thead>
                 <tr className="border-b border-slate-200 text-xs text-slate-500">
-                  {["Name", "Type", "District", "Mobile", "Joined on", ...(event.isPaid ? ["Fee"] : [])].map((h) => (
+                  {["Name", "Attendance", "Type", "District", "Mobile", "Joined on", ...(event.isPaid ? ["Fee"] : [])].map((h) => (
                     <th key={h} scope="col" className="py-3 pr-4 font-semibold">{h}</th>
                   ))}
                 </tr>
@@ -222,6 +327,22 @@ export default function EventDetailsPage() {
                     <td className="py-3 pr-4">
                       <p className="font-bold text-slate-900">{p.name}</p>
                       {p.tnjaId && <p className="text-xs text-slate-500">{p.tnjaId}</p>}
+                    </td>
+                    <td className="py-3 pr-4">
+                      <button
+                        type="button"
+                        aria-pressed={!!p.checkedInAt}
+                        aria-label={p.checkedInAt ? `${p.name} is in. Click to undo` : `Mark ${p.name} in`}
+                        onClick={() => markAttendance(p, !p.checkedInAt)}
+                        disabled={event.status !== "APPROVED" || savingIds.includes(p.id)}
+                        className={`inline-flex items-center justify-center gap-1.5 min-w-24 px-4 py-2 rounded-full border text-sm font-bold whitespace-nowrap transition-colors disabled:opacity-60 ${
+                          p.checkedInAt ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700" : "bg-white border-slate-300 text-slate-600 hover:border-emerald-600 hover:text-emerald-700"
+                        }`}
+                      >
+                        {savingIds.includes(p.id) ? <Loader2 size={15} className="animate-spin" /> : p.checkedInAt && <Check size={15} />}
+                        {p.checkedInAt ? "In" : "Mark in"}
+                      </button>
+                      {p.checkedInAt && <p className="mt-1 text-xs text-slate-500 whitespace-nowrap">{timeIn(p.checkedInAt)}</p>}
                     </td>
                     <td className="py-3 pr-4">{TYPES.find((t) => t.id === p.type)?.single ?? "—"}</td>
                     <td className="py-3 pr-4">{p.district ?? "—"}</td>
