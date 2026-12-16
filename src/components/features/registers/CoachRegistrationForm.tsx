@@ -273,6 +273,7 @@ const CoachRegistrationForm = () => {
     bloodGroup: '',
     mobileNumber: '',
     alternateMobileNumber: '',
+    emergencyMobileNumber: '',
     email: '',
     aadhaarNumber: '',
     historyInJudo: '',
@@ -402,7 +403,7 @@ const CoachRegistrationForm = () => {
         age: calculatedAge
       }));
     } else {
-      const numberFields = ['mobileNumber', 'alternateMobileNumber', 'pincode', 'aadhaarNumber', 'whatsappNumber', 'addressPincode'];
+      const numberFields = ['mobileNumber', 'alternateMobileNumber', 'emergencyMobileNumber', 'pincode', 'aadhaarNumber', 'whatsappNumber', 'addressPincode'];
       if (numberFields.includes(name)) {
         setFormData(prev => ({ ...prev, [name]: value.replace(/\D/g, '') }));
       } else if (name === 'email') {
@@ -456,6 +457,14 @@ const CoachRegistrationForm = () => {
     }
     if (!/^[6-9][0-9]{9}$/.test(formData.mobileNumber)) {
       setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (!/^[6-9][0-9]{9}$/.test(formData.emergencyMobileNumber)) {
+      setError("Please enter a valid 10-digit emergency mobile number.");
+      return;
+    }
+    if (formData.emergencyMobileNumber === formData.mobileNumber) {
+      setError("The emergency number must be different from your own mobile number.");
       return;
     }
 
@@ -705,6 +714,15 @@ const CoachRegistrationForm = () => {
                     placeholder="Enter Alternate Mobile" 
                     maxLength={10}
                     value={formData.alternateMobileNumber}
+                    onChange={handleInputChange}
+                  />
+                  <InputField
+                    label="Emergency Mobile Number"
+                    name="emergencyMobileNumber"
+                    placeholder="A family member's mobile"
+                    required
+                    maxLength={10}
+                    value={formData.emergencyMobileNumber}
                     onChange={handleInputChange}
                   />
                 </div>

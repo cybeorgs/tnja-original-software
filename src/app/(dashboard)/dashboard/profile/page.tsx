@@ -32,10 +32,12 @@ const EDITABLE: Record<string, { key: string; label: string; type?: "blood" }[]>
   COACH: [
     { key: "fatherName", label: "Father's name" },
     { key: "bloodGroup", label: "Blood group", type: "blood" },
+    { key: "emergencyMobileNumber", label: "Emergency mobile number" },
   ],
   MEMBER: [
     { key: "fatherName", label: "Father's name" },
     { key: "bloodGroup", label: "Blood group", type: "blood" },
+    { key: "emergencyMobileNumber", label: "Emergency mobile number" },
   ],
   CLUB: [
     { key: "president", label: "President" },
@@ -265,6 +267,7 @@ export default function ProfilePage() {
                 <Field label="Gender" value={profile.gender ? roleLabel(profile.gender) : ""} />
                 <Field label="Blood group" value={profile.bloodGroup} />
                 {"fatherName" in profile && <Field label="Father's name" value={profile.fatherName} />}
+                <Field label="Emergency number" value={profile.emergencyMobileNumber} />
                 <Field label="Nationality" value={profile.nationality} />
               </>
             )}

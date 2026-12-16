@@ -83,6 +83,7 @@ export interface CoachRegistrationData {
   bloodGroup: string;
   mobileNumber: string;
   alternateMobileNumber?: string;
+  emergencyMobileNumber: string;
   email: string;
   aadhaarNumber: string;
   historyInJudo: string;
@@ -123,6 +124,7 @@ export interface MemberRegistrationData {
   city: string;
   mobileNumber: string;
   alternateMobileNumber: string;
+  emergencyMobileNumber: string;
   email: string;
   aadhaarNumber: string;
   employmentType?: string;
