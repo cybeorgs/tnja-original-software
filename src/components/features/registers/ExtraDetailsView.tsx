@@ -5,7 +5,7 @@ interface ExtraDetailsViewProps {
   details: Extras;
 }
 
-/** Shows a player's or coach's extra registration details to an admin. Only what was filled in is listed. */
+/** Shows a person's extra registration details to an admin. Only what was filled in is listed. */
 export default function ExtraDetailsView({ details }: ExtraDetailsViewProps) {
   const documents = (details.documents ?? []) as ExtraDocument[];
   const fields = ALL_EXTRA_FIELDS.filter((f) => details[f.key] !== undefined && details[f.key] !== "");

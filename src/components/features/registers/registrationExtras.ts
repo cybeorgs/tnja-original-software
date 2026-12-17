@@ -1,4 +1,4 @@
-// Extra registration details, kept as JSON in extraDetails on players and coaches. The forms and the admin
+// Extra registration details, kept as JSON in extraDetails on players, coaches and administrative members. The forms and the admin
 // screens are both built from these lists; the backend accepts the same keys (validators/registrationExtras.ts).
 
 export interface ExtraField {
@@ -143,6 +143,20 @@ export const COACH_DOCUMENTS = [
   "Coaching Certificate / Referee Licence", "Experience / Service Certificate", "Achievement Certificate / Medal Record", "First Aid / Other Certificate",
 ];
 
+// ── Administrative member who is a judoka (the rest of their judo details reuse the coach lists) ──
+export const MEMBER_JUDO_REQUIRED: ExtraField[] = [
+  { key: "historyInJudo", label: "Highest Achievement in Judo", placeholder: "Enter your Achievement in Judo" },
+  { key: "presentGradeInJudo", label: "Present Grade in Judo", placeholder: "Grade" },
+];
+export const MEMBER_JUDO_OPTIONAL: ExtraField[] = [
+  { key: "historyInOtherMartial", label: "Achievement in Any Other Martial Art", placeholder: "If any" },
+  { key: "coachName", label: "Coach Grading", placeholder: "If any" },
+];
+export const MEMBER_JUDO_DOCUMENTS = [
+  "Judo Dan Grade / Belt Certificate", "Coaching Certificate / Referee Licence", "Experience / Service Certificate",
+  "Achievement Certificate / Medal Record", "First Aid / Other Certificate",
+];
+
 // ── Admin screens: every detail in display order (COACH_ACHIEVEMENTS covers the player's levels too) ──
 export const ALL_EXTRA_FIELDS: ExtraField[] = [
   { key: "addressLine1", label: "Address line 1" },
@@ -151,6 +165,9 @@ export const ALL_EXTRA_FIELDS: ExtraField[] = [
   { key: "state", label: "State" },
   { key: "addressPincode", label: "Address pincode" },
   { key: "nationality", label: "Nationality" },
+  { key: "judoka", label: "Judoka" },
+  ...MEMBER_JUDO_REQUIRED,
+  ...MEMBER_JUDO_OPTIONAL,
   ...PLAYER_PRACTICE,
   ...PLAYER_EMERGENCY,
   ...ROOT_COACH_CONTACT,

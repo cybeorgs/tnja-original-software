@@ -10,7 +10,8 @@ import FormSectionHeader from './FormSectionHeader';
 import { BloodGroupOptions } from '@/lib/bloodGroups';
 import { useAadhaarDigilocker } from './useAadhaarDigilocker';
 import AadhaarSection, { aadhaarFormValues } from './AadhaarSection';
-import { FormSection } from './ExtraFields';
+import { FormSection, ExtraFieldGrid, ExtraTableFields, ExtraDocuments } from './ExtraFields';
+import { COACH_ACHIEVEMENTS, COACH_CERTIFICATION, COACH_EXPERIENCE, MEMBER_JUDO_DOCUMENTS, MEMBER_JUDO_OPTIONAL, MEMBER_JUDO_REQUIRED, type Extras, type ExtraValue } from './registrationExtras';
 import OtpVerificationField, { useMobileOtpRequired, useOtpVerification } from './OtpVerificationField';
 import { usePincodeLookup, PincodeHint } from './usePincodeLookup';
 import { ResidentialAddressSection, RepresentingField, followHomeDistrict, representingProblem, useResidence } from './AddressAndRepresenting';
@@ -283,6 +284,11 @@ const MemberRegistrationForm = () => {
   const [districts, setDistricts] = useState<{id: string, name: string}[]>([]);
   const [taluks, setTaluks] = useState<{id: string, name: string}[]>([]);
 
+  const [judoka, setJudoka] = useState<'' | 'Yes' | 'No'>('');
+  // Their judo details, asked for only when they are a judoka.
+  const [extras, setExtras] = useState<Extras>({});
+  const setExtra = (key: string, value: ExtraValue) => setExtras(prev => ({ ...prev, [key]: value }));
+
   const [formData, setFormData] = useState<MemberRegistrationData>({
     districtId: '',
     talukId: '',
@@ -476,6 +482,15 @@ const MemberRegistrationForm = () => {
       setError(addressProblem);
       return;
     }
+    if (!judoka) {
+      setError("Please answer whether you are a judoka.");
+      return;
+    }
+    const missing = judoka === 'Yes' && MEMBER_JUDO_REQUIRED.find(f => !String(extras[f.key] ?? '').trim());
+    if (missing) {
+      setError(`Please enter: ${missing.label}.`);
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -493,6 +508,7 @@ const MemberRegistrationForm = () => {
         body: JSON.stringify({
           ...formData,
           residentialAddress: residence.line(),
+          extraDetails: judoka === 'Yes' ? { ...extras, judoka } : { judoka },
           dob: apiDob,
           aadhaarVerificationToken: aadhaar.verificationToken,
           emailVerificationToken: emailOtp.verificationToken,
@@ -794,6 +810,58 @@ const MemberRegistrationForm = () => {
               hint="It can differ from the district you live in."
             />
           </FormSection>
+
+          <FormSection title="Judo Information">
+            <fieldset>
+              <legend className="text-[19px] font-semibold text-slate-800 mb-3 flex items-center gap-1">
+                Are you a judoka? <RequiredSymbol />
+              </legend>
+              <div className="flex gap-4">
+                {(['Yes', 'No'] as const).map(answer => (
+                  <label
+                    key={answer}
+                    className={`flex flex-1 sm:flex-none sm:w-40 items-center justify-center gap-3 px-6 py-3 rounded-full border text-lg font-semibold cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-brand-orange/15 ${judoka === answer ? 'border-brand-orange bg-orange-50 text-brand-orange' : 'border-slate-300 text-slate-700 hover:border-brand-orange'}`}
+                  >
+                    <input
+                      type="radio"
+                      name="judoka"
+                      value={answer}
+                      checked={judoka === answer}
+                      onChange={() => setJudoka(answer)}
+                      className="h-5 w-5 accent-brand-orange"
+                    />
+                    {answer}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {judoka === 'Yes' && (
+              <>
+                <ExtraFieldGrid fields={MEMBER_JUDO_REQUIRED} values={extras} onChange={setExtra} required />
+                <ExtraFieldGrid fields={MEMBER_JUDO_OPTIONAL} values={extras} onChange={setExtra} />
+              </>
+            )}
+          </FormSection>
+
+          {judoka === 'Yes' && (
+            <>
+              <FormSection title="Coaching Certification (Optional)">
+                <ExtraFieldGrid fields={COACH_CERTIFICATION} values={extras} onChange={setExtra} />
+              </FormSection>
+
+              <FormSection title="Coaching Experience (Optional)">
+                <ExtraFieldGrid fields={COACH_EXPERIENCE} values={extras} onChange={setExtra} />
+              </FormSection>
+
+              <FormSection title="Playing / Coaching / Referee Achievements (Optional)">
+                <ExtraTableFields table={COACH_ACHIEVEMENTS} values={extras} onChange={setExtra} />
+              </FormSection>
+
+              <FormSection title="Judo Documents (Optional)" hint="Choose what the document is, then upload it. You can add several.">
+                <ExtraDocuments types={MEMBER_JUDO_DOCUMENTS} values={extras} onChange={setExtra} />
+              </FormSection>
+            </>
+          )}
 
           {/* Professional Information */}
           <section className="bg-white border border-orange-200 rounded-2xl overflow-hidden shadow-sm">
