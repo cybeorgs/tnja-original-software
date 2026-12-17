@@ -301,7 +301,7 @@ function DistrictCodes() {
           </div>
           <div>
             <h2 className="text-xl font-bold text-slate-800">District Codes</h2>
-            <p className="text-slate-500 text-sm">First part of every permanent ID, e.g. CBE-JUDO26-A-001. Players, coaches, members and clubs share one number series per district, which starts again each year. Only Super Admin and CEO can change codes.</p>
+            <p className="text-slate-500 text-sm">First part of every permanent ID, e.g. CBE26A001. Players, coaches, members and clubs share one number series per district, which starts again each year. Only Super Admin and CEO can change codes.</p>
           </div>
         </div>
         <input

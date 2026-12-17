@@ -223,7 +223,7 @@ export function PointsTab({ tournamentId }: { tournamentId: string }) {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto] gap-3 p-5 border-b border-slate-100 items-end">
           <label className="block">
             <span className="text-xs font-bold text-slate-500">Player ID</span>
-            <input value={vol.player} onChange={(e) => setVol({ ...vol, player: e.target.value })} placeholder="e.g. CBE-JUDO26-A-001"
+            <input value={vol.player} onChange={(e) => setVol({ ...vol, player: e.target.value })} placeholder="e.g. CBE26A001"
               className="mt-1 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-brand-orange" />
           </label>
           <label className="block">
