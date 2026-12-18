@@ -71,17 +71,17 @@ function resolveApplication(raw: any, type: ApprovalType): Application {
     case "STUDENT":
       name = raw.fullName;
       subtitle = raw.club?.name || "No Club";
-      location = raw.district?.name || raw.city || "—";
+      location = raw.representingDistrict?.name || raw.district?.name || raw.city || "—";
       break;
     case "COACH":
       name = raw.fullName;
       subtitle = raw.presentGradeInJudo || "Coach";
-      location = raw.district?.name || "—";
+      location = raw.representingDistrict?.name || raw.district?.name || "—";
       break;
     case "MEMBER":
       name = raw.fullName;
       subtitle = raw.employmentType || "Administrative Member";
-      location = raw.district?.name || raw.city || "—";
+      location = raw.representingDistrict?.name || raw.district?.name || raw.city || "—";
       break;
     case "EVENT":
       name = raw.title;
@@ -221,10 +221,12 @@ function ApprovalsContent() {
       .catch(() => setDistricts([]));
   }, []);
 
-  // District filter is applied client-side on the already-loaded list.
+  // District filter is applied client-side on the already-loaded list. People count for the district they
+  // represent (as on the server), clubs and events for their own district.
   const selectedDistrict = districts.find((d) => d.id === districtFilter);
   const districtApplications = selectedDistrict
     ? applications.filter((a) => {
+        if (a.rawData?.representingDistrictId) return a.rawData.representingDistrictId === selectedDistrict.id;
         const d = a.rawData?.district;
         return (d?.id ?? a.rawData?.districtId) === selectedDistrict.id || d?.name === selectedDistrict.name;
       })
@@ -680,14 +682,16 @@ function ApprovalsContent() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-2xl bg-white rounded-3xl p-8 shadow-2xl max-h-[80vh] overflow-y-auto"
+              className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl max-h-[80vh] flex flex-col overflow-hidden"
             >
-              <div className="flex items-center justify-between mb-6">
+              {/* Stays in place while the details scroll */}
+              <div className="shrink-0 flex items-center justify-between gap-4 px-8 py-5 border-b border-slate-100">
                 <h3 className="text-xl font-bold text-slate-800">Application Details</h3>
-                <button onClick={() => setIsDetailModalOpen(false)} className="p-2 hover:bg-slate-100 rounded-xl transition-all">
+                <button onClick={() => setIsDetailModalOpen(false)} aria-label="Close" className="p-2 hover:bg-slate-100 rounded-xl transition-all">
                   <X size={20} className="text-slate-500" />
                 </button>
               </div>
+              <div className="overflow-y-auto px-8 pb-8 pt-2">
               <table className="w-full text-sm">
                 <tbody>
                   {Object.entries(selectedItem.rawData)
@@ -741,6 +745,7 @@ function ApprovalsContent() {
                   <ExtraDetailsView details={selectedItem.rawData.extraDetails} />
                 </div>
               )}
+              </div>
             </motion.div>
           </div>
         )}
