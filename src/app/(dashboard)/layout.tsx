@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { TNJA_LOGO } from "@/constants/brand";
+import { endSession, isTokenExpired } from "@/lib/session";
 import MembershipPaywall from "@/components/features/MembershipPaywall";
 import CompleteProfile from "@/components/features/onboarding/CompleteProfile";
 import {
@@ -174,6 +175,35 @@ export default function DashboardLayout({
       // Keep the current session; the next dashboard load tries again.
     }
   };
+
+  // When the login ends (after 24 hours, or if the server no longer accepts it), go back to the login page
+  // instead of leaving the page showing load errors. Checked now, every minute, and on returning to the tab.
+  useEffect(() => {
+    const check = () => {
+      const token = localStorage.getItem("token");
+      if (token && isTokenExpired(token)) endSession();
+    };
+    check();
+    const timer = setInterval(check, 60_000);
+    const onVisible = () => document.visibilityState === "visible" && check();
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", onVisible);
+
+    const originalFetch = window.fetch;
+    window.fetch = async (...args) => {
+      const res = await originalFetch(...args);
+      if (res.status === 401) {
+        res.clone().json().then((body) => body?.code === "SESSION_ENDED" && endSession()).catch(() => {});
+      }
+      return res;
+    };
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.fetch = originalFetch;
+    };
+  }, []);
 
   useEffect(() => {
     setIsMounted(true);

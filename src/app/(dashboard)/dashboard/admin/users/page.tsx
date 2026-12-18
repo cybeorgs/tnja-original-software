@@ -1002,12 +1002,15 @@ export default function UserManagementPage() {
                         )}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
+                        {/* The temporary ID only until the permanent one is issued */}
                         {u.permanentId ? (
                           <p className="font-mono text-xs font-bold text-slate-800">{u.permanentId}</p>
                         ) : (
-                          <p className="text-xs text-slate-400">No {getPermanentIdLabel(u.role)} yet</p>
+                          <>
+                            <p className="text-xs text-slate-400">No {getPermanentIdLabel(u.role)} yet</p>
+                            <p className="font-mono text-[11px] text-slate-400">{u.tempId}</p>
+                          </>
                         )}
-                        <p className="font-mono text-[11px] text-slate-400">{u.tempId}</p>
                       </td>
                       <td className="px-4 py-3">
                         <DistrictCell u={u} />

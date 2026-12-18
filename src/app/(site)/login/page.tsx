@@ -28,6 +28,7 @@ export default function LoginPage() {
       }
 
       const params = new URLSearchParams(window.location.search);
+      if (params.get("expired")) setError("Your login has ended. Please log in again.");
       const identifier = params.get("identifier");
       if (identifier) {
         setFormData((prev) => ({ ...prev, identifier }));
