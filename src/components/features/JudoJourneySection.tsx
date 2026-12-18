@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useInView, Variants } from "framer-motion";
-import { ShieldCheck, Handshake, HeartPulse, ShoppingBag, Heart, Tag } from "lucide-react";
+import { ShieldCheck, Handshake, HeartPulse } from "lucide-react";
 import { TNJA_LOGO } from "@/constants/brand";
 
 const JudoJourneySection = () => {
@@ -222,37 +222,6 @@ const JudoJourneySection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Shop Serve Save Banner: the "Shop Now & Save" button is removed for now, which leaves nothing to show on phones */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ delay: 1.1, duration: 0.5 }}
-            className="w-full max-w-4xl mx-auto hidden md:flex flex-col items-center group relative z-20 mt-4"
-          >
-            <div className="flex flex-col md:flex-row items-center justify-between w-full gap-8 md:gap-0">
-
-              <div className="hidden md:flex relative items-center justify-center w-32 hover:scale-105 transition-transform cursor-pointer">
-                <ShoppingBag className="absolute w-20 h-20 text-neutral-900/[0.03] -z-10" />
-                <span className="text-4xl md:text-[45px] font-bold text-neutral-800 uppercase tracking-[0.25em]">Shop</span>
-              </div>
-
-              <div className="flex-1 flex w-full md:w-auto items-center px-4 md:px-8 py-6 md:py-0">
-                <div className="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_#FF7400]"></div>
-                <div className="flex-1 h-[2px] bg-gradient-to-r from-transparent via-brand-orange to-transparent"></div>
-                <div className="w-2 h-2 rounded-full bg-brand-orange shadow-[0_0_8px_#FF7400]"></div>
-              </div>
-
-              <div className="hidden md:flex relative items-center justify-center w-32 hover:scale-105 transition-transform cursor-pointer">
-                <Heart className="absolute w-20 h-20 text-neutral-900/[0.03] -z-10" />
-                <span className="text-4xl md:text-[45px] font-bold text-neutral-800 uppercase tracking-[0.25em]">Serve</span>
-              </div>
-            </div>
-
-            <div className="hidden md:flex relative items-center justify-center w-32 mt-8 md:mt-12 hover:scale-105 transition-transform cursor-pointer">
-              <Tag className="absolute w-20 h-20 text-neutral-900/[0.03] -z-10 rotate-45" />
-              <span className="text-4xl md:text-[45px] font-bold text-neutral-800 uppercase tracking-[0.25em]">Save</span>
-            </div>
-          </motion.div>
         </div>
 
       </div>
