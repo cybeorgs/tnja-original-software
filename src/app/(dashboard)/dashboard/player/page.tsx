@@ -26,6 +26,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import IdCardPanel from "@/components/features/IdCardPanel";
 import { payMembershipFee } from "@/lib/membershipPayment";
+import { SHOW_VALID_UNTIL } from "@/lib/validUntil";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
 
@@ -317,7 +318,7 @@ export default function PlayerDashboard() {
               <span className="font-bold text-slate-800">{player.isPermanentId ? "Player ID" : "Temporary ID"}:</span>{" "}
               <span className="font-mono">{player.playerId}</span>
             </p>
-            {player.validUntil && <p className="text-slate-600">TNJA Membership Valid Till: {fmtDate(player.validUntil)}</p>}
+            {SHOW_VALID_UNTIL && player.validUntil && <p className="text-slate-600">TNJA Membership Valid Till: {fmtDate(player.validUntil)}</p>}
             <div className="flex flex-wrap items-center gap-2 pt-2">
               <Link href="/dashboard/profile" className="px-4 py-2 rounded-lg border border-orange-200 text-brand-orange text-sm font-bold hover:bg-orange-50 transition-colors">
                 View Profile
@@ -345,11 +346,11 @@ export default function PlayerDashboard() {
           <h3 className="font-bold text-slate-800 mb-4">Membership Status</h3>
           {membership.state === "ACTIVE" && (
             <MembershipLine icon={<ShieldCheck size={24} />} tone="emerald" title="Active Membership"
-              text={player.validUntil ? `Your membership is active until ${fmtDate(player.validUntil)}. You can take part in all TNJA sanctioned events.` : "Your membership is active. You can take part in all TNJA sanctioned events."} />
+              text={SHOW_VALID_UNTIL && player.validUntil ? `Your membership is active until ${fmtDate(player.validUntil)}. You can take part in all TNJA sanctioned events.` : "Your membership is active. You can take part in all TNJA sanctioned events."} />
           )}
           {membership.state === "EXPIRED" && (
             <MembershipLine icon={<ShieldAlert size={24} />} tone="red" title="Membership Expired"
-              text={`Your membership ended on ${fmtDate(player.validUntil)}. Contact the TNJA office to renew it.`} />
+              text={SHOW_VALID_UNTIL ? `Your membership ended on ${fmtDate(player.validUntil)}. Contact the TNJA office to renew it.` : "Your membership has ended. Contact the TNJA office to renew it."} />
           )}
           {membership.state === "UNDER_REVIEW" && (
             <MembershipLine icon={<Clock size={24} />} tone="orange" title="Application Under Review"

@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import ExtraDetailsView from "@/components/features/registers/ExtraDetailsView";
 import { EditUserModal } from "./EditUserModal";
+import { SHOW_VALID_UNTIL } from "@/lib/validUntil";
 
 type UserRole = "STUDENT" | "COACH" | "MEMBER" | "CLUB" | "DISTRICT_PRESIDENT" | "DISTRICT_SECRETARY" | "ZONE_PRESIDENT" | "ZONE_SECRETARY" | "STATE_PRESIDENT" | "STATE_SECRETARY" | "CEO";
 
@@ -1016,7 +1017,7 @@ export default function UserManagementPage() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-500">
                         <p>{formatShortDate(u.createdAt)}</p>
-                        {u.validUntil && <p className="text-emerald-700">Valid to {formatShortDate(u.validUntil)}</p>}
+                        {SHOW_VALID_UNTIL && u.validUntil && <p className="text-emerald-700">Valid to {formatShortDate(u.validUntil)}</p>}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex justify-end gap-1">{renderActions(u)}</div>

@@ -1,6 +1,7 @@
 import JsBarcode from "jsbarcode";
 import { TNJA_LOGO } from "@/constants/brand";
 import { compactId } from "@/lib/tnjaId";
+import { SHOW_VALID_UNTIL } from "@/lib/validUntil";
 
 /** What GET /auth/id-card returns for a user whose permanent ID has been issued. */
 export interface IdCard {
@@ -163,7 +164,7 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
   [...bars].forEach((bar, i) => bar === "1" && ctx.fillRect(barcodeX + i * barWidth, 504, barWidth, 66));
   ctx.textAlign = "center";
   write(code, barcodeX + (bars.length * barWidth) / 2, 592, 21, dark, 400);
-  if (card.validUntil) {
+  if (SHOW_VALID_UNTIL && card.validUntil) {
     const until = new Date(card.validUntil).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
     ctx.textAlign = "right";
     write("Valid till", ID_CARD_WIDTH - 36, 536, 22, grey, 260, 400);

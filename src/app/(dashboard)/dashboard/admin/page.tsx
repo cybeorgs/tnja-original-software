@@ -55,7 +55,7 @@ const APPROVAL_TYPE: Record<string, string> = { Player: "STUDENT", Coach: "COACH
 
 const GRIEVANCE_STATUS: Record<string, { label: string; dot: string; text: string }> = {
   CLOSED: { label: "Closed", dot: "bg-emerald-500", text: "text-emerald-700" },
-  REPLAY: { label: "Replied", dot: "bg-sky-500", text: "text-sky-700" },
+  REPLAY: { label: "Reply", dot: "bg-sky-500", text: "text-sky-700" },
   PENDING: { label: "Open", dot: "bg-amber-500", text: "text-amber-700" },
 };
 

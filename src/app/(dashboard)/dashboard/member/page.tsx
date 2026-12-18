@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import IdCardPanel from "@/components/features/IdCardPanel";
+import { SHOW_VALID_UNTIL } from "@/lib/validUntil";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
 
@@ -316,7 +317,7 @@ function MemberDashboardContent() {
                 <IdCard size={16} />
                 {memberData.permanentId ? `${idLabel}: ${memberData.permanentId}` : `Temporary ${idLabel}: ${memberData.tempId}`}
               </p>
-              {memberData.validUntil && (
+              {SHOW_VALID_UNTIL && memberData.validUntil && (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-lg text-sm font-semibold">
                   <Calendar size={14} /> Valid until: {new Date(memberData.validUntil).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>

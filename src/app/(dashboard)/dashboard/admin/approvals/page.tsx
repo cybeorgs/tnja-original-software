@@ -160,7 +160,7 @@ function ApprovalsContent() {
     { id: "PENDING", label: "Pending Approval" },
     { id: "APPROVED", label: "Approved" },
     { id: "REJECTED", label: "Denied" },
-    { id: "REPLAY", label: "Replay" },
+    { id: "REPLAY", label: "Reply" },
     ...(activeTab === "STUDENT"
       ? [
           { id: "BPL_APPROVED" as StatusType, label: "BPL Approved" },
@@ -346,7 +346,7 @@ function ApprovalsContent() {
     ACTIVE:   { label: "ACTIVE",   dot: "bg-red-600",   text: "text-red-600" },
     APPROVED: { label: "APPROVED", dot: "bg-emerald-500",  text: "text-emerald-600" },
     REJECTED: { label: "REJECTED", dot: "bg-red-500",      text: "text-red-600" },
-    REPLAY:   { label: "REPLAY",   dot: "bg-amber-500",  text: "text-amber-600" },
+    REPLAY:   { label: "REPLY",   dot: "bg-amber-500",  text: "text-amber-600" },
     BPL_REJECTED: { label: "BPL REJECTED", dot: "bg-orange-500", text: "text-orange-600" },
   };
 
@@ -616,7 +616,7 @@ function ApprovalsContent() {
                                 disabled={actionLoading === item.id}
                                 className="bg-amber-100 text-amber-700 hover:bg-amber-200 transition-colors px-5 py-2 rounded-lg font-bold text-sm shadow-sm disabled:opacity-50 shrink-0"
                               >
-                                Replay
+                                Reply
                               </button>
                               {activeTab === "STUDENT" && item.rawData?.isBPL && (
                                 <button
@@ -843,7 +843,7 @@ function ApprovalsContent() {
                   <RefreshCw size={22} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-800">Replay</h3>
+                  <h3 className="text-xl font-bold text-slate-800">Reply</h3>
                   <p className="text-slate-500 text-sm">
                     Ask <strong>{selectedItem.name}</strong> to modify their application
                   </p>
@@ -870,7 +870,7 @@ function ApprovalsContent() {
                   className="flex-1 py-4 bg-amber-500 text-white font-bold rounded-2xl shadow-lg hover:bg-amber-600 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {actionLoading ? <Loader2 size={18} className="animate-spin" /> : <RefreshCw size={18} />}
-                  Send Replay
+                  Send Reply
                 </button>
               </div>
             </motion.div>

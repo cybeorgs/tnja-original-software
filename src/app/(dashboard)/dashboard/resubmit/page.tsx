@@ -196,7 +196,7 @@ export default function ResubmitPage() {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <h2 className="text-xl font-bold text-red-900">Application Rejected</h2>
-              <span className="text-xs font-bold bg-red-200 text-red-800 px-2 py-0.5 rounded-sm uppercase">Replay Required</span>
+              <span className="text-xs font-bold bg-red-200 text-red-800 px-2 py-0.5 rounded-sm uppercase">Reply Required</span>
             </div>
             <p className="text-red-700 font-medium mb-4">{profileData?.rejectionRemark || "No specific remark provided."}</p>
           </div>

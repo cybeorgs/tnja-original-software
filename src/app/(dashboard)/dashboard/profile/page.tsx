@@ -3,6 +3,7 @@
 import { BloodGroupOptions } from "@/lib/bloodGroups";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { SHOW_VALID_UNTIL } from "@/lib/validUntil";
 import {
   Loader2,
   Pencil,
@@ -237,7 +238,7 @@ export default function ProfilePage() {
           <Card title="Membership" icon={<BadgeCheck size={16} />}>
             <Field label={isPlayer ? "Player ID" : isClub ? "Club ID" : "Permanent ID"} value={profile.permanentId} mono emptyText="Not issued yet" />
             <Field label="Temporary ID" value={profile.tempId} mono />
-            <Field label="Valid until" value={fmtDate(profile.validUntil)} />
+            {SHOW_VALID_UNTIL && <Field label="Valid until" value={fmtDate(profile.validUntil)} />}
             <Field label="Approved on" value={fmtDate(profile.approvedAt)} />
           </Card>
 
