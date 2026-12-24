@@ -12,7 +12,7 @@ import {
   ChevronLeft, ChevronRight, ChevronDown, Eye, FilterX,
   LayoutList, Upload, AlertTriangle, Scale,
   LayoutGrid, UserPlus, Grid3x3, Network, Ban, type LucideIcon,
-  Timer, RotateCcw,
+  Timer, RotateCcw, CalendarClock,
 } from "lucide-react";
 import type { BracketMatch, BracketSlot, DrawCategory, RegisteredPlayer, Seeds, Tab, Tournament, ViewMode } from "./types";
 import {
@@ -40,6 +40,7 @@ import { BestPerformanceTab } from "./components/BestPerformanceTab";
 import { DrawCategoryFilters } from "./components/DrawCategoryFilters";
 import { MatsOfficialsPanel, matFromApi } from "./components/MatsOfficialsPanel";
 import { CategoryStartBoard } from "./components/CategoryStartBoard";
+import { TentativeScheduleTab } from "./components/TentativeScheduleTab";
 import { EditDrawModal, canEditBracket, slotsFromRounds } from "./components/EditDrawModal";
 import { RoundRobinEditModal, canEditRoundRobin, canCorrectLiveDraw } from "./components/RoundRobinEditModal";
 import { CorrectBracketModal } from "./components/CorrectBracketModal";
@@ -101,6 +102,7 @@ const TAB_META: Record<Tab, { label: string; icon: LucideIcon }> = {
   overview: { label: "Overview", icon: LayoutGrid },
   players: { label: "Registrations", icon: UserPlus },
   mats: { label: "Mats", icon: Grid3x3 },
+  schedule: { label: "Tentative Schedule", icon: CalendarClock },
   "weigh-in": { label: "Weigh-In", icon: Scale },
   draws: { label: "Draw Generation", icon: Network },
   matches: { label: "Matches", icon: Swords },
@@ -1350,7 +1352,7 @@ export default function TournamentDetailPage() {
         {/* Tabs */}
         <nav aria-label="Tournament sections" className="px-8 print:hidden">
           <div className="flex gap-1 overflow-x-auto scrollbar-hide -mb-px">
-            {(["overview", "players", "mats", "weigh-in", "draws", "matches", "results", "certificate", "points", "best-performance", "disqualify"] as Tab[]).map((tab) => {
+            {(["overview", "players", "mats", "schedule", "weigh-in", "draws", "matches", "results", "certificate", "points", "best-performance", "disqualify"] as Tab[]).map((tab) => {
               // Results tab is ALWAYS accessible — even for expired/CLOSED tournaments
               // Draws and matches are locked once the tournament date has passed
               const lockedByExpiry = expired && (tab === "draws" || tab === "matches");
@@ -1464,6 +1466,10 @@ export default function TournamentDetailPage() {
           setSavingMats={setSavingMats}
           showToast={showToast}
         />
+      )}
+      {/* ══ TENTATIVE SCHEDULE ══ */}
+      {activeTab === "schedule" && tournament && (
+        <TentativeScheduleTab tournament={tournament} tournamentId={tournamentId} players={players} />
       )}
       {/* ══ WEIGH-IN & DISQUALIFICATION ═════════════════════════════════════════════════ */}
       {activeTab === "weigh-in" && tournament && (

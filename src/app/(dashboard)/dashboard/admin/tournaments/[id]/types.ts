@@ -1,6 +1,6 @@
 // ─── Shared types for the tournament detail page and its components ──────────
 
-export type Tab = "overview" | "players" | "mats" | "draws" | "matches" | "results" | "points" | "weigh-in" | "disqualify" | "certificate" | "best-performance";
+export type Tab = "overview" | "players" | "mats" | "schedule" | "draws" | "matches" | "results" | "points" | "weigh-in" | "disqualify" | "certificate" | "best-performance";
 /** "sheet" = the compact left/right contest sheet (elimination draws only). */
 export type ViewMode = "list" | "bracket" | "sheet" | "leaderboard";
 
