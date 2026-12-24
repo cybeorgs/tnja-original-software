@@ -209,7 +209,7 @@ const Header = () => {
               ) : (
                 <>
                   <Button href="/login" variant="outline">
-                    Login / Sign In
+                    Login / Signin
                   </Button>
                   <Button href="/register" variant="primary">
                     Register Now
@@ -297,7 +297,7 @@ const Header = () => {
                     className="w-full h-[48px] rounded-xl text-base"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Login / Sign In
+                    Login / Signin
                   </Button>
                   <Button 
                     href="/register" 

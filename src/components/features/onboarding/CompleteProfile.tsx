@@ -343,7 +343,7 @@ export default function CompleteProfile({ onDone, feesOn }: { onDone: () => void
           </div>
           {digilocker.waiting && (
             <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm text-slate-700 space-y-2">
-              <p>Sign in to DigiLocker in the window that opened and allow access to your Aadhaar. This page updates when you&apos;re done.</p>
+              <p>Signin to DigiLocker in the window that opened and allow access to your Aadhaar. This page updates when you&apos;re done.</p>
               <div className="flex flex-wrap gap-3">
                 <button type="button" onClick={digilocker.checkNow} className="font-bold text-brand-orange hover:underline">I&apos;ve finished in DigiLocker</button>
                 {digilocker.authorizationUrl && (

@@ -86,7 +86,7 @@ export default function AadhaarSection({ aadhaar, value, onChange }: AadhaarSect
         )}
         {aadhaar.waiting && (
           <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl flex flex-col gap-2">
-            <p className="text-sm text-blue-800 font-medium">Complete the verification in the DigiLocker window: sign in with the OTP sent to your Aadhaar-linked mobile and allow access to your Aadhaar. This page updates automatically.</p>
+            <p className="text-sm text-blue-800 font-medium">Complete the verification in the DigiLocker window: signin with the OTP sent to your Aadhaar-linked mobile and allow access to your Aadhaar. This page updates automatically.</p>
             <div className="flex flex-wrap gap-4 text-sm font-bold">
               {aadhaar.authorizationUrl && (
                 <a href={aadhaar.authorizationUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">Open DigiLocker</a>

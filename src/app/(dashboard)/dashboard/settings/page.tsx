@@ -78,7 +78,7 @@ export default function SettingsPage() {
         <Row
           icon={<KeyRound size={18} />}
           title="Password"
-          text={isSuperAdmin ? "The Super Admin password is set in the server configuration." : "Change the password you use to sign in."}
+          text={isSuperAdmin ? "The Super Admin password is set in the server configuration." : "Change the password you use to signin."}
           action={isSuperAdmin ? undefined : <LinkButton href="/dashboard/change-password">Change password</LinkButton>}
         />
       </Section>
