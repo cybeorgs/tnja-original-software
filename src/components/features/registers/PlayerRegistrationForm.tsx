@@ -372,6 +372,8 @@ const PlayerRegistrationForm = () => {
   const representsOtherDistrict = formData.representing === "DISTRICT" && !!native && !!formData.representingDistrictId && native.id !== formData.representingDistrictId;
   const isMinor = formData.dob.length === 10 && Number(formData.age) < 18;
   const selectedClub = clubs.find(c => c.id === formData.clubId);
+  /** A club name typed in because the club isn't registered. */
+  const typedClub = !selectedClub && String(extras.clubName ?? "").trim().length > 0;
   const coachOptions = coaches.map(c => ({
     value: c.id,
     label: c.fullName,
@@ -534,7 +536,7 @@ const PlayerRegistrationForm = () => {
       setError(addressProblem);
       return;
     }
-    const shownFields = [...ROOT_COACH_CONTACT, ...(selectedClub ? [] : CLUB_DETAILS), ...(isMinor ? GUARDIAN : [])];
+    const shownFields = [...ROOT_COACH_CONTACT, ...(typedClub ? CLUB_DETAILS : []), ...(isMinor ? GUARDIAN : [])];
     const wrongMobile = shownFields.find(f => f.type === "tel" && extras[f.key] && !/^[6-9][0-9]{9}$/.test(String(extras[f.key])));
     if (wrongMobile) {
       setError(`Please enter a valid 10-digit ${wrongMobile.label}.`);
@@ -559,8 +561,8 @@ const PlayerRegistrationForm = () => {
 
     const { belt, ...extraDetails } = extras;
     extraDetails.nativeDistrict = native?.name;
-    // A registered club's details come from the club itself, and consent is only for players below 18
-    if (selectedClub) CLUB_DETAILS.forEach(f => delete extraDetails[f.key]);
+    // A registered club's details come from the club itself (and with no club there are none), and consent is only for players below 18
+    if (!typedClub) CLUB_DETAILS.forEach(f => delete extraDetails[f.key]);
     if (!isMinor) [...GUARDIAN.map(f => f.key), "guardianConsent"].forEach(key => delete extraDetails[key]);
 
     // Format dob from DD/MM/YYYY to YYYY-MM-DD for backend compatibility
@@ -1041,8 +1043,9 @@ const PlayerRegistrationForm = () => {
                   hint="The coach who first taught you judo. Pick from the list or type the name."
                 />
 
+                {/* Club: a registered club, or a typed name for a club that isn't registered */}
                 <SearchSelect
-                  label="Organization (Club)"
+                  label="Club Name"
                   optional
                   options={clubs.map(c => ({
                     value: c.id,
@@ -1050,12 +1053,18 @@ const PlayerRegistrationForm = () => {
                     detail: [c.permanentId || c.tempId, c.district?.name].filter(Boolean).join(" · "),
                     keywords: c.tempId,
                   }))}
-                  value={formData.clubId ?? ""}
-                  onChange={(clubId) => setFormData(prev => ({ ...prev, clubId }))}
+                  value={formData.clubId || String(extras.clubName ?? "")}
+                  onChange={(picked) => {
+                    const registered = clubs.some(c => c.id === picked);
+                    setFormData(prev => ({ ...prev, clubId: registered ? picked : '' }));
+                    setExtra("clubName", registered ? "" : picked);
+                  }}
                   placeholder="Select your club"
-                  searchPlaceholder="Search club or district"
-                  emptyText="No club found. Choose None and enter its details below."
+                  searchPlaceholder="Search or type the club name"
+                  emptyText="Not in the list? Type the club's full name and choose it."
                   noneLabel="None"
+                  allowTyped
+                  hint="Pick your club from the list, or type its name if it isn't listed."
                 />
               </div>
 
@@ -1071,12 +1080,12 @@ const PlayerRegistrationForm = () => {
                     </div>
                   ))}
                 </dl>
-              ) : (
+              ) : typedClub ? (
                 <div className="space-y-6">
-                  <p className="text-base text-slate-600">If your club is not in the list above, enter its details here.</p>
-                  <ExtraFieldGrid fields={CLUB_DETAILS} values={extras} onChange={setExtra} />
+                  <p className="text-base text-slate-600">Your club is not registered with TNJA yet. Please enter its details.</p>
+                  <ExtraFieldGrid fields={CLUB_DETAILS.filter(f => f.key !== "clubName")} values={extras} onChange={setExtra} />
                 </div>
-              )}
+              ) : null}
 
               {/* Current coach: must be a registered coach */}
               <SearchSelect
