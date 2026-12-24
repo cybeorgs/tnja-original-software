@@ -1,5 +1,5 @@
 import JsBarcode from "jsbarcode";
-import { TNJA_LOGO } from "@/constants/brand";
+import { TNJA_LOGO, TNJA_OFFICE } from "@/constants/brand";
 import { compactId } from "@/lib/tnjaId";
 import { SHOW_VALID_UNTIL } from "@/lib/validUntil";
 
@@ -43,8 +43,8 @@ const barcodeBars = (text: string) => {
   return (result.encodings ?? []).map((part) => part.data).join("");
 };
 
-/** Draws the card. A photo that is missing or won't load is replaced by the person's initial. */
-export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
+/** Sets up a card-sized canvas with the shared colours, text helpers and the orange header. */
+async function startCard(canvas: HTMLCanvasElement, photoSrc: string | null) {
   const styles = getComputedStyle(document.documentElement);
   const colour = (name: string) => styles.getPropertyValue(name).trim();
   const orange = colour("--color-brand-orange");
@@ -56,7 +56,7 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
 
   const [logo, photo] = await Promise.all([
     loadImage(TNJA_LOGO),
-    card.photo ? loadImage(photoUrl(card.photo)) : null,
+    photoSrc ? loadImage(photoUrl(photoSrc)) : null,
     document.fonts.load(font(30)).catch(() => null),
     document.fonts.load(font(30, 400)).catch(() => null),
   ]);
@@ -83,6 +83,26 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
     ctx.fill();
   };
 
+  /** Splits a text into at most maxLines lines of the given width, in the largest size from size down that fits. */
+  const wrap = (text: string, width: number, size: number, maxLines: number, weight = 700) => {
+    const words = text.split(/\s+/);
+    const split = () =>
+      words.reduce<string[]>((lines, word) => {
+        const next = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+        if (lines.length && ctx.measureText(next).width <= width) return [...lines.slice(0, -1), next];
+        return [...lines, word];
+      }, []);
+    let s = size;
+    ctx.font = font(s, weight);
+    let lines = split();
+    while (lines.length > maxLines && s > 14) {
+      ctx.font = font(--s, weight);
+      lines = split();
+    }
+    if (lines.length > maxLines) lines = [...lines.slice(0, maxLines - 1), lines.slice(maxLines - 1).join(" ")];
+    return { lines, size: s };
+  };
+
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, ID_CARD_WIDTH, ID_CARD_HEIGHT);
@@ -94,6 +114,22 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
   if (logo) ctx.drawImage(logo, 43, 13, 94, 86);
   write("TAMIL NADU JUDO ASSOCIATION", 172, 58, 44, "#fff", 800);
   write("Reg. No. 329/2017", 172, 93, 25, "#fff", 800, 500);
+
+  /** The dark strip along the bottom, with the website. */
+  const footer = () => {
+    ctx.fillStyle = dark;
+    ctx.fillRect(0, 602, ID_CARD_WIDTH, 36);
+    ctx.textAlign = "center";
+    write(TNJA_OFFICE.website, ID_CARD_WIDTH / 2, 627, 21, "#fff", 400, 400);
+    ctx.textAlign = "left";
+  };
+
+  return { ctx, write, panel, wrap, footer, photo, orange, dark, grey, tint };
+}
+
+/** Draws the front of the card. A photo that is missing or won't load is replaced by the person's initial. */
+export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
+  const { ctx, write, panel, wrap, footer, photo, orange, dark, grey, tint } = await startCard(canvas, card.photo);
 
   // Photo, cropped to fill its box and keeping the head (top) in view
   const box = { x: 36, y: 130, w: 230, h: 270 };
@@ -138,22 +174,8 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
 
   // Address: up to two lines, in the largest size that fits all of it (the pincode comes last)
   write("Permanent Address", left, 434, 23, grey, width, 400);
-  const words = (card.address || "Not given").split(/\s+/);
-  const wrap = () =>
-    words.reduce<string[]>((lines, word) => {
-      const next = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
-      if (lines.length && ctx.measureText(next).width <= width) return [...lines.slice(0, -1), next];
-      return [...lines, word];
-    }, []);
-  let addressSize = 24;
-  ctx.font = font(addressSize);
-  let lines = wrap();
-  while (lines.length > 2 && addressSize > 14) {
-    ctx.font = font(--addressSize);
-    lines = wrap();
-  }
-  if (lines.length > 2) lines = [lines[0], lines.slice(1).join(" ")];
-  lines.forEach((line, i) => write(line, left, 463 + i * 29, addressSize, dark, width));
+  const address = wrap(card.address || "Not given", width, 24, 2);
+  address.lines.forEach((line, i) => write(line, left, 463 + i * 29, address.size, dark, width));
 
   // Barcode of the ID, for attendance scanners. Whole pixels per bar keep the edges sharp, and the white space beside it is part of the code.
   const code = compactId(card.id);
@@ -171,10 +193,62 @@ export async function drawIdCard(canvas: HTMLCanvasElement, card: IdCard) {
     write(until, ID_CARD_WIDTH - 36, 570, 28, dark, 260);
   }
 
-  // Footer
-  ctx.fillStyle = dark;
-  ctx.fillRect(0, 602, ID_CARD_WIDTH, 36);
-  ctx.textAlign = "center";
-  write("tnja-329-2017.in", ID_CARD_WIDTH / 2, 627, 21, "#fff", 400, 400);
+  footer();
+}
+
+const CARD_RULES = [
+  "This card is the property of the Tamil Nadu Judo Association.",
+  "It is for the card holder only and cannot be transferred.",
+  "Carry it to every TNJA event and tournament and show it when asked.",
+  "Report a lost card to the TNJA office straight away.",
+];
+
+/** Draws the back of the card: whose card it is, the rules, where to return it, and space for the signature. */
+export async function drawIdCardBack(canvas: HTMLCanvasElement, card: IdCard) {
+  const { ctx, write, wrap, footer, orange, dark, grey } = await startCard(canvas, null);
+  const left = 36;
+  const right = ID_CARD_WIDTH - 36;
+  const line = (y: number, x1 = left, x2 = right, color = grey, width = 1.5) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.lineTo(x2, y);
+    ctx.stroke();
+  };
+
+  // Whose card it is, so the two sides can be matched
+  write(card.name, left, 162, 32, dark, 600);
+  ctx.textAlign = "right";
+  write(`ID: ${card.id}`, right, 162, 30, orange, 340);
   ctx.textAlign = "left";
+  line(184);
+
+  write("Instructions", left, 224, 23, grey, 400, 400);
+  CARD_RULES.forEach((rule, i) => {
+    const y = 262 + i * 36;
+    ctx.fillStyle = orange;
+    ctx.beginPath();
+    ctx.arc(left + 7, y - 8, 6, 0, Math.PI * 2);
+    ctx.fill();
+    write(rule, left + 26, y, 24, dark, right - left - 26, 400);
+  });
+  line(406);
+
+  // If found
+  const columnWidth = 560;
+  write("If found, please return to", left, 444, 23, grey, columnWidth, 400);
+  write("Tamil Nadu Judo Association", left, 476, 24, dark, columnWidth);
+  const office = wrap(TNJA_OFFICE.address, columnWidth, 22, 2, 400);
+  office.lines.forEach((text, i) => write(text, left, 506 + i * 27, office.size, dark, columnWidth, 400));
+  write(`Phone: ${TNJA_OFFICE.phone}   Email: ${TNJA_OFFICE.email}`, left, 506 + office.lines.length * 27 + 4, 21, dark, columnWidth, 400);
+
+  // Signed by hand on a printed card
+  const signLeft = 680;
+  line(548, signLeft, right, dark, 2);
+  ctx.textAlign = "center";
+  write("Authorised Signatory", (signLeft + right) / 2, 580, 22, grey, right - signLeft, 400);
+  ctx.textAlign = "left";
+
+  footer();
 }

@@ -7,7 +7,7 @@ import { FaTwitter, FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/f
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { TNJA_LOGO, TNJA_LOGO_WIDTH, TNJA_LOGO_HEIGHT } from "@/constants/brand";
+import { TNJA_LOGO, TNJA_LOGO_WIDTH, TNJA_LOGO_HEIGHT, TNJA_OFFICE } from "@/constants/brand";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -112,17 +112,17 @@ const Footer = () => {
             <li className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-brand-orange mt-0.5 shrink-0" />
               <span className="text-neutral-400 leading-relaxed">
-                12/1, Ground floor, 1st Cross St, Jeth Nagar, RA Puram, Chennai - 600028
+                {TNJA_OFFICE.address}
               </span>
             </li>
             <li className="flex items-center gap-3">
               <Phone className="w-4 h-4 text-brand-orange shrink-0" />
-              <a href="tel:9003713500" className="text-neutral-400 hover:text-brand-orange transition-colors">9003713500</a>
+              <a href={`tel:${TNJA_OFFICE.phone}`} className="text-neutral-400 hover:text-brand-orange transition-colors">{TNJA_OFFICE.phone}</a>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-4 h-4 text-brand-orange shrink-0" />
-              <a href="mailto:tnja.adoffice@gmail.com" className="text-neutral-400 hover:text-brand-orange transition-colors break-all">
-                tnja.adoffice@gmail.com
+              <a href={`mailto:${TNJA_OFFICE.email}`} className="text-neutral-400 hover:text-brand-orange transition-colors break-all">
+                {TNJA_OFFICE.email}
               </a>
             </li>
           </ul>
