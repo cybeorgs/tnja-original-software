@@ -2,14 +2,15 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle, CheckCircle2, Clock, Grid3x3, Printer, RotateCcw, Users, Utensils, XCircle, FileText,
+  AlertTriangle, CheckCircle2, Clock, Download, Grid3x3, Network, Printer, RotateCcw, Users, Utensils, XCircle,
 } from "lucide-react";
 import type { RegisteredPlayer, Tournament } from "../types";
 import { AGE_GROUPS, AGE_GROUP_NAMES, tournamentAgeGroups, weightClasses, type Gender } from "@/utils/tournamentCategories";
 import { defaultMatchSeconds, fmtClock } from "../lib/matchTiming";
 import {
-  buildSchedule, fmtSpan, fmtTime, type PlanCategory, type PlanFormat, type PlanResult, type PlanSettings,
+  buildSchedule, fmtDate, fmtSpan, fmtTime, FORMAT_LABELS, type PlanCategory, type PlanFormat, type PlanResult, type PlanSettings, type PlannedCategory,
 } from "../lib/tentativeSchedule";
+import { DRAW_SHEET_CSS, categorySheetHtml, esc, printDrawSheets } from "../lib/drawSheetHtml";
 
 interface Props {
   tournament: Tournament;
@@ -24,6 +25,11 @@ interface Saved {
   defaults: Record<string, number>;
   picked: Record<string, boolean>;
   counts: Record<string, number>;
+  /** A category's own draw format, when it differs from the day's. */
+  formats: Record<string, PlanFormat>;
+  /** Per age group: the date it is fought on and a fixed start time ("" = as soon as a mat is free). */
+  groupDay: Record<string, string>;
+  groupStart: Record<string, string>;
 }
 
 const DEFAULT_PLAYERS = 8;
@@ -48,6 +54,9 @@ function initialPlan(t: Tournament): Saved {
     defaults: {},
     picked: {},
     counts: {},
+    formats: {},
+    groupDay: {},
+    groupStart: {},
   };
 }
 
@@ -65,6 +74,14 @@ function loadPlan(storageKey: string, t: Tournament): Saved {
     return base; // a broken saved plan just starts fresh
   }
 }
+
+/** A stored date or date-time as "YYYY-MM-DD" in India. */
+const indiaDay = (v: string | undefined | null) => {
+  if (!v) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const d = new Date(v);
+  return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+};
 
 const field = "h-10 w-full px-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-orange/30 focus:border-brand-orange";
 const label = "block text-[11px] font-black text-slate-500 uppercase tracking-wider mb-1.5";
@@ -84,17 +101,40 @@ export function TentativeScheduleTab({ tournament, tournamentId, players }: Prop
   const listed = tournamentAgeGroups(tournament.category);
   const shownGroups = listed.length ? AGE_GROUPS.filter((g) => listed.includes(g.name)) : AGE_GROUPS;
 
+  const firstDay = indiaDay(tournament.date);
+  const lastDay = indiaDay(tournament.dateTo) || firstDay;
+  const dayOfGroup = (g: string) => plan.groupDay?.[g] || firstDay;
+  const setGroup = (which: "groupDay" | "groupStart", g: string, v: string) =>
+    setPlan((p) => ({ ...p, [which]: { ...(p[which] ?? {}), [g]: v } }));
+
   const setSettings = (patch: Partial<PlanSettings>) => setPlan((p) => ({ ...p, settings: { ...p.settings, ...patch } }));
   const isPicked = (k: string) => plan.picked[k] !== false;
   const countOf = (k: string, ageGroup: string) => plan.counts[k] ?? plan.defaults[ageGroup] ?? DEFAULT_PLAYERS;
+
+  // Players registered so far, per category, in a fixed order (by registration time) so their draw
+  // numbers stay the same between visits. The real draw is made later on the Draw Generation tab.
+  const registered = useMemo(() => {
+    const byCat: Record<string, { name: string; club: string; at: string }[]> = {};
+    players.forEach((pl) => {
+      const g = AGE_GROUPS.find((x) => x.name.toLowerCase() === String(pl.ageGroup).toLowerCase());
+      if (!g) return;
+      const gender: Gender = pl.gender === "FEMALE" ? "FEMALE" : "MALE";
+      const w = String(pl.weightLabel || pl.weight || "").replace(/\s+/g, "").toLowerCase();
+      const weight = weightClasses(g.name, gender).find((c) => c.toLowerCase() === w);
+      if (!weight) return;
+      (byCat[catKey(g.name, gender, weight)] ??= []).push({ name: pl.name, club: pl.club || pl.district || "", at: pl.registeredAt || "" });
+    });
+    Object.values(byCat).forEach((list) => list.sort((a, b) => a.at.localeCompare(b.at) || a.name.localeCompare(b.name)));
+    return byCat;
+  }, [players]);
 
   const selected: PlanCategory[] = useMemo(() => shownGroups.flatMap((g) =>
     !plan.groupsOn[g.name] ? [] : genders.flatMap((gender) => weightClasses(g.name, gender)
       .map((weight) => ({ key: catKey(g.name, gender, weight), ageGroup: g.name, gender, weight }))
       .filter((c) => plan.picked[c.key] !== false)
-      .map((c) => ({ ...c, players: plan.counts[c.key] ?? plan.defaults[g.name] ?? DEFAULT_PLAYERS })))),
+      .map((c) => ({ ...c, players: Math.max(plan.counts[c.key] ?? plan.defaults[g.name] ?? DEFAULT_PLAYERS, registered[c.key]?.length ?? 0), format: plan.formats?.[c.key], day: plan.groupDay?.[g.name] || firstDay, notBefore: plan.groupStart?.[g.name] || "", names: registered[c.key] })))),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [plan, tournament.gender, tournament.category]);
+  [plan, tournament.gender, tournament.category, firstDay, registered]);
 
   const result = useMemo(() => buildSchedule(selected, plan.settings), [selected, plan.settings]);
 
@@ -192,15 +232,15 @@ export function TentativeScheduleTab({ tournament, tournamentId, players }: Prop
           <div>
             <label className={label}>Draw format</label>
             <select className={field} value={s.format} onChange={(e) => setSettings({ format: e.target.value as PlanFormat })}>
-              <option value="auto">Normal</option>
-              <option value="single-repechage">Single repechage</option>
-              <option value="double-repechage">Double repechage</option>
+              {(Object.keys(FORMAT_LABELS) as PlanFormat[]).map((f) => (
+                <option key={f} value={f}>{f === "auto" ? "Normal" : FORMAT_LABELS[f]}</option>
+              ))}
             </select>
           </div>
         </div>
         <p className="text-xs text-slate-400 font-semibold mt-3">
           A match takes its match time plus the extra minutes. Matches never start during lunch.
-          Normal format: round robin for 5 players or fewer, knockout with a bronze match for more.
+          Normal: round robin for 5 players or fewer, straight elimination for more. Any category can have its own format in the table below.
         </p>
       </div>
 
@@ -233,6 +273,20 @@ export function TentativeScheduleTab({ tournament, tournamentId, players }: Prop
                         </select>
                       </label>
                       <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-500">
+                        Date
+                        <input type="date" className="h-9 px-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800"
+                          value={dayOfGroup(g.name)} min={firstDay || undefined} max={lastDay && lastDay >= firstDay ? lastDay : undefined}
+                          onChange={(e) => setGroup("groupDay", g.name, e.target.value)} />
+                      </label>
+                      <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-500" title="Leave empty to start as soon as a mat is free">
+                        Start at
+                        <input type="time" className="h-9 px-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800"
+                          value={plan.groupStart?.[g.name] ?? ""} onChange={(e) => setGroup("groupStart", g.name, e.target.value)} />
+                        {plan.groupStart?.[g.name] && (
+                          <button type="button" onClick={() => setGroup("groupStart", g.name, "")} className="text-[11px] font-bold text-slate-400 hover:text-brand-orange">Clear</button>
+                        )}
+                      </label>
+                      <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-500">
                         Players in each
                         <input type="number" min={0} max={128} className="h-9 w-20 px-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800"
                           value={plan.defaults[g.name] ?? DEFAULT_PLAYERS}
@@ -241,6 +295,8 @@ export function TentativeScheduleTab({ tournament, tournamentId, players }: Prop
                     </>
                   )}
                 </div>
+                {on && <GroupTiming cats={result.categories.filter((c) => c.ageGroup === g.name)}
+                  fixedStart={plan.groupStart?.[g.name] || ""} tournament={tournament} />}
                 {on && genders.map((gender) => (
                   <div key={gender} className="mt-3">
                     <p className="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-2">{genderLabel(gender)}</p>
@@ -273,12 +329,26 @@ export function TentativeScheduleTab({ tournament, tournamentId, players }: Prop
         </div>
       </div>
 
-      <ScheduleResult result={result} settings={s} tournament={tournament} />
+      <ScheduleResult result={result} settings={s} tournament={tournament} formats={plan.formats ?? {}}
+        setFormat={(key, f) => setPlan((p) => {
+          const formats = { ...(p.formats ?? {}) };
+          if (f) formats[key] = f; else delete formats[key];
+          return { ...p, formats };
+        })} />
     </div>
   );
 }
 
-function ScheduleResult({ result, settings, tournament }: { result: PlanResult; settings: PlanSettings; tournament: Tournament }) {
+interface ResultProps {
+  result: PlanResult;
+  settings: PlanSettings;
+  tournament: Tournament;
+  formats: Record<string, PlanFormat>;
+  /** null = use the day's format */
+  setFormat: (key: string, format: PlanFormat | null) => void;
+}
+
+function ScheduleResult({ result, settings, tournament, formats, setFormat }: ResultProps) {
   const timed = result.categories.filter((c) => c.mat > 0);
   if (!result.categories.length) {
     return (
@@ -289,6 +359,7 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
   }
   const mats = Array.from({ length: Math.max(1, settings.mats) }, (_, i) => i + 1);
   const finish = settings.finishBy;
+  const multiDay = result.days.length > 1;
 
   return (
     <div className="space-y-6">
@@ -298,8 +369,8 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
           { l: "Categories", v: String(result.categories.length) },
           { l: "Matches", v: String(result.totalMatches) },
           { l: "Starts", v: fmtTime(result.start) },
-          { l: "Estimated end", v: fmtTime(result.end), hi: true },
-          { l: "Length of day", v: fmtSpan(result.end - result.start) },
+          { l: "Estimated end", v: multiDay ? `${fmtTime(result.end)}, ${fmtDate(result.endDay)}` : fmtTime(result.end), hi: true },
+          multiDay ? { l: "Days", v: String(result.days.length) } : { l: "Length of day", v: fmtSpan(result.end - result.start) },
         ].map(({ l, v, hi }) => (
           <div key={l} className={`rounded-2xl p-4 border shadow-sm ${hi ? "bg-brand-orange border-brand-orange text-white" : "bg-white border-slate-100"}`}>
             <p className={`text-[10px] font-black uppercase tracking-widest ${hi ? "text-white/80" : "text-slate-400"}`}>{l}</p>
@@ -336,21 +407,21 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
               className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-brand-orange hover:bg-orange-600 text-white text-sm font-bold">
               <Printer size={15} /> Print schedule
             </button>
-            <button onClick={() => printPlan(tournament, result, settings, "draw")}
+            <button onClick={() => printDrawSheets(timed, tournament.title, tournamentLine(tournament))}
               className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold">
-              <FileText size={15} /> Print draw sheets
+              <Download size={15} /> Download all draw sheets
             </button>
           </div>
         </div>
         <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(240px, 1fr))` }}>
           {mats.map((m) => {
             const list = timed.filter((c) => c.mat === m);
-            const ends = list.length ? list[list.length - 1].end : result.start;
+            const last = list[list.length - 1];
             return (
               <div key={m} className="rounded-2xl border border-slate-100 bg-slate-50/50 p-3">
                 <div className="flex items-center justify-between mb-2 px-1">
                   <span className="font-black text-slate-800 text-sm">Mat {m}</span>
-                  <span className="text-xs font-bold text-slate-500">{list.length ? `ends ${fmtTime(ends)}` : "free"}</span>
+                  <span className="text-xs font-bold text-slate-500">{last ? `ends ${fmtTime(last.end)}${multiDay ? `, ${fmtDate(last.day)}` : ""}` : "free"}</span>
                 </div>
                 <div className="space-y-1.5">
                   {list.map((c) => {
@@ -362,7 +433,7 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
                           <span className="text-[11px] font-bold text-slate-400 shrink-0">{c.matchCount} matches</span>
                         </div>
                         <p className="text-[11px] font-bold text-brand-orange mt-0.5">
-                          {fmtTime(c.start)} – {fmtTime(c.end)}{lunchHere ? " · lunch in between" : ""}
+                          {multiDay ? `${fmtDate(c.day)} · ` : ""}{fmtTime(c.start)} – {fmtTime(c.end)}{lunchHere ? " · lunch in between" : ""}
                         </p>
                       </div>
                     );
@@ -383,7 +454,7 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
             <thead>
               <tr className="text-left text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">
                 <th className="px-5 py-2.5">Category</th><th className="px-3 py-2.5">Players</th><th className="px-3 py-2.5">Format</th>
-                <th className="px-3 py-2.5">Matches</th><th className="px-3 py-2.5">Mat</th><th className="px-3 py-2.5">Start</th><th className="px-3 py-2.5">End</th>
+                <th className="px-3 py-2.5">Matches</th><th className="px-3 py-2.5">Mat</th><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Start</th><th className="px-3 py-2.5">End</th>
               </tr>
             </thead>
             <tbody>
@@ -391,9 +462,23 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
                 <tr key={c.key} className="border-b border-slate-50 last:border-0">
                   <td className="px-5 py-2.5 font-bold text-slate-800 whitespace-nowrap">{c.ageGroup} · {genderLabel(c.gender)} · {c.weight}</td>
                   <td className="px-3 py-2.5 font-semibold text-slate-600">{c.players}</td>
-                  <td className="px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap">{c.format}</td>
+                  <td className="px-3 py-2">
+                    <select aria-label={`Draw format for ${c.ageGroup} ${genderLabel(c.gender)} ${c.weight}`}
+                      className={`h-8 px-2 rounded-lg border text-xs font-bold ${formats[c.key] ? "border-brand-orange text-brand-orange bg-orange-50" : "border-slate-200 text-slate-700 bg-white"}`}
+                      value={formats[c.key] ?? ""}
+                      onChange={(e) => setFormat(c.key, (e.target.value || null) as PlanFormat | null)}>
+                      <option value="">Day format{formats[c.key] ? "" : ` (${c.formatLabel})`}</option>
+                      {(["round-robin", "straight", "single-repechage", "double-repechage"] as PlanFormat[]).map((f) => (
+                        <option key={f} value={f}>{FORMAT_LABELS[f]}</option>
+                      ))}
+                    </select>
+                    {formats[c.key] && c.formatKey !== formats[c.key] && (
+                      <p className="text-[10px] font-bold text-amber-600 mt-1">Drawn as {c.formatLabel} ({c.players} players)</p>
+                    )}
+                  </td>
                   <td className="px-3 py-2.5 font-semibold text-slate-600">{c.matchCount}</td>
                   <td className="px-3 py-2.5 font-semibold text-slate-600">{c.mat || "—"}</td>
+                  <td className="px-3 py-2.5 font-semibold text-slate-600 whitespace-nowrap">{fmtDate(c.day) || "—"}</td>
                   <td className="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">{c.mat ? fmtTime(c.start) : "—"}</td>
                   <td className="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">{c.mat ? fmtTime(c.end) : "—"}</td>
                 </tr>
@@ -403,22 +488,92 @@ function ScheduleResult({ result, settings, tournament }: { result: PlanResult; 
         </div>
         {finish && <p className="text-xs text-slate-400 font-semibold px-5 py-3 border-t border-slate-50">All times are estimates. Real matches can run shorter or longer.</p>}
       </div>
+
+      <DrawSheets result={result} tournament={tournament} />
+    </div>
+  );
+}
+
+/** The tentative timing of one age group, shown in its card, with its draw sheets to download. */
+function GroupTiming({ cats, fixedStart, tournament }: { cats: PlannedCategory[]; fixedStart: string; tournament: Tournament }) {
+  const timed = cats.filter((c) => c.mat > 0);
+  if (!cats.length) return null;
+  if (!timed.length) {
+    return <p className="mt-3 text-xs font-bold text-slate-500">No matches yet: each ticked category needs at least 2 players.</p>;
+  }
+  const start = Math.min(...timed.map((c) => c.start)), end = Math.max(...timed.map((c) => c.end));
+  const matches = timed.reduce((n, c) => n + c.matchCount, 0);
+  const matsUsed = [...new Set(timed.map((c) => c.mat))].sort((a, b) => a - b);
+  const late = fixedStart && start > (Number(fixedStart.slice(0, 2)) * 60 + Number(fixedStart.slice(3, 5))) + 0.5;
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-white border border-orange-100 px-3 py-2">
+      <span className="inline-flex items-center gap-1.5 text-sm font-black text-slate-800">
+        <Clock size={15} className="text-brand-orange" /> Tentative: {fmtDate(timed[0].day) ? `${fmtDate(timed[0].day)} · ` : ""}{fmtTime(start)} – {fmtTime(end)}
+      </span>
+      <span className="text-xs font-bold text-slate-500">{matches} matches · {fmtSpan(end - start)} · Mat {matsUsed.join(", ")}</span>
+      {late && <span className="text-xs font-bold text-amber-600">Mats are busy until {fmtTime(start)}</span>}
+      <button type="button" onClick={() => printDrawSheets(cats.filter((c) => c.players > 0), tournament.title, tournamentLine(tournament))}
+        className="ml-auto inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-brand-orange hover:bg-orange-600 text-white text-xs font-bold">
+        <Download size={14} /> Download draw sheets
+      </button>
+    </div>
+  );
+}
+
+const tournamentLine = (t: Tournament) => {
+  const date = t.date ? new Date(t.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "";
+  return [t.title, date, t.location].filter(Boolean).join(" · ");
+};
+
+/** Who fights whom in each category, with match times; downloadable as PDF. */
+function DrawSheets({ result, tournament }: { result: PlanResult; tournament: Tournament }) {
+  const list = result.categories.filter((c) => c.players > 0);
+  const [pick, setPick] = useState("");
+  const current = list.find((c) => c.key === pick) ?? list[0];
+  if (!current) return null;
+  const line = tournamentLine(tournament);
+
+  return (
+    <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+      <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <h4 className="font-black text-slate-800 text-sm flex items-center gap-2"><Network size={16} className="text-slate-400" /> Draw sheets</h4>
+          <p className="text-xs text-slate-400 font-semibold mt-1">Who fights whom and when. Registered players are shown by name; places not filled yet stay as numbers (No. 1, No. 2 …).</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <select aria-label="Category" className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800 max-w-full"
+            value={current.key} onChange={(e) => setPick(e.target.value)}>
+            {list.map((c) => (
+              <option key={c.key} value={c.key}>{c.ageGroup} · {genderLabel(c.gender)} · {c.weight} ({c.formatLabel})</option>
+            ))}
+          </select>
+          <button onClick={() => printDrawSheets([current], tournament.title, line)}
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-brand-orange hover:bg-orange-600 text-white text-sm font-bold">
+            <Download size={15} /> Download this sheet
+          </button>
+          <button onClick={() => printDrawSheets(list, tournament.title, line)}
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold">
+            <Download size={15} /> Download all
+          </button>
+        </div>
+      </div>
+      <style>{DRAW_SHEET_CSS}</style>
+      <div className="overflow-x-auto" dangerouslySetInnerHTML={{ __html: categorySheetHtml(current, line) }} />
+      <p className="text-xs text-slate-400 font-semibold mt-3">Download opens the print window: choose &quot;Save as PDF&quot; to keep a copy, or print it.</p>
     </div>
   );
 }
 
 // ─── Printing ────────────────────────────────────────────────────────────────
 
-const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]!));
-
-function printPlan(t: Tournament, r: PlanResult, s: PlanSettings, kind: "schedule" | "draw") {
+function printPlan(t: Tournament, r: PlanResult, s: PlanSettings, kind: "schedule") {
   const timed = r.categories.filter((c) => c.mat > 0);
   const date = t.date ? new Date(t.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "";
   const head = `
     <div class="head">
       <div class="title">${esc(t.title)}</div>
       <div class="sub">${esc([date, t.location].filter(Boolean).join(" · "))}</div>
-      <div class="tag">TENTATIVE ${kind === "draw" ? "DRAW SHEET" : "SCHEDULE"} · subject to change after registration</div>
+      <div class="tag">TENTATIVE SCHEDULE · subject to change after registration</div>
     </div>`;
 
   let body = "";
@@ -432,28 +587,15 @@ function printPlan(t: Tournament, r: PlanResult, s: PlanSettings, kind: "schedul
       </tr></table>`;
     const mats = Array.from({ length: Math.max(1, s.mats) }, (_, i) => i + 1).map((m) => {
       const rows = timed.filter((c) => c.mat === m).map((c) => `
-        <tr><td>${fmtTime(c.start)} – ${fmtTime(c.end)}</td><td>${esc(c.ageGroup)}</td><td>${genderLabel(c.gender)}</td>
+        <tr><td>${r.days.length > 1 && fmtDate(c.day) ? `${fmtDate(c.day)}, ` : ""}${fmtTime(c.start)} – ${fmtTime(c.end)}</td><td>${esc(c.ageGroup)}</td><td>${genderLabel(c.gender)}</td>
         <td>${esc(c.weight)}</td><td class="n">${c.players}</td><td class="n">${c.matchCount}</td></tr>`).join("");
       return `<h3>Mat ${m}</h3>${rows ? `<table class="list"><tr><th>Time</th><th>Age group</th><th>Gender</th><th>Weight</th><th>Players</th><th>Matches</th></tr>${rows}</table>` : `<p class="muted">No categories.</p>`}`;
     }).join("");
     const checks = r.checks.filter((c) => c.level !== "ok").map((c) => `<li>${esc(c.text)}</li>`).join("");
     body = summary + mats + (checks ? `<h3>Points to note</h3><ul>${checks}</ul>` : "");
-  } else {
-    body = timed.map((c) => `
-      <div class="cat">
-        <div class="cathead">
-          <span>${esc(c.ageGroup)} · ${genderLabel(c.gender)} · ${esc(c.weight)}</span>
-          <span>Mat ${c.mat} · ${fmtTime(c.start)} – ${fmtTime(c.end)}</span>
-        </div>
-        <div class="muted">${c.players} expected players · ${esc(c.format)} · ${c.matchCount} matches</div>
-        <table class="list">
-          <tr><th>No.</th><th>Round</th><th>Est. time</th><th>White</th><th>Blue</th><th>Winner</th></tr>
-          ${c.matches.map((m) => `<tr><td class="n">${m.no}</td><td>${esc(m.round)}</td><td>${fmtTime(m.start)}</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>`).join("")}
-        </table>
-      </div>`).join("") || `<p class="muted">No categories with matches.</p>`;
   }
 
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tentative ${kind === "draw" ? "Draw Sheet" : "Schedule"}</title>
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tentative Schedule</title>
     <style>
       *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:#1e293b;margin:24px;font-size:12px}
       .head{text-align:center;border-bottom:3px solid #EA6315;padding-bottom:10px;margin-bottom:14px}
