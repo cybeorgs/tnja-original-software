@@ -15,6 +15,19 @@ import {
 import Link from "next/link";
 import FileUpload from "@/components/common/FileUpload";
 
+/** Profile keys not shown on this form: system fields, links to other records, fields only an admin
+ *  sets and fields fixed by a verification step. The server ignores them too. */
+const NOT_EDITABLE = new Set([
+  "id", "password", "createdAt", "updatedAt", "status", "rejectionRemark", "role", "tempId", "permanentId",
+  "districtId", "talukId", "zoneId", "clubId", "coachId", "district", "taluk", "zone", "club", "coach",
+  "students", "tournaments", "members", "payments", "grievances", "matches", "logs",
+  "approvedBy", "approvedAt", "mustChangePassword", "resetPasswordToken", "resetPasswordExpires", "isPaid", "validUntil",
+  "wins", "losses", "draws",
+  "officeRole", "assignedDistrictId", "assignedDistrict", "representingDistrict", "representingDistrictId",
+  "isImported", "credentialsSentAt", "profileCompletedAt", "aadhaarVerifiedAt",
+  "aadhaarNumber", "mobileNumber", "email", "extraDetails", "addressDetails",
+]);
+
 export default function ResubmitPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -22,6 +35,9 @@ export default function ResubmitPage() {
   const [loading, setLoading] = useState(true);
   const [profileData, setProfileData] = useState<any>(null);
   const [formData, setFormData] = useState<any>({});
+  const [districts, setDistricts] = useState<{ id: string; name: string }[]>([]);
+  /** Only people who have a representing district get the dropdown. */
+  const [hasRepresenting, setHasRepresenting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000/api";
@@ -40,13 +56,17 @@ export default function ResubmitPage() {
       if (!res.ok) throw new Error(data.error || "Failed to load profile");
       
       setProfileData(data.user);
+      if ("representingDistrictId" in data.user) {
+        setHasRepresenting(true);
+        fetch(`${API_BASE}/districts`).then((r) => (r.ok ? r.json() : [])).then((list) => setDistricts(Array.isArray(list) ? list : [])).catch(() => {});
+      }
       
       // Initialize form data with primitive values and URLs
       const initialForm: any = {};
       Object.keys(data.user).forEach(key => {
         const val = data.user[key];
         // Exclude specific system/relation keys
-        if (["id", "password", "createdAt", "updatedAt", "status", "rejectionRemark", "role", "tempId", "permanentId", "districtId", "talukId", "zoneId", "clubId", "coachId", "district", "taluk", "zone", "club", "coach", "students", "tournaments", "members", "payments", "grievances", "matches", "logs", "approvedBy", "approvedAt", "mustChangePassword", "resetPasswordToken", "resetPasswordExpires", "isPaid", "validUntil", "wins", "losses", "draws"].includes(key)) {
+        if (NOT_EDITABLE.has(key)) {
           return;
         }
         
@@ -55,6 +75,7 @@ export default function ResubmitPage() {
           initialForm[key] = val === null ? "" : val;
         }
       });
+      if ("representingDistrictId" in data.user) initialForm.representingDistrictId = data.user.representingDistrictId ?? "";
       setFormData(initialForm);
     } catch (err: any) {
       setError(err.message);
@@ -222,7 +243,20 @@ export default function ResubmitPage() {
                 <div className="md:col-span-2 flex justify-between items-center mb-2">
                   <h4 className="font-bold text-slate-700">Edit Profile Details</h4>
                 </div>
-                {Object.keys(formData).map(key => {
+                {hasRepresenting && (
+                  <div>
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Representing District</label>
+                    <select
+                      value={formData.representingDistrictId ?? ""}
+                      onChange={(e) => handleInputChange("representingDistrictId", e.target.value)}
+                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
+                    >
+                      <option value="">Not chosen</option>
+                      {districts.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+                    </select>
+                  </div>
+                )}
+                {Object.keys(formData).filter((key) => key !== "representingDistrictId").map(key => {
                     const val = formData[key] || "";
                     const isUploadField = ["proof", "photo", "certificate", "document", "front", "back", "file", "upload"].some(k => key.toLowerCase().includes(k)) ||
                                           (typeof val === "string" && (val.startsWith("http") || val.includes("/uploads/")));
