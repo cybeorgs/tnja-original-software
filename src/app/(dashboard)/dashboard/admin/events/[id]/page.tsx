@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Calendar, Check, IndianRupee, Loader2, MapPin, ScanLine, Search, User, Users, Video } from "lucide-react";
 import { MapLink } from "@/components/common/MapLinkField";
-import { eventDateRangeLabel, eventGenderLabel } from "@/components/common/EventScheduleFields";
+import { eventDateRangeLabel, eventGenderLabel, registrationCloseLabel } from "@/components/common/EventScheduleFields";
 import { eventParticipantTypes, participantTypesLabel } from "@/components/common/ParticipantTypesPicker";
 import { compactId } from "@/lib/tnjaId";
 
@@ -32,6 +32,7 @@ interface EventDetails {
     description: string;
     date: string;
     endDate: string | null;
+    registrationCloseDate?: string | null;
     location: string;
     mapLink: string | null;
     level: string;
@@ -210,7 +211,10 @@ export default function EventDetailsPage() {
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 pt-5 border-t border-slate-100">
-          <Info icon={<Calendar size={20} />} label="Date">{eventDateRangeLabel(event.date, event.endDate)}</Info>
+          <Info icon={<Calendar size={20} />} label="Date">
+            {eventDateRangeLabel(event.date, event.endDate)}
+            {event.registrationCloseDate && <p className="text-sm text-slate-500">{registrationCloseLabel(event.registrationCloseDate)}</p>}
+          </Info>
           <Info icon={<MapPin size={20} />} label="Venue"><p>{event.location}</p><MapLink href={event.mapLink} className="mt-0.5" /></Info>
           <Info icon={<User size={20} />} label="Who can join">
             {participantTypesLabel(eventParticipantTypes(event))} · {eventGenderLabel(event.gender)}

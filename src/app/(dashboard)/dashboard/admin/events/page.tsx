@@ -78,6 +78,7 @@ export default function EventsPage() {
     meetingLink: "",
     bannerImage: "", mapLink: "",
     endDate: "",
+    registrationCloseDate: "",
     gender: "BOTH",
     beltEligibility: "",
     category: "",
@@ -255,7 +256,7 @@ export default function EventsPage() {
       showToast("Event created and submitted for approval!", "success");
       setIsCreateModalOpen(false);
       setFormData({
-        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: "",
+        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", registrationCloseDate: "", gender: "BOTH", beltEligibility: "", category: "",
       });
       fetchEvents();
     } catch (err: any) {
@@ -272,6 +273,7 @@ export default function EventsPage() {
       title: event.title || "",
       date: event.date ? new Date(event.date).toISOString().split('T')[0] : "",
       endDate: (event.endDate || event.date) ? new Date(event.endDate || event.date).toISOString().split("T")[0] : "",
+      registrationCloseDate: event.registrationCloseDate ? String(event.registrationCloseDate).slice(0, 10) : "",
       gender: event.gender || "BOTH",
       beltEligibility: event.beltEligibility || "",
       category: event.category || "",
@@ -312,7 +314,7 @@ export default function EventsPage() {
       setIsEditModalOpen(false);
       setEditingEvent(null);
       setFormData({
-        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: ""
+        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", registrationCloseDate: "", gender: "BOTH", beltEligibility: "", category: ""
       });
       fetchEvents();
     } catch (err: any) {
@@ -700,7 +702,8 @@ export default function EventsPage() {
                   <EventScheduleFields
                       date={formData.date}
                       endDate={formData.endDate}
-                      onChange={({ date, endDate }) => setFormData(f => ({ ...f, date, endDate }))}
+                      registrationCloseDate={formData.registrationCloseDate}
+                      onChange={(next) => setFormData(f => ({ ...f, ...next }))}
                       labelClassName="block text-sm font-bold text-slate-600 uppercase tracking-widest mb-2"
                       inputClassName="w-full px-6 py-4 bg-white border-2 border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange transition-all text-slate-800"
                     />
@@ -959,7 +962,8 @@ export default function EventsPage() {
                   <EventScheduleFields
                       date={formData.date}
                       endDate={formData.endDate}
-                      onChange={({ date, endDate }) => setFormData(f => ({ ...f, date, endDate }))}
+                      registrationCloseDate={formData.registrationCloseDate}
+                      onChange={(next) => setFormData(f => ({ ...f, ...next }))}
                       labelClassName="block text-sm font-bold text-slate-600 uppercase tracking-widest mb-2"
                       inputClassName="w-full px-6 py-4 bg-white border-2 border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 focus:border-brand-orange transition-all text-slate-800"
                     />

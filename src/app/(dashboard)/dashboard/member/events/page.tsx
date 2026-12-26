@@ -6,7 +6,7 @@ import EventBannerField from "@/components/common/EventBannerField";
 import MapLinkField, { MapLink } from "@/components/common/MapLinkField";
 import EventEligibilityFields from "@/components/common/EventEligibilityFields";
 import ParticipantTypesPicker, { eventParticipantTypes, participantTypesLabel } from "@/components/common/ParticipantTypesPicker";
-import EventScheduleFields, { EVENT_GENDER_OPTIONS, eventDateRangeLabel, eventGenderLabel } from "@/components/common/EventScheduleFields";
+import EventScheduleFields, { EVENT_GENDER_OPTIONS, eventDateRangeLabel, eventGenderLabel, eventRegistrationClosed, registrationCloseLabel } from "@/components/common/EventScheduleFields";
 import {
   Calendar,
   Plus,
@@ -59,6 +59,7 @@ export default function MemberEventsPage() {
     meetingLink: "",
     bannerImage: "", mapLink: "",
     endDate: "",
+    registrationCloseDate: "",
     gender: "BOTH",
     beltEligibility: "",
     category: "",
@@ -341,7 +342,7 @@ export default function MemberEventsPage() {
       showToast("Event created and submitted for approval! It will appear here once approved.", "success");
       setIsCreateModalOpen(false);
       setFormData({
-        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: ""
+        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", registrationCloseDate: "", gender: "BOTH", beltEligibility: "", category: ""
       });
     } catch (err: any) {
       showToast(err.message || "Something went wrong", "error");
@@ -356,6 +357,7 @@ export default function MemberEventsPage() {
       title: event.title || "",
       date: event.date ? new Date(event.date).toISOString().split('T')[0] : "",
       endDate: (event.endDate || event.date) ? new Date(event.endDate || event.date).toISOString().split("T")[0] : "",
+      registrationCloseDate: event.registrationCloseDate ? String(event.registrationCloseDate).slice(0, 10) : "",
       gender: event.gender || "BOTH",
       beltEligibility: event.beltEligibility || "",
       category: event.category || "",
@@ -396,7 +398,7 @@ export default function MemberEventsPage() {
       setIsEditModalOpen(false);
       setEditingEvent(null);
       setFormData({
-        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: ""
+        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", registrationCloseDate: "", gender: "BOTH", beltEligibility: "", category: ""
       });
       fetchMyEvents();
       fetchEvents();
@@ -435,7 +437,7 @@ export default function MemberEventsPage() {
         {["CLUB", "SUPER_ADMIN", "STATE_PRESIDENT", "STATE_SECRETARY", "ZONE_PRESIDENT", "ZONE_SECRETARY", "DISTRICT_PRESIDENT", "DISTRICT_SECRETARY", "CEO"].includes(userRole) && (
           <button
             onClick={() => {
-              setFormData({ title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: "" });
+              setFormData({ title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", registrationCloseDate: "", gender: "BOTH", beltEligibility: "", category: "" });
               setIsCreateModalOpen(true);
             }}
             className="flex items-center gap-2 px-6 py-4 bg-brand-orange text-white font-bold rounded-2xl shadow-lg shadow-brand-orange/20 hover:scale-105 active:scale-95 transition-all"
@@ -549,6 +551,9 @@ export default function MemberEventsPage() {
                           {event.isPaid ? `Entry Fee: ₹${event.entryFee}` : 'Free Entry'}
                         </span>
                       </div>
+                      {event.registrationCloseDate && (
+                        <p className={`text-xs font-bold ${eventRegistrationClosed(event.registrationCloseDate) ? "text-red-600" : "text-amber-700"}`}>{registrationCloseLabel(event.registrationCloseDate)}</p>
+                      )}
                       {event.beltEligibility && (
                         <p className="text-xs text-slate-500 font-medium"><span className="font-bold text-slate-700">Belts:</span> {event.beltEligibility}</p>
                       )}
@@ -585,6 +590,13 @@ export default function MemberEventsPage() {
                             return (
                               <div className={`w-full py-3 border text-center text-sm font-bold rounded-xl ${statusColor}`}>
                                 Applied
+                              </div>
+                            );
+                          }
+                          if (eventRegistrationClosed(event.registrationCloseDate)) {
+                            return (
+                              <div className="w-full py-3 border border-slate-200 bg-slate-50 text-slate-500 text-center text-sm font-bold rounded-xl">
+                                Registration Closed
                               </div>
                             );
                           }
@@ -777,7 +789,8 @@ export default function MemberEventsPage() {
                   <EventScheduleFields
                       date={formData.date}
                       endDate={formData.endDate}
-                      onChange={({ date, endDate }) => setFormData(f => ({ ...f, date, endDate }))}
+                      registrationCloseDate={formData.registrationCloseDate}
+                      onChange={(next) => setFormData(f => ({ ...f, ...next }))}
                       labelClassName="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2"
                       inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
@@ -1035,7 +1048,8 @@ export default function MemberEventsPage() {
                   <EventScheduleFields
                       date={formData.date}
                       endDate={formData.endDate}
-                      onChange={({ date, endDate }) => setFormData(f => ({ ...f, date, endDate }))}
+                      registrationCloseDate={formData.registrationCloseDate}
+                      onChange={(next) => setFormData(f => ({ ...f, ...next }))}
                       labelClassName="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2"
                       inputClassName="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-orange/50 transition-all"
                     />
@@ -1234,6 +1248,9 @@ export default function MemberEventsPage() {
                   <div>
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Date</p>
                     <p className="text-sm font-bold text-slate-700">{eventDateRangeLabel(selectedEvent.date, selectedEvent.endDate)}</p>
+                    {selectedEvent.registrationCloseDate && (
+                      <p className={`text-xs font-semibold mt-0.5 ${eventRegistrationClosed(selectedEvent.registrationCloseDate) ? "text-red-600" : "text-amber-700"}`}>{registrationCloseLabel(selectedEvent.registrationCloseDate)}</p>
+                    )}
                   </div>
                 </div>
 
@@ -1306,7 +1323,7 @@ export default function MemberEventsPage() {
                 >
                   Close Details
                 </button>
-                {userRole !== "CLUB" && !selectedEvent.registrations?.[0] && (
+                {userRole !== "CLUB" && !selectedEvent.registrations?.[0] && !eventRegistrationClosed(selectedEvent.registrationCloseDate) && (
                   <button
                     onClick={() => {
                       handleApply(selectedEvent);
