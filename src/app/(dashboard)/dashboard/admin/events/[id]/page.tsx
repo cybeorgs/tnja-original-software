@@ -47,6 +47,8 @@ interface EventDetails {
     eventSection: string | null;
     meetingLink: string | null;
     bannerImage: string | null;
+    beltEligibility?: string | null;
+    category?: string | null;
   };
   collected: number;
   participants: Participant[];
@@ -212,6 +214,8 @@ export default function EventDetailsPage() {
           <Info icon={<MapPin size={20} />} label="Venue"><p>{event.location}</p><MapLink href={event.mapLink} className="mt-0.5" /></Info>
           <Info icon={<User size={20} />} label="Who can join">
             {participantTypesLabel(eventParticipantTypes(event))} · {eventGenderLabel(event.gender)}
+            {event.beltEligibility && <p className="text-sm text-slate-500">Belts: {event.beltEligibility}</p>}
+            {event.category && <p className="text-sm text-slate-500">Player age groups: {event.category}</p>}
           </Info>
           <Info icon={<IndianRupee size={20} />} label="Entry fee">{event.isPaid ? rupees(event.entryFee) : "Free"}</Info>
           {event.meetingLink && (

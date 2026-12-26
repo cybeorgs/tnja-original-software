@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import EventBannerField from "@/components/common/EventBannerField";
 import MapLinkField, { MapLink } from "@/components/common/MapLinkField";
+import EventEligibilityFields from "@/components/common/EventEligibilityFields";
 import ParticipantTypesPicker, { eventParticipantTypes, participantTypesLabel } from "@/components/common/ParticipantTypesPicker";
 import EventScheduleFields, { EVENT_GENDER_OPTIONS, eventDateRangeLabel, eventGenderLabel } from "@/components/common/EventScheduleFields";
 import {
@@ -59,6 +60,8 @@ export default function MemberEventsPage() {
     bannerImage: "", mapLink: "",
     endDate: "",
     gender: "BOTH",
+    beltEligibility: "",
+    category: "",
   });
 
   const getFilteredDistrictsForCreation = useCallback(() => {
@@ -338,7 +341,7 @@ export default function MemberEventsPage() {
       showToast("Event created and submitted for approval! It will appear here once approved.", "success");
       setIsCreateModalOpen(false);
       setFormData({
-        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH"
+        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: ""
       });
     } catch (err: any) {
       showToast(err.message || "Something went wrong", "error");
@@ -354,6 +357,8 @@ export default function MemberEventsPage() {
       date: event.date ? new Date(event.date).toISOString().split('T')[0] : "",
       endDate: (event.endDate || event.date) ? new Date(event.endDate || event.date).toISOString().split("T")[0] : "",
       gender: event.gender || "BOTH",
+      beltEligibility: event.beltEligibility || "",
+      category: event.category || "",
       location: event.location || "",
       description: event.description || "",
       level: event.level || "DISTRICT",
@@ -391,7 +396,7 @@ export default function MemberEventsPage() {
       setIsEditModalOpen(false);
       setEditingEvent(null);
       setFormData({
-        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH"
+        title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: ""
       });
       fetchMyEvents();
       fetchEvents();
@@ -430,7 +435,7 @@ export default function MemberEventsPage() {
         {["CLUB", "SUPER_ADMIN", "STATE_PRESIDENT", "STATE_SECRETARY", "ZONE_PRESIDENT", "ZONE_SECRETARY", "DISTRICT_PRESIDENT", "DISTRICT_SECRETARY", "CEO"].includes(userRole) && (
           <button
             onClick={() => {
-              setFormData({ title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH" });
+              setFormData({ title: "", date: "", location: "", description: "", level: "DISTRICT", participantTypes: ["ALL"], districtId: "", zoneId: "", isPaid: false, entryFee: "", color: "#FF7400", eventSection: "", meetingLink: "", bannerImage: "", mapLink: "", endDate: "", gender: "BOTH", beltEligibility: "", category: "" });
               setIsCreateModalOpen(true);
             }}
             className="flex items-center gap-2 px-6 py-4 bg-brand-orange text-white font-bold rounded-2xl shadow-lg shadow-brand-orange/20 hover:scale-105 active:scale-95 transition-all"
@@ -544,6 +549,12 @@ export default function MemberEventsPage() {
                           {event.isPaid ? `Entry Fee: ₹${event.entryFee}` : 'Free Entry'}
                         </span>
                       </div>
+                      {event.beltEligibility && (
+                        <p className="text-xs text-slate-500 font-medium"><span className="font-bold text-slate-700">Belts:</span> {event.beltEligibility}</p>
+                      )}
+                      {event.category && (
+                        <p className="text-xs text-slate-500 font-medium"><span className="font-bold text-slate-700">Player age groups:</span> {event.category}</p>
+                      )}
                       {(event.district?.name || event.zoneId) && (
                         <div className="flex items-center gap-2 text-sm text-slate-500 font-medium mt-1">
                           <div className="w-4 h-4 rounded-sm bg-slate-100 flex items-center justify-center">
@@ -813,6 +824,17 @@ export default function MemberEventsPage() {
                     <ParticipantTypesPicker value={formData.participantTypes} onChange={(types) => setFormData(f => ({ ...f, participantTypes: types }))} />
                   </div>
 
+                  <div className="md:col-span-2 space-y-6">
+                    <EventEligibilityFields
+                      participantTypes={formData.participantTypes}
+                      beltEligibility={formData.beltEligibility}
+                      category={formData.category}
+                      date={formData.date}
+                      gender={formData.gender}
+                      onChange={(change) => setFormData(f => ({ ...f, ...change }))}
+                    />
+                  </div>
+
                   <div className="md:col-span-1">
                     <label className="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Entry Type</label>
                     <select
@@ -1058,6 +1080,17 @@ export default function MemberEventsPage() {
                   <div className="md:col-span-2">
                     <label className="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Eligible Participants <span className="normal-case tracking-normal font-semibold text-slate-400">(choose one or more)</span></label>
                     <ParticipantTypesPicker value={formData.participantTypes} onChange={(types) => setFormData(f => ({ ...f, participantTypes: types }))} />
+                  </div>
+
+                  <div className="md:col-span-2 space-y-6">
+                    <EventEligibilityFields
+                      participantTypes={formData.participantTypes}
+                      beltEligibility={formData.beltEligibility}
+                      category={formData.category}
+                      date={formData.date}
+                      gender={formData.gender}
+                      onChange={(change) => setFormData(f => ({ ...f, ...change }))}
+                    />
                   </div>
 
                   <div className="md:col-span-1">
